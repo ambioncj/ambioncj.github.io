@@ -280,6 +280,7 @@
     <p class="chapter-no chapter-no-invert">Chapter 6</p>
     <h2 id="contact-h">This one's yours.</h2>
     <p>I'm available now for full-time marketing roles in Seattle or remote. Let's write the next chapter together. Email me, even if it's just to say hi.</p>
+    <p class="meta-count" hidden>Yes, I track my own site, because that's what marketers do. This page has been visited <strong class="visits"></strong> times, and you just added one more.</p>
     <div class="cta-row">
       <a class="btn btn-invert" href="mailto:cjambion@gmail.com?subject=Let%27s%20talk%2C%20CJ">cjambion@gmail.com</a>
       <a class="link link-invert" href="https://www.linkedin.com/in/christian-ambion-11858015a/">LinkedIn</a>
@@ -398,5 +399,19 @@
   dlg.addEventListener("close", function () { big.removeAttribute("src"); });
 })();
 </script>
+<script>
+(function () {
+  var GC = "https://ambioncj.goatcounter.com";
+  var el = document.querySelector(".meta-count");
+  function show() {
+    fetch(GC + "/counter/" + encodeURIComponent("/") + ".json")
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { if (!d || !d.count) return; el.querySelector(".visits").textContent = d.count; el.hidden = false; })
+      .catch(function () {});
+  }
+  if (el) { if ("requestIdleCallback" in window) requestIdleCallback(show); else setTimeout(show, 1500); }
+})();
+</script>
+<script data-goatcounter="https://ambioncj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

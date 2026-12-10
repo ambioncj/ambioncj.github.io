@@ -270,6 +270,8 @@ section h2 {
 .contact { background: var(--grain), var(--night); color: var(--white); padding: clamp(64px, 9vw, 128px) var(--gutter); }
 .contact h2 { margin-bottom: 16px; }
 .contact > p { margin: 0 0 32px; font-size: 19px; max-width: 44ch; }
+.meta-count { margin: 28px 0 0; padding-top: 22px; border-top: 1px solid #3A3A3F; color: #BDBDC2; font-size: 17px; max-width: 52ch; }
+.meta-count .visits { background-image: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; font-size: 1.2em; }
 .btn-invert, .btn-small { position: relative; overflow: hidden; }
 .btn-invert { background: var(--chrome-soft); color: var(--ink); }
 .btn-invert::after, .btn-small::after {
