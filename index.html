@@ -40,7 +40,7 @@
 <main id="top">
   <section class="hero">
     <div class="hero-main">
-      <p class="status"><span class="dot" aria-hidden="true"></span>Available now for full-time roles</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Available now for full-time roles <a class="visit-tag" href="#hire" hidden>You're visit <strong class="visit-n"></strong>. Yes, I'm counting.</a></p>
       <h1>Hire me before your competitor does.</h1>
       <p class="lede">Hi, I'm CJ, a creative who fell for marketing. I design, shoot and write the story, and I'm always learning to tell it better.</p>
       <div class="cta-row">
@@ -403,7 +403,7 @@
   function show() {
     fetch(GC + "/counter/TOTAL.json")
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) { if (!d || !(parseInt(String(d.count).replace(/\D/g, ""), 10) > 0)) return; var s = el.querySelector(".count-line"); s.textContent = "You're one of "; var b = document.createElement("strong"); b.textContent = d.count; s.appendChild(b); s.appendChild(document.createTextNode(" visits to this site so far.")); })
+      .then(function (d) { if (!d || !(parseInt(String(d.count).replace(/\D/g, ""), 10) > 0)) return; var tag = document.querySelector(".visit-tag"); if (tag) { tag.querySelector(".visit-n").textContent = "#" + d.count; tag.hidden = false; } var s = el.querySelector(".count-line"); s.textContent = "You're one of "; var b = document.createElement("strong"); b.className = "visits"; b.textContent = d.count; s.appendChild(b); s.appendChild(document.createTextNode(" visits to this site so far.")); })
       .catch(function () {});
   }
   if (el) { if ("requestIdleCallback" in window) requestIdleCallback(show); else setTimeout(show, 1500); }
