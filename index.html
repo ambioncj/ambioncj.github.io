@@ -491,8 +491,10 @@
   var GC = "https://ambioncj.goatcounter.com";
   var el = document.querySelector(".meta-count");
   function show() {
-    fetch(GC + "/counter/TOTAL.json")
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    function c(p) { return fetch(GC + "/counter/" + p + ".json").then(function (r) { return r.ok ? r.json() : { count: "0" }; }).then(function (d) { return parseInt(String(d.count).replace(/\D/g, ""), 10) || 0; }).catch(function () { return 0; }); }
+    window.__visits = Promise.all([c("TOTAL"), c("%2F")]).then(function (v) { return Math.max(v[0], v[1]); });
+    window.__visits
+      .then(function (n) { return { count: String(n) }; })
       .then(function (d) { if (!d || !(parseInt(String(d.count).replace(/\D/g, ""), 10) > 0)) return; var tag = document.querySelector(".visit-tag"); if (tag) { tag.querySelector(".visit-n").textContent = "#" + d.count; tag.hidden = false; } var s = el.querySelector(".count-line"); s.textContent = "You're one of "; var b = document.createElement("strong"); b.className = "visits"; b.textContent = d.count; s.appendChild(b); s.appendChild(document.createTextNode(" visits to this site so far.")); })
       .catch(function () {});
   }
@@ -539,7 +541,7 @@
     var p = String(c.as_of).split("-"); box.querySelector(".k-real-asof").textContent = ", as of " + fmt(new Date(+p[0], p[1] - 1, +p[2]));
   }).catch(function () {}).then(start);
   function go() {
-    Promise.all([num("TOTAL")].concat(ids.map(num))).then(function (v) {
+    Promise.all([window.__visits || num("TOTAL")].concat(ids.map(num))).then(function (v) {
       var visits = v[0], counts = v.slice(1), clicks = 0, conv = 0;
       counts.forEach(function (c, i) { clicks += c; if (ids[i].indexOf("cta-email") === 0) conv += c; });
       if (!visits) return;
