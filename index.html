@@ -268,5 +268,32 @@
   new IntersectionObserver(function (e) { top.classList.toggle("show-name", !e[0].isIntersecting); }, { rootMargin: "-70px 0px 0px 0px" }).observe(name);
 })();
 </script>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dev = document.querySelectorAll(".me > picture, .media, .brand-strip, .gallery > picture");
+  var shine = document.querySelectorAll("h1, .contact h2");
+  dev.forEach(function (el) { el.classList.add("develop"); });
+  if (reduce || !("IntersectionObserver" in window)) { dev.forEach(function (el) { el.classList.add("is-in"); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      if (e.target.classList.contains("develop")) e.target.classList.add("is-in");
+      else e.target.classList.add("shine-in");
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.35 });
+  dev.forEach(function (el) { io.observe(el); });
+  shine.forEach(function (el) { io.observe(el); });
+  // story numbers glint as each one becomes active
+  var beats = document.querySelectorAll(".beat");
+  if (beats.length) new MutationObserver(function (m) {
+    m.forEach(function (r) {
+      var n = r.target.querySelector(".beat-num");
+      if (r.target.classList.contains("is-active") && n) { n.classList.remove("shine-in"); void n.offsetWidth; n.classList.add("shine-in"); }
+    });
+  }).observe(document.querySelector(".beats"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+})();
+</script>
 </body>
 </html>
