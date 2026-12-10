@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F3F4F6">
-<title>CJ Ambion, Marketing and Creative</title>
+<title>CJ Ambion, Marketer for Hire</title>
 <meta name="description" content="CJ Ambion is a Seattle marketer who plans campaigns and produces the content for them: lifecycle email, brand, social, photography and video.">
-<meta property="og:title" content="CJ Ambion, Marketing and Creative">
-<meta property="og:description" content="Seattle marketer who plans the campaign and makes the content for it.">
+<meta property="og:title" content="CJ Ambion, Marketer for Hire">
+<meta property="og:description" content="Hire me before your competitor does. Seattle marketer who plans the campaign and makes the content for it.">
 <meta property="og:image" content="https://ambioncj.com/assets/driptea-menu-designer.jpg">
 <meta property="og:url" content="https://ambioncj.com/">
 <link rel="icon" href="assets/favicon.png">
@@ -21,36 +21,41 @@
 <a class="skip" href="#work">Skip to work</a>
 
 <header class="top">
-  <a class="brand" href="#top" aria-label="CJ Ambion, home">
+  <a class="brand" href="#top" aria-label="CJ Ambion, back to top">
     <img src="assets/mark.png" alt="" width="34" height="34">
-    <span>CJ Ambion</span>
+    <span class="brand-name">CJ Ambion</span>
   </a>
   <nav aria-label="Main">
     <a href="#work">Work</a>
-    <a href="#creative">Photo and video</a>
     <a href="#about">About</a>
-    <a class="btn-small" href="assets/Christian_Ambion_Resume.pdf" download>Resume</a>
+    <a href="assets/Christian_Ambion_Resume.pdf" download>Resume</a>
+    <a class="btn-small" href="mailto:cjambion@gmail.com?subject=Let%27s%20talk%2C%20CJ">Hire me</a>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="intro">
-      <picture><source srcset="assets/cj-headshot.webp" type="image/webp"><img class="avatar" src="assets/cj-headshot.jpg" alt="Photo of CJ Ambion" width="400" height="400" fetchpriority="high"></picture>
-      <p class="intro-role">Marketing and creative<br>Seattle, WA</p>
+    <div class="hero-main">
+      <p class="status"><span class="dot" aria-hidden="true"></span>Available now for full-time roles</p>
+      <h1>Hire me before your competitor does.</h1>
+      <p class="lede">I plan the campaign, shoot the content, send the emails and read the numbers. One hire, a whole marketing department, zero agency invoices.</p>
+      <div class="cta-row">
+        <a class="btn" href="mailto:cjambion@gmail.com?subject=Let%27s%20talk%2C%20CJ">Email me</a>
+        <a class="btn btn-ghost" href="#story">See the proof</a>
+        <a class="link" href="assets/Christian_Ambion_Resume.pdf" download>Resume (PDF)</a>
+      </div>
     </div>
-    <h1>CJ Ambion</h1>
-    <p class="lede">I plan the campaign, then I make the content for it.</p>
-    <div class="cta-row">
-      <a class="btn" href="#story">See my work</a>
-      <a class="link" href="assets/Christian_Ambion_Resume.pdf" download>Download resume (PDF)</a>
-    </div>
+    <figure class="me">
+      <p class="me-name" id="hero-name">CJ Ambion</p>
+      <picture><source srcset="assets/cj-headshot.webp" type="image/webp"><img class="me-photo" src="assets/cj-headshot.jpg" alt="Photo of CJ Ambion" width="400" height="400" fetchpriority="high"></picture>
+      <figcaption>Marketing and creative in Seattle. Past work for Univera, Zeacon and Drip Tea.</figcaption>
+    </figure>
   </section>
 
   <section id="story" class="story" aria-labelledby="story-h">
     <div class="story-pin">
       <div class="story-text">
-        <h2 id="story-h" class="story-h">Four years of marketing, usually as the whole department.</h2>
+        <h2 id="story-h" class="story-h">What hiring me looks like, in three numbers.</h2>
         <div class="beat-steps" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
         <ol class="beats">
           <li class="beat is-active">
@@ -160,6 +165,7 @@
         </figure>
       </div>
     </article>
+    <p class="nudge">Want numbers like these on your team? <a class="link" href="mailto:cjambion@gmail.com?subject=Let%27s%20talk%2C%20CJ">Email me</a> or <a class="link" href="assets/Christian_Ambion_Resume.pdf" download>grab my resume</a>.</p>
   </section>
 
   <section id="creative" class="creative" aria-labelledby="creative-h">
@@ -191,10 +197,10 @@
   </section>
 
   <section class="contact" aria-labelledby="contact-h">
-    <h2 id="contact-h">Let's talk</h2>
-    <p>The fastest way to reach me is email.</p>
+    <h2 id="contact-h">Hire me. Seriously.</h2>
+    <p>I'm available now for full-time marketing roles in Seattle or remote. Email is the fastest way to reach me.</p>
     <div class="cta-row">
-      <a class="btn btn-invert" href="mailto:cjambion@gmail.com">cjambion@gmail.com</a>
+      <a class="btn btn-invert" href="mailto:cjambion@gmail.com?subject=Let%27s%20talk%2C%20CJ">cjambion@gmail.com</a>
       <a class="link link-invert" href="https://www.linkedin.com/in/christian-ambion-11858015a/">LinkedIn</a>
       <a class="link link-invert" href="assets/Christian_Ambion_Resume.pdf" download>Resume (PDF)</a>
     </div>
@@ -253,6 +259,13 @@
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener("resize", update);
   update();
+})();
+</script>
+<script>
+(function () {
+  var top = document.querySelector(".top"), name = document.getElementById("hero-name");
+  if (!top || !name || !("IntersectionObserver" in window)) { if (top) top.classList.add("show-name"); return; }
+  new IntersectionObserver(function (e) { top.classList.toggle("show-name", !e[0].isIntersecting); }, { rootMargin: "-70px 0px 0px 0px" }).observe(name);
 })();
 </script>
 </body>
