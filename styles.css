@@ -419,3 +419,9 @@ section h2 {
 .f-n { font-size: 17px; font-weight: 800; text-align: right; color: #F2F2F3; }
 @media (max-width: 480px) { .f-row { grid-template-columns: 112px minmax(0, 1fr) 40px; gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { .f-bar i { transition: none; } }
+.trend { margin: 22px 0 0; }
+.trend figcaption { font-size: 15px; color: #BDBDC2; margin-bottom: 8px; }
+.trend svg { display: block; width: 100%; height: 90px; }
+.t-line { fill: none; stroke: #E6E6EA; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.t-area { fill: rgba(230,230,234,.10); }
+.t-axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 14px; color: #BDBDC2; }

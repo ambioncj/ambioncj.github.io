@@ -360,11 +360,17 @@
         </dl>
         <div class="funnel" role="img" aria-label="Funnel of visits to clicks to contacts">
           <div class="f-row"><span class="f-label">Visited</span><span class="f-bar"><i data-f="visits"></i></span><span class="f-n" data-n="visits">–</span></div>
+          <div class="f-row"><span class="f-label">Read to the end</span><span class="f-bar"><i data-f="read"></i></span><span class="f-n" data-n="read">–</span></div>
           <div class="f-row"><span class="f-label">Clicked a link</span><span class="f-bar"><i data-f="clicks"></i></span><span class="f-n" data-n="clicks">–</span></div>
           <div class="f-row"><span class="f-label">Clicked to email</span><span class="f-bar"><i data-f="conv"></i></span><span class="f-n" data-n="conv">–</span></div>
           <div class="f-row"><span class="f-label">Reached out</span><span class="f-bar"><i data-f="real"></i></span><span class="f-n" data-n="real">–</span></div>
         </div>
-        <p class="kpi-note">Click-through: visits that clicked email, resume, LinkedIn or the vlog. Conversion: those clicks that went to email me. People who reached out: real emails and messages I got from the site<span class="k-real-asof"></span>. Counting since Dec 10, 2026. <a href="https://ambioncj.goatcounter.com/" target="_blank" rel="noopener">My analytics are public, so check my math.</a></p>
+        <figure class="trend" hidden>
+          <figcaption>Daily visits</figcaption>
+          <svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path class="t-area"/><path class="t-line"/></svg>
+          <div class="t-axis"><span class="t-start"></span><span class="t-end"></span></div>
+        </figure>
+        <p class="kpi-note">Read to the end: visitors who scrolled all the way to this report. Click-through: visits that clicked email, resume, LinkedIn or the vlog. Conversion: those clicks that went to email me. People who reached out: real emails and messages I got from the site<span class="k-real-asof"></span>. Counting since Dec 10, 2026. <a href="https://ambioncj.goatcounter.com/" target="_blank" rel="noopener">My analytics are public, so check my math.</a></p>
       </div>
   </section>
 </main>
@@ -541,12 +547,12 @@
     var p = String(c.as_of).split("-"); box.querySelector(".k-real-asof").textContent = ", as of " + fmt(new Date(+p[0], p[1] - 1, +p[2]));
   }).catch(function () {}).then(start);
   function go() {
-    Promise.all([window.__visits || num("TOTAL")].concat(ids.map(num))).then(function (v) {
-      var visits = v[0], counts = v.slice(1), clicks = 0, conv = 0;
+    Promise.all([window.__visits || num("TOTAL"), num("read-to-end")].concat(ids.map(num))).then(function (v) {
+      var visits = v[0], read = v[1], counts = v.slice(2), clicks = 0, conv = 0;
       counts.forEach(function (c, i) { clicks += c; if (ids[i].indexOf("cta-email") === 0) conv += c; });
       if (!visits) return;
       var real = parseInt(box.querySelector(".k-real").textContent, 10) || 0;
-      var f = { visits: visits, clicks: clicks, conv: conv, real: real };
+      var f = { visits: visits, read: Math.min(read, visits), clicks: clicks, conv: conv, real: real };
       Object.keys(f).forEach(function (k) {
         box.querySelector('[data-n="' + k + '"]').textContent = f[k].toLocaleString();
         box.querySelector('[data-f="' + k + '"]').style.width = Math.max(0, Math.min(100, f[k] / visits * 100)) + "%";
@@ -558,6 +564,32 @@
     });
   }
   function start() { if ("IntersectionObserver" in window) { new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); go(); } }, { rootMargin: "400px" }).observe(box); } else { go(); } }
+})();
+</script>
+<script>
+(function () {
+  var target = document.querySelector(".kpis"); if (!target || !("IntersectionObserver" in window)) return;
+  var done = false;
+  function send() { if (done) return; if (window.goatcounter && window.goatcounter.count) { done = true; window.goatcounter.count({ path: "read-to-end", title: "Read to the end", event: true }); } else { setTimeout(send, 1000); } }
+  new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); try { if (sessionStorage.getItem("rte")) return; sessionStorage.setItem("rte", "1"); } catch (e) {} send(); } }, { threshold: 0.3 }).observe(target);
+})();
+(function () {
+  var fig = document.querySelector(".trend"); if (!fig) return;
+  fetch("data/stats.json").then(function (r) { return r.json(); }).then(function (s) {
+    var d = (s.days || []).filter(function (x) { return typeof x.visits === "number"; });
+    if (d.length < 3) return;
+    var pts = d.slice(1).map(function (x, i) { return { date: x.date, v: Math.max(0, x.visits - d[i].visits) }; }).slice(-30);
+    var max = Math.max.apply(null, pts.map(function (p) { return p.v; }).concat([1]));
+    var W = 600, H = 120, step = pts.length > 1 ? W / (pts.length - 1) : W;
+    var xy = pts.map(function (p, i) { return [i * step, H - 6 - (p.v / max) * (H - 16)]; });
+    var line = xy.map(function (q, i) { return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }).join(" ");
+    fig.querySelector(".t-line").setAttribute("d", line);
+    fig.querySelector(".t-area").setAttribute("d", line + " L" + W + " " + H + " L0 " + H + " Z");
+    function f(x) { var p = x.split("-"); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+    fig.querySelector(".t-start").textContent = f(pts[0].date);
+    fig.querySelector(".t-end").textContent = f(pts[pts.length - 1].date) + ": " + pts[pts.length - 1].v + " visits";
+    fig.hidden = false;
+  }).catch(function () {});
 })();
 </script>
 <script data-goatcounter="https://ambioncj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
