@@ -288,9 +288,9 @@
 
 <aside class="psst" role="dialog" aria-live="polite" aria-label="A note from the site" hidden>
   <button class="psst-x" type="button" aria-label="Close">&times;</button>
-  <p class="psst-kicker">Psst. It's the website talking.</p>
-  <p class="psst-body">You've been reading about CJ for <strong class="psst-time">a while</strong>. That's longer than most recruiters spend on a resume, so I think you like him. Want to just say hi?</p>
-  <div class="psst-actions"><a class="btn btn-invert psst-go" href="mailto:cjambion@gmail.com?subject=Your%20website%20told%20me%20to%20email%20you">Email CJ</a><button class="psst-no" type="button">Keep reading</button></div>
+  <p class="psst-kicker">Psst. It's CJ.</p>
+  <p class="psst-body">You've been here for <strong class="psst-time">a while</strong>. Looks like you're hooked on me. <span aria-hidden="true">👀</span></p><p class="psst-body psst-q">So, is it the story, or the guy telling it? Either way, I'd love to hear from you.</p>
+  <div class="psst-actions"><a class="btn btn-invert psst-go" href="mailto:cjambion@gmail.com?subject=Okay%2C%20I%27m%20hooked">Say hi</a><button class="psst-no" type="button">Still deciding</button></div>
 </aside>
 <dialog class="viewer" aria-label="Full-size image">
   <button class="viewer-close" type="button" aria-label="Close">Close</button>
@@ -425,7 +425,7 @@
     if (shown || document.hidden) return; shown = true;
     var n = document.querySelector(".visit-n");
     box.querySelector(".psst-time").textContent = secs();
-    if (n && n.textContent) box.querySelector(".psst-kicker").textContent = "Psst, visitor " + n.textContent + ". It's the website talking.";
+    if (n && n.textContent) box.querySelector(".psst-kicker").textContent = "Psst, visitor " + n.textContent + ". It's CJ.";
     box.hidden = false; requestAnimationFrame(function () { box.classList.add("in"); });
     try { localStorage.setItem("psst-seen", "1"); } catch (e) {}
   }
