@@ -1,0 +1,41 @@
+name: Daily stats snapshot
+on:
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record GoatCounter counts
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.error, datetime, os, re
+          base = "https://ambioncj.goatcounter.com/counter/"
+          def n(p):
+              try:
+                  d = json.loads(urllib.request.urlopen(base + p + ".json", timeout=30).read().decode())
+                  return int(re.sub(r"\D", "", str(d.get("count", "0"))) or 0)
+              except urllib.error.HTTPError:
+                  return 0
+          events = ["read-to-end","cta-email-nav","cta-email-hero","cta-email-contact","cta-email-popup",
+                    "cta-resume-nav","cta-resume-hero","cta-resume-contact","cta-linkedin-contact","cta-linkedin-footer","cta-vlog"]
+          row = {"date": (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date().isoformat(),
+                 "visits": max(n("TOTAL"), n("%2F"))}
+          row.update({e: n(e) for e in events})
+          path = "data/stats.json"
+          hist = json.load(open(path)) if os.path.exists(path) else {"source": "https://ambioncj.goatcounter.com", "days": []}
+          hist["days"] = [x for x in hist["days"] if x["date"] != row["date"]] + [row]
+          hist["updated"] = row["date"]
+          json.dump(hist, open(path, "w"), indent=1)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "stats-bot"
+          git config user.email "stats-bot@users.noreply.github.com"
+          git add data/stats.json
+          git diff --cached --quiet || git commit -m "Stats snapshot $(date -u +%F)"
+          git push
