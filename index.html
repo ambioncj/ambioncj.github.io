@@ -401,9 +401,9 @@
   var GC = "https://ambioncj.goatcounter.com";
   var el = document.querySelector(".meta-count");
   function show() {
-    fetch(GC + "/counter/" + encodeURIComponent("/") + ".json")
+    fetch(GC + "/counter/TOTAL.json")
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) { if (!d || !(parseInt(String(d.count).replace(/\D/g, ""), 10) > 0)) return; var s = el.querySelector(".count-line"); s.textContent = "You're one of "; var b = document.createElement("strong"); b.textContent = d.count; s.appendChild(b); s.appendChild(document.createTextNode(" visits to this page so far.")); })
+      .then(function (d) { if (!d || !(parseInt(String(d.count).replace(/\D/g, ""), 10) > 0)) return; var s = el.querySelector(".count-line"); s.textContent = "You're one of "; var b = document.createElement("strong"); b.textContent = d.count; s.appendChild(b); s.appendChild(document.createTextNode(" visits to this site so far.")); })
       .catch(function () {});
   }
   if (el) { if ("requestIdleCallback" in window) requestIdleCallback(show); else setTimeout(show, 1500); }
