@@ -15,6 +15,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -34,28 +35,44 @@
 
 <main id="top">
   <section class="hero">
-    <div class="hero-text">
-      <div class="intro">
-        <picture><source srcset="assets/cj-headshot.webp" type="image/webp"><img class="avatar" src="assets/cj-headshot.jpg" alt="Photo of CJ Ambion" width="400" height="400" fetchpriority="high"></picture>
-        <p class="intro-role">Marketing and creative<br>Seattle, WA</p>
+    <div class="intro">
+      <picture><source srcset="assets/cj-headshot.webp" type="image/webp"><img class="avatar" src="assets/cj-headshot.jpg" alt="Photo of CJ Ambion" width="400" height="400" fetchpriority="high"></picture>
+      <p class="intro-role">Marketing and creative<br>Seattle, WA</p>
+    </div>
+    <h1>CJ Ambion</h1>
+    <p class="lede">I plan the campaign, then I make the content for it.</p>
+    <div class="cta-row">
+      <a class="btn" href="#story">See my work</a>
+      <a class="link" href="assets/Christian_Ambion_Resume.pdf" download>Download resume (PDF)</a>
+    </div>
+  </section>
+
+  <section id="story" class="story" aria-labelledby="story-h">
+    <div class="story-pin">
+      <div class="story-text">
+        <h2 id="story-h" class="story-h">Four years of marketing, usually as the whole department.</h2>
+        <div class="beat-steps" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
+        <ol class="beats">
+          <li class="beat is-active">
+            <p class="beat-num">$50K+ a month</p>
+            <p class="beat-copy">in eCommerce revenue from the email program I built at Univera.</p>
+          </li>
+          <li class="beat">
+            <p class="beat-num">14K+ followers</p>
+            <p class="beat-copy">in a community I grew around a single Seattle café, Drip Tea.</p>
+          </li>
+          <li class="beat">
+            <p class="beat-num">3,000+ viewers</p>
+            <p class="beat-copy">at the debut of Zeacon Live Studio, a launch I helped bring to market.</p>
+          </li>
+        </ol>
       </div>
-      <h1>CJ Ambion</h1>
-      <p class="lede">I plan the campaign, then I make the content for it. For four years I've run marketing for Seattle startups and small businesses, usually as the whole department.</p>
-      <ul class="proof">
-        <li><strong>$50K+</strong> in monthly eCommerce revenue from an email program I built</li>
-        <li><strong>14K+</strong> followers in a community I grew from a single café</li>
-        <li><strong>3,000+</strong> concurrent viewers at a product launch I helped bring to market</li>
-      </ul>
-      <div class="cta-row">
-        <a class="btn" href="mailto:cjambion@gmail.com">Email me</a>
-        <a class="link" href="assets/Christian_Ambion_Resume.pdf" download>Download resume (PDF)</a>
+      <div class="story-media" aria-hidden="true">
+        <picture class="is-active"><source srcset="assets/aloe-poster-sm.webp" type="image/webp"><img src="assets/aloe-poster-sm.jpg" alt="" width="900" height="506" loading="lazy"></picture>
+        <picture><source srcset="assets/driptea-tiger-milk.webp" type="image/webp"><img src="assets/driptea-tiger-milk.jpg" alt="" width="600" height="900" loading="lazy"></picture>
+        <picture><source srcset="assets/zeacon-brand-1.webp" type="image/webp"><img src="assets/zeacon-brand-1.jpg" alt="" width="1200" height="675" loading="lazy"></picture>
       </div>
     </div>
-    <figure class="contact-sheet" aria-label="Selected work">
-      <picture><source srcset="assets/driptea-tiger-milk.webp" type="image/webp"><img src="assets/driptea-tiger-milk.jpg" alt="Drip Tea brown sugar milk tea, product photo by CJ" width="600" height="900" fetchpriority="high"></picture>
-      <picture><source srcset="assets/driptea-menu-designer-sm.webp" type="image/webp"><img src="assets/driptea-menu-designer-sm.jpg" alt="Drip Tea designer drinks menu board designed by CJ" width="800" height="450"></picture>
-      <picture><source srcset="assets/aloe-brand-3.webp" type="image/webp"><img src="assets/aloe-brand-3.jpg" alt="Aloe by Univera logo page from the brand guidelines CJ designed" width="1200" height="675"></picture>
-    </figure>
   </section>
 
   <section id="work" class="work" aria-labelledby="work-h">
@@ -208,6 +225,34 @@
     });
   }, { rootMargin: "200px" });
   vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
+<script>
+(function () {
+  var story = document.getElementById("story");
+  if (!story) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { document.documentElement.classList.add("static-story"); return; }
+  var beats = story.querySelectorAll(".beat");
+  var steps = story.querySelectorAll(".beat-steps span");
+  var media = story.querySelectorAll(".story-media picture");
+  var current = -1, ticking = false;
+  function setActive(i) {
+    if (i === current) return; current = i;
+    [beats, steps, media].forEach(function (list) {
+      for (var k = 0; k < list.length; k++) list[k].classList.toggle("is-active", k === i);
+    });
+  }
+  function update() {
+    ticking = false;
+    var r = story.getBoundingClientRect();
+    var total = story.offsetHeight - window.innerHeight;
+    var p = total > 0 ? Math.min(Math.max(-r.top / total, 0), 0.999) : 0;
+    setActive(Math.floor(p * beats.length));
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 })();
 </script>
 </body>
