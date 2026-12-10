@@ -282,7 +282,7 @@
       <a class="link link-invert" href="https://www.linkedin.com/in/christian-ambion-11858015a/">LinkedIn</a>
       <a class="link link-invert" href="assets/Christian_Ambion_Resume.pdf" download>Resume (PDF)</a>
     </div>
-      <p class="meta-count" hidden>Oh, and yes, I'm tracking you. Anonymously and with no cookies, but still: that's what marketers do. You're one of <strong class="visits"></strong> visits to this page so far.</p>
+      <p class="meta-count">Oh, and yes, I'm tracking you. Anonymously and with no cookies, but still: that's what marketers do. <span class="count-line">You might be one of my very first visitors.</span></p>
   </section>
 </main>
 
@@ -403,7 +403,7 @@
   function show() {
     fetch(GC + "/counter/" + encodeURIComponent("/") + ".json")
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) { if (!d || !d.count) return; el.querySelector(".visits").textContent = d.count; el.hidden = false; })
+      .then(function (d) { if (!d || !d.count) return; var s = el.querySelector(".count-line"); s.textContent = "You're one of "; var b = document.createElement("strong"); b.textContent = d.count; s.appendChild(b); s.appendChild(document.createTextNode(" visits to this page so far.")); })
       .catch(function () {});
   }
   if (el) { if ("requestIdleCallback" in window) requestIdleCallback(show); else setTimeout(show, 1500); }
