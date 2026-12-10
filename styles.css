@@ -410,3 +410,12 @@ section h2 {
 .kpi-note { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #BDBDC2; }
 .kpi-note a { color: #F2F2F3; text-underline-offset: 3px; }
 @media (max-width: 700px) { .kpis dl { grid-template-columns: 1fr 1fr; } }
+.funnel { display: grid; gap: 10px; margin-top: 22px; }
+.f-row { display: grid; grid-template-columns: 140px minmax(0, 1fr) 48px; gap: 12px; align-items: center; }
+.f-label { font-size: 15px; color: #BDBDC2; }
+.f-bar { height: 14px; border-radius: 999px; background: #26262A; overflow: hidden; }
+.f-bar i { display: block; height: 100%; width: 0; min-width: 3px; border-radius: inherit; background-image: var(--chrome); transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+.f-row:nth-child(2) .f-bar i { transition-delay: .15s; } .f-row:nth-child(3) .f-bar i { transition-delay: .3s; } .f-row:nth-child(4) .f-bar i { transition-delay: .45s; }
+.f-n { font-size: 17px; font-weight: 800; text-align: right; color: #F2F2F3; }
+@media (max-width: 480px) { .f-row { grid-template-columns: 112px minmax(0, 1fr) 40px; gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { .f-bar i { transition: none; } }

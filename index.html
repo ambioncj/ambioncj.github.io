@@ -358,6 +358,12 @@
           <div><dt>Click-to-conversion</dt><dd class="k-cvr">–</dd></div>
           <div><dt>People who reached out</dt><dd class="k-real">–</dd></div>
         </dl>
+        <div class="funnel" role="img" aria-label="Funnel of visits to clicks to contacts">
+          <div class="f-row"><span class="f-label">Visited</span><span class="f-bar"><i data-f="visits"></i></span><span class="f-n" data-n="visits">–</span></div>
+          <div class="f-row"><span class="f-label">Clicked a link</span><span class="f-bar"><i data-f="clicks"></i></span><span class="f-n" data-n="clicks">–</span></div>
+          <div class="f-row"><span class="f-label">Clicked to email</span><span class="f-bar"><i data-f="conv"></i></span><span class="f-n" data-n="conv">–</span></div>
+          <div class="f-row"><span class="f-label">Reached out</span><span class="f-bar"><i data-f="real"></i></span><span class="f-n" data-n="real">–</span></div>
+        </div>
         <p class="kpi-note">Click-through: visits that clicked email, resume, LinkedIn or the vlog. Conversion: those clicks that went to email me. People who reached out: real emails and messages I got from the site<span class="k-real-asof"></span>. Counting since Dec 10, 2026. <a href="https://ambioncj.goatcounter.com/" target="_blank" rel="noopener">My analytics are public, so check my math.</a></p>
       </div>
   </section>
@@ -525,24 +531,31 @@
   var GC = "https://ambioncj.goatcounter.com/counter/";
   var ids = ["cta-email-nav","cta-email-hero","cta-email-contact","cta-email-popup","cta-resume-nav","cta-resume-hero","cta-resume-contact","cta-linkedin-contact","cta-linkedin-footer","cta-vlog"];
   function num(p) { return fetch(GC + encodeURIComponent(p) + ".json").then(function (r) { return r.ok ? r.json() : { count: "0" }; }).then(function (d) { return parseInt(String(d.count).replace(/\D/g, ""), 10) || 0; }).catch(function () { return 0; }); }
-  function pct(a, b) { if (!b) return "0%"; var v = a / b * 100; return (v >= 10 ? Math.round(v) : v.toFixed(1)) + "%"; }
+  function pct(a, b) { if (!b || !a) return "0%"; var v = a / b * 100; return (v >= 10 ? Math.round(v) : v.toFixed(1)) + "%"; }
   function fmt(d) { return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
   box.querySelector(".k-asof").textContent = "(as of " + fmt(new Date()) + ")";
   fetch("data/contacts.json").then(function (r) { return r.json(); }).then(function (c) {
     box.querySelector(".k-real").textContent = String(c.reached_out);
     var p = String(c.as_of).split("-"); box.querySelector(".k-real-asof").textContent = ", as of " + fmt(new Date(+p[0], p[1] - 1, +p[2]));
-  }).catch(function () {});
+  }).catch(function () {}).then(start);
   function go() {
     Promise.all([num("TOTAL")].concat(ids.map(num))).then(function (v) {
       var visits = v[0], counts = v.slice(1), clicks = 0, conv = 0;
       counts.forEach(function (c, i) { clicks += c; if (ids[i].indexOf("cta-email") === 0) conv += c; });
       if (!visits) return;
+      var real = parseInt(box.querySelector(".k-real").textContent, 10) || 0;
+      var f = { visits: visits, clicks: clicks, conv: conv, real: real };
+      Object.keys(f).forEach(function (k) {
+        box.querySelector('[data-n="' + k + '"]').textContent = f[k].toLocaleString();
+        box.querySelector('[data-f="' + k + '"]').style.width = Math.max(0, Math.min(100, f[k] / visits * 100)) + "%";
+      });
+      box.classList.add("ready");
       box.querySelector(".k-visits").textContent = visits.toLocaleString();
       box.querySelector(".k-ctr").textContent = pct(clicks, visits);
       box.querySelector(".k-cvr").textContent = pct(conv, clicks);
     });
   }
-  if ("IntersectionObserver" in window) { new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); go(); } }, { rootMargin: "400px" }).observe(box); } else { go(); }
+  function start() { if ("IntersectionObserver" in window) { new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); go(); } }, { rootMargin: "400px" }).observe(box); } else { go(); } }
 })();
 </script>
 <script data-goatcounter="https://ambioncj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
