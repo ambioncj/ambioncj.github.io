@@ -286,6 +286,12 @@
   </section>
 </main>
 
+<aside class="psst" role="dialog" aria-live="polite" aria-label="A note from the site" hidden>
+  <button class="psst-x" type="button" aria-label="Close">&times;</button>
+  <p class="psst-kicker">Psst. It's the website talking.</p>
+  <p class="psst-body">You've been reading about CJ for <strong class="psst-time">a while</strong>. That's longer than most recruiters spend on a resume, so I think you like him. Want to just say hi?</p>
+  <div class="psst-actions"><a class="btn btn-invert psst-go" href="mailto:cjambion@gmail.com?subject=Your%20website%20told%20me%20to%20email%20you">Email CJ</a><button class="psst-no" type="button">Keep reading</button></div>
+</aside>
 <dialog class="viewer" aria-label="Full-size image">
   <button class="viewer-close" type="button" aria-label="Close">Close</button>
   <img alt="">
@@ -407,6 +413,32 @@
       .catch(function () {});
   }
   if (el) { if ("requestIdleCallback" in window) requestIdleCallback(show); else setTimeout(show, 1500); }
+})();
+</script>
+<script>
+(function () {
+  var box = document.querySelector(".psst"); if (!box) return;
+  try { if (localStorage.getItem("psst-seen")) return; } catch (e) {}
+  var start = Date.now(), shown = false, deep = false;
+  function secs() { var s = Math.round((Date.now() - start) / 1000); return s < 60 ? s + " seconds" : Math.floor(s / 60) + " min " + (s % 60) + " sec"; }
+  function show() {
+    if (shown || document.hidden) return; shown = true;
+    var n = document.querySelector(".visit-n");
+    box.querySelector(".psst-time").textContent = secs();
+    if (n && n.textContent) box.querySelector(".psst-kicker").textContent = "Psst, visitor " + n.textContent + ". It's the website talking.";
+    box.hidden = false; requestAnimationFrame(function () { box.classList.add("in"); });
+    try { localStorage.setItem("psst-seen", "1"); } catch (e) {}
+  }
+  function close() { box.classList.remove("in"); setTimeout(function () { box.hidden = true; }, 300); }
+  box.querySelector(".psst-x").addEventListener("click", close);
+  box.querySelector(".psst-no").addEventListener("click", close);
+  box.querySelector(".psst-go").addEventListener("click", function () { setTimeout(close, 200); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && shown) close(); });
+  var target = document.getElementById("ch4");
+  if (target && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es, o) { es.forEach(function (x) { if (x.isIntersecting) { deep = true; o.disconnect(); } }); }).observe(target);
+  }
+  var t = setInterval(function () { var s = (Date.now() - start) / 1000; if ((deep && s > 25) || s > 75) { clearInterval(t); show(); } }, 1000);
 })();
 </script>
 <script data-goatcounter="https://ambioncj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

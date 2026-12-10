@@ -335,3 +335,15 @@ section h2 {
 .visit-tag strong { font-weight: 800; }
 @keyframes tagIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .visit-tag { animation: none; } }
+
+/* Fourth-wall note: shown once, after real reading */
+.psst { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: min(360px, calc(100vw - 32px)); padding: 20px 20px 18px; border-radius: 16px; background: var(--grain), var(--night); color: #F2F2F3; border: 1px solid #3A3A3F; box-shadow: 0 18px 50px rgba(0,0,0,.28); opacity: 0; transform: translateY(16px) scale(.98); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.9,.3,1.2); }
+.psst.in { opacity: 1; transform: none; }
+.psst-kicker { margin: 0 28px 8px 0; font-size: 15px; font-weight: 700; background-image: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.psst-body { margin: 0; font-size: 16px; line-height: 1.5; color: #D6D6DA; }
+.psst-body strong { color: #fff; }
+.psst-actions { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.psst-no { background: none; border: 0; padding: 10px 4px; color: #BDBDC2; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.psst-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #BDBDC2; font-size: 22px; line-height: 1; cursor: pointer; }
+.psst-x:hover, .psst-no:hover { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .psst { transition: opacity .2s ease; transform: none; } }
