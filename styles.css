@@ -399,3 +399,13 @@ section h2 {
 .vault-lock:hover .vault-btn { background: #3A3A3F; }
 @media (prefers-reduced-motion: reduce) { .vault-lock .shackle, .vault-lock:hover .lock { transition: none; animation: none; } }
 .vault-peek .vlog-list li:nth-child(n+3) { display: none; }
+/* Live report card */
+.kpis { margin-top: clamp(28px, 4vw, 44px); padding-top: 20px; border-top: 1px solid #3A3A3F; max-width: 760px; }
+.kpi-h { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #BDBDC2; }
+.kpis dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.kpis dl > div { min-width: 0; }
+.kpis dt { font-size: 15px; color: #BDBDC2; }
+.kpis dd { margin: 2px 0 0; font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; background-image: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.kpi-note { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #BDBDC2; }
+.kpi-note a { color: #F2F2F3; text-underline-offset: 3px; }
+@media (max-width: 480px) { .kpis dl { grid-template-columns: 1fr 1fr; } .kpis dl > div:first-child { grid-column: 1 / -1; } }
