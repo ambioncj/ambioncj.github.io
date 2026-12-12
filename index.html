@@ -109,7 +109,7 @@ a { color: inherit; }
 .orb-fly { position: fixed; left: 0; top: 0; z-index: 30; width: 250px; height: 250px; transform-origin: 0 0; will-change: transform; border-radius: 50%; pointer-events: none; }
 .orb-fly.docked { pointer-events: auto; cursor: pointer; }
 .orb-fly img, .orb-fly canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .8s ease; }
-.orb-fly canvas { opacity: 0; filter: brightness(var(--lit, .55)) contrast(1.05); transition: opacity .8s ease, filter .9s ease; } .orb-fly:not(.docked) canvas { filter: none; } .orb-fly.ready canvas { opacity: 1; } .orb-fly.ready img { opacity: 0; }
+.orb-fly canvas { opacity: 0; transition: opacity .8s ease; } .orb-fly.ready canvas { opacity: 1; } .orb-fly.ready img { opacity: 0; }
 .orb-fly::before { content: ""; position: absolute; left: 50%; bottom: 97%; width: 2px; height: 100vh; margin-left: -1px; background: linear-gradient(to top, #8a8a90, transparent); opacity: var(--string, .5); }
 
 /* ===== Receipts ===== */
@@ -303,7 +303,8 @@ footer.end nav { display: flex; gap: 18px; flex-wrap: wrap; }
 /* Spotlight on buttons */
 .stage { position: fixed; inset: 0; z-index: 24; pointer-events: none; opacity: 0; transition: opacity .45s ease; background: radial-gradient(ellipse var(--sw, 150px) var(--sh, 90px) at var(--sx2, 50%) var(--sy2, 50%), rgba(0,0,0,0) 0%, rgba(0,0,0,0) 55%, rgba(6,6,8,.82) 100%); }
 .stage::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255,255,255,.16), rgba(255,255,255,.04)); clip-path: polygon(calc(var(--bx, 50%) - 8px) var(--by, 0px), calc(var(--bx, 50%) + 8px) var(--by, 0px), calc(var(--sx2, 50%) + var(--sw, 150px) * .5) var(--sy2, 50%), calc(var(--sx2, 50%) - var(--sw, 150px) * .5) var(--sy2, 50%)); }
-.orb-fly.glow { filter: drop-shadow(0 0 18px rgba(255,255,255,.9)) drop-shadow(0 0 4px #fff); }
+.orb-fly { transition: box-shadow .5s ease; }
+.orb-fly.glow { box-shadow: 0 0 90px 24px rgba(255,255,255,.8); }
 .locked-door .door { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2740%27%20height%3D%2740%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%230B2238%27%20stroke-width%3D%275.5%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%2729%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M24%2024%205%205M10%2010l-4%204M15%2015l-4%204%27/%3E%3C/g%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%2729%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M24%2024%205%205M10%2010l-4%204M15%2015l-4%204%27/%3E%3C/g%3E%3C/svg%3E") 5 5, pointer; }
 .door .keyhole { display: none; }
 .locked-door .door .keyhole { display: block; position: relative; width: 36px; height: 36px; margin: 0 auto 8px; }
@@ -316,7 +317,7 @@ footer.end nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .lit-tip.on { opacity: 1; transform: none; }
 .lit-tip b { color: #E9B949; }
 @media (max-width: 600px) { .lit-tip { right: calc(18px + 62px); bottom: calc(18px + 12px + env(safe-area-inset-bottom, 0px)); } }
-.door { cursor: pointer; }
+.door { cursor: pointer; will-change: transform; }
 .door.knock { animation: knock .55s ease; }
 @keyframes knock { 0%, 100% { transform: rotateY(calc(var(--open, 0) * -104deg)); } 20%, 60% { transform: rotateY(calc(var(--open, 0) * -104deg - 3deg)); } 40%, 80% { transform: rotateY(calc(var(--open, 0) * -104deg + 1deg)); } }
 .knock-say { position: absolute; z-index: 3; top: 14%; left: 0; right: 0; text-align: center; font-size: clamp(22px, 2.4vw, 32px); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
@@ -382,7 +383,8 @@ body.scrolled .corner { mix-blend-mode: normal; color: var(--fg); transition: co
 body.scrolled .c-tl, body.scrolled .c-tr { top: calc(env(safe-area-inset-top, 0px) + 18px); }
 .lit-tip { right: auto !important; bottom: auto !important; left: 50%; top: calc(66px + env(safe-area-inset-top, 0px)); transform: translate(-50%, -6px) !important; }
 .lit-tip.on { transform: translate(-50%, 0) !important; }
-.orb-fly.docked { filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
+.orb-fly.docked { box-shadow: 0 22px 50px rgba(0,0,0,.28); }
+.orb-fly.docked.glow { box-shadow: 0 0 120px 40px rgba(255,255,255,.85); }
 .key-toast { top: auto !important; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 body.toasting #hire .scroll-hint { opacity: 0 !important; }
 /* outside, the light comes from the sun */
@@ -484,7 +486,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
 
 <!-- Intro: a dark room -->
 <div class="intro" id="intro" aria-hidden="true">
-  <img class="flat" src="assets/orb-192.png" alt="" width="192" height="192">
+  <img decoding="async" class="flat" src="assets/orb-192.png" alt="" width="192" height="192">
   <canvas></canvas>
   <div class="torch"></div>
   <div class="say"><p class="serif">It's dark in here.</p><small class="hint">Move your light over the ball.</small></div>
@@ -500,7 +502,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
     <header class="hero">
       <div class="spots shimmer" aria-hidden="true"></div>
       <div class="orb-home" aria-hidden="true"></div>
-      <p class="hi"><span class="av"><picture><source srcset="assets/cj-headshot.webp" type="image/webp"><img src="assets/cj-headshot.jpg" alt="" width="400" height="400"></picture></span>Hi, I'm</p>
+      <p class="hi"><span class="av"><picture><source srcset="assets/cj-headshot.webp" type="image/webp"><img decoding="async" src="assets/cj-headshot.jpg" alt="" width="400" height="400"></picture></span>Hi, I'm</p>
       <h1 class="headline"><span class="l1">Christian Josh</span> <span class="l2 serif">Ambion.</span></h1>
       <p class="statement serif">I make marketing that brings people in the door, and I show you exactly what it earned.</p>
       <p class="hero-sub"><span class="dotlive" aria-hidden="true"></span>Creative marketer in Seattle. Email, social, brand, photo and video. Open to full-time roles now.</p>
@@ -523,10 +525,10 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
         <li class="live"><span class="t-n v-live">Live</span><span class="t-s"><span class="dotlive" aria-hidden="true"></span><span class="v-live-s">visits to this site so far, counted live.</span></span></li>
       </ul>
       <div class="foot rise"><p class="logos-k">Brands I've marketed for</p><ul class="logos" aria-label="Drip Tea, Zeacon, Univera, Lens">
-        <li><img src="assets/logos/driptea.png" alt="Drip Tea" height="96" width="377"></li>
-        <li class="zc"><img src="assets/logos/zeacon.png" alt="Zeacon" height="96" width="623"></li>
-        <li><img src="assets/logos/univera.png" alt="Univera" height="96" width="290"></li>
-        <li class="lens"><img src="assets/orb-96.png" alt="" height="96" width="96"><span>Lens</span></li>
+        <li><img decoding="async" src="assets/logos/driptea.png" alt="Drip Tea" height="96" width="377"></li>
+        <li class="zc"><img decoding="async" src="assets/logos/zeacon.png" alt="Zeacon" height="96" width="623"></li>
+        <li><img decoding="async" src="assets/logos/univera.png" alt="Univera" height="96" width="290"></li>
+        <li class="lens"><img decoding="async" src="assets/orb-96.png" alt="" height="96" width="96"><span>Lens</span></li>
       </ul><a class="chip visit-tag" href="#hire" hidden>Visitor <strong class="visit-n"></strong>. Yes, I'm counting.</a></div>
     </div>
   </section>
@@ -565,7 +567,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
         <p>That habit of seeing a project through from concept to delivery is still how I work.</p>
       </div>
       <div class="work">
-        <figure class="develop rise"><picture><source srcset="assets/lens-portrait.webp" type="image/webp"><img src="assets/lens-portrait.jpg" alt="Portrait session overlooking downtown Seattle, shot by CJ" width="700" height="1050" loading="lazy" style="max-height:82vh;width:auto;margin-left:auto"></picture><figcaption class="cap muted" style="text-align:right">A portrait session I shot in downtown Seattle.</figcaption></figure>
+        <figure class="develop rise"><picture><source srcset="assets/lens-portrait.webp" type="image/webp"><img decoding="async" src="assets/lens-portrait.jpg" alt="Portrait session overlooking downtown Seattle, shot by CJ" width="700" height="1050" loading="lazy" style="max-height:82vh;width:auto;margin-left:auto"></picture><figcaption class="cap muted" style="text-align:right">A portrait session I shot in downtown Seattle.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -591,8 +593,8 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
         </dl>
       </div>
       <div class="work">
-        <figure class="develop rise"><picture><source srcset="assets/driptea-menu-classics.webp" type="image/webp"><img src="assets/driptea-menu-classics.jpg" alt="Drip Tea classics menu board with fruit teas, milk teas and soft serve" width="1600" height="901" loading="lazy"></picture></figure>
-        <figure class="develop rise"><picture><source srcset="assets/driptea-menu-designer.webp" type="image/webp"><img src="assets/driptea-menu-designer.jpg" alt="Drip Tea designer drinks menu with photographed cups" width="1600" height="901" loading="lazy"></picture><figcaption class="cap muted">Menu boards I designed and photographed for the shop's screens.</figcaption></figure>
+        <figure class="develop rise"><picture><source srcset="assets/driptea-menu-classics.webp" type="image/webp"><img decoding="async" src="assets/driptea-menu-classics.jpg" alt="Drip Tea classics menu board with fruit teas, milk teas and soft serve" width="1600" height="901" loading="lazy"></picture></figure>
+        <figure class="develop rise"><picture><source srcset="assets/driptea-menu-designer.webp" type="image/webp"><img decoding="async" src="assets/driptea-menu-designer.jpg" alt="Drip Tea designer drinks menu with photographed cups" width="1600" height="901" loading="lazy"></picture><figcaption class="cap muted">Menu boards I designed and photographed for the shop's screens.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -620,9 +622,9 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
       <div class="work">
         <figure class="develop rise"><video data-src="assets/zeacon-live-studio.mp4" poster="assets/zeacon-poster.jpg" preload="none" muted loop playsinline controls width="960" height="540" aria-label="Zeacon Live Studio launch page video"></video><figcaption class="cap muted">Launch page hero video I made for Zeacon Live Studio.</figcaption></figure>
         <figure class="develop rise"><div class="g3">
-          <picture><source srcset="assets/zeacon-brand-1.webp" type="image/webp"><img src="assets/zeacon-brand-1.jpg" alt="Zeacon brand identity guide cover" width="1200" height="675" loading="lazy"></picture>
-          <picture><source srcset="assets/zeacon-brand-3.webp" type="image/webp"><img src="assets/zeacon-brand-3.jpg" alt="Zeacon brand guide page" width="1200" height="675" loading="lazy"></picture>
-          <picture><source srcset="assets/zeacon-brand-5.webp" type="image/webp"><img src="assets/zeacon-brand-5.jpg" alt="Zeacon brand guide page" width="1200" height="675" loading="lazy"></picture>
+          <picture><source srcset="assets/zeacon-brand-1.webp" type="image/webp"><img decoding="async" src="assets/zeacon-brand-1.jpg" alt="Zeacon brand identity guide cover" width="1200" height="675" loading="lazy"></picture>
+          <picture><source srcset="assets/zeacon-brand-3.webp" type="image/webp"><img decoding="async" src="assets/zeacon-brand-3.jpg" alt="Zeacon brand guide page" width="1200" height="675" loading="lazy"></picture>
+          <picture><source srcset="assets/zeacon-brand-5.webp" type="image/webp"><img decoding="async" src="assets/zeacon-brand-5.jpg" alt="Zeacon brand guide page" width="1200" height="675" loading="lazy"></picture>
         </div><figcaption class="cap muted">Pages from the Zeacon brand identity guide I designed, 2022.</figcaption></figure>
       </div>
     </div>
@@ -666,13 +668,13 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
         </dl>
         <figure class="develop rise"><video data-src="assets/aloe-hero.mp4" poster="assets/aloe-poster.jpg" preload="none" muted loop playsinline controls width="960" height="540" aria-label="Aloe.com homepage hero video"></video><figcaption class="cap muted">Homepage hero video I made for Aloe.com.</figcaption></figure>
         <figure class="develop rise"><div class="g2">
-          <picture><source srcset="assets/univera-july-email.webp" type="image/webp"><img src="assets/univera-july-email.jpg" alt="Univera 4th of July email: spend $30, get Aloe in the Raw free, promo code USA" width="1251" height="1251" loading="lazy"></picture>
-          <picture><source srcset="assets/univera-km-ig.webp" type="image/webp"><img src="assets/univera-km-ig.jpg" alt="Univera Km New Year flash sale Instagram ad, 20 percent off" width="1200" height="1200" loading="lazy"></picture>
+          <picture><source srcset="assets/univera-july-email.webp" type="image/webp"><img decoding="async" src="assets/univera-july-email.jpg" alt="Univera 4th of July email: spend $30, get Aloe in the Raw free, promo code USA" width="1251" height="1251" loading="lazy"></picture>
+          <picture><source srcset="assets/univera-km-ig.webp" type="image/webp"><img decoding="async" src="assets/univera-km-ig.jpg" alt="Univera Km New Year flash sale Instagram ad, 20 percent off" width="1200" height="1200" loading="lazy"></picture>
         </div><figcaption class="cap muted">An email and an Instagram ad I designed for Univera promotions.</figcaption></figure>
         <figure class="develop rise"><div class="g3">
-          <picture><source srcset="assets/aloe-brand-1.webp" type="image/webp"><img src="assets/aloe-brand-1.jpg" alt="Aloe by Univera brand guidelines cover" width="1200" height="675" loading="lazy"></picture>
-          <picture><source srcset="assets/aloe-brand-3.webp" type="image/webp"><img src="assets/aloe-brand-3.jpg" alt="Aloe brand guidelines page" width="1200" height="675" loading="lazy"></picture>
-          <picture><source srcset="assets/aloe-brand-4.webp" type="image/webp"><img src="assets/aloe-brand-4.jpg" alt="Aloe brand guidelines page" width="1200" height="675" loading="lazy"></picture>
+          <picture><source srcset="assets/aloe-brand-1.webp" type="image/webp"><img decoding="async" src="assets/aloe-brand-1.jpg" alt="Aloe by Univera brand guidelines cover" width="1200" height="675" loading="lazy"></picture>
+          <picture><source srcset="assets/aloe-brand-3.webp" type="image/webp"><img decoding="async" src="assets/aloe-brand-3.jpg" alt="Aloe brand guidelines page" width="1200" height="675" loading="lazy"></picture>
+          <picture><source srcset="assets/aloe-brand-4.webp" type="image/webp"><img decoding="async" src="assets/aloe-brand-4.jpg" alt="Aloe brand guidelines page" width="1200" height="675" loading="lazy"></picture>
         </div><figcaption class="cap muted">Pages from the Aloe by Univera brand guidelines I designed, 2022.</figcaption></figure>
       </div>
     </div>
@@ -696,8 +698,8 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
       </div>
       <div class="work">
         <figure class="develop rise"><div class="g2">
-          <picture><source srcset="assets/driptea-tiger-milk.webp" type="image/webp"><img src="assets/driptea-tiger-milk.jpg" alt="Drip Tea tiger milk drink" width="600" height="900" loading="lazy"></picture>
-          <picture><source srcset="assets/driptea-shake.webp" type="image/webp"><img src="assets/driptea-shake.jpg" alt="Drip Tea shake" width="600" height="900" loading="lazy"></picture>
+          <picture><source srcset="assets/driptea-tiger-milk.webp" type="image/webp"><img decoding="async" src="assets/driptea-tiger-milk.jpg" alt="Drip Tea tiger milk drink" width="600" height="900" loading="lazy"></picture>
+          <picture><source srcset="assets/driptea-shake.webp" type="image/webp"><img decoding="async" src="assets/driptea-shake.jpg" alt="Drip Tea shake" width="600" height="900" loading="lazy"></picture>
         </div><figcaption class="cap muted">Product photos I shot for Drip Tea.</figcaption></figure>
       </div>
     </div>
@@ -723,7 +725,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
   <section class="room" id="about" data-bg="#ECEBE7" data-fg="#141416" data-name="About me">
     <div class="about">
       <div class="photos rise">
-        <div class="p1"><picture><source srcset="assets/cj-sunset.webp" type="image/webp"><img src="assets/cj-sunset.jpg" alt="CJ smiling in a black shirt and silver tie at sunset" width="900" height="1125" loading="lazy"></picture></div>
+        <div class="p1"><picture><source srcset="assets/cj-sunset.webp" type="image/webp"><img decoding="async" src="assets/cj-sunset.jpg" alt="CJ smiling in a black shirt and silver tie at sunset" width="900" height="1125" loading="lazy"></picture></div>
       </div>
       <div class="rise">
         <p class="k muted" style="margin:0 0 10px;font-weight:600">About me</p>
@@ -757,10 +759,10 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
         <div class="btns"><a class="btn" data-goatcounter-click="cta-vlog" href="https://www.instagram.com/ambioncj/" target="_blank" rel="noopener">Ask for access on @ambioncj</a></div>
       </div>
       <a class="reel rise" data-goatcounter-click="cta-vlog-reel" href="https://www.instagram.com/ambioncj/" target="_blank" rel="noopener" aria-label="The vlog is on Instagram close friends, @ambioncj">
-        <figure class="cv c1"><img src="assets/vlog-jun-640.webp" alt="" width="640" height="360" loading="lazy"></figure>
-        <figure class="cv c2"><img src="assets/vlog-jul-640.webp" alt="" width="640" height="360" loading="lazy"></figure>
-        <figure class="cv c3"><img src="assets/vlog-aug-640.webp" alt="" width="640" height="360" loading="lazy"></figure>
-        <figure class="pol"><img src="assets/cj-party.webp" alt="CJ laughing under party lights" width="700" height="875" loading="lazy"><figcaption class="serif">me, mid after‑party</figcaption></figure>
+        <figure class="cv c1"><img decoding="async" src="assets/vlog-jun-640.webp" alt="" width="640" height="360" loading="lazy"></figure>
+        <figure class="cv c2"><img decoding="async" src="assets/vlog-jul-640.webp" alt="" width="640" height="360" loading="lazy"></figure>
+        <figure class="cv c3"><img decoding="async" src="assets/vlog-aug-640.webp" alt="" width="640" height="360" loading="lazy"></figure>
+        <figure class="pol"><img decoding="async" src="assets/cj-party.webp" alt="CJ laughing under party lights" width="700" height="875" loading="lazy"><figcaption class="serif">me, mid after‑party</figcaption></figure>
         <span class="lock"><span class="hole"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="11" r="5.5" fill="#141416"/><path d="M12 14h6l2 11h-10z" fill="#141416"/></svg></span><strong class="serif">Close friends only</strong><span>Ask me for access on Instagram</span></span>
       </a>
     </div>
@@ -814,7 +816,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
 <div class="stage" aria-hidden="true"></div>
 <div class="topbar" aria-hidden="true"></div>
 <p class="lit-tip" aria-live="polite"></p>
-<a class="orb-fly" href="#lobby" aria-label="Back to top"><img src="assets/orb-192.png" alt="" width="192" height="192"><canvas></canvas></a>
+<a class="orb-fly" href="#lobby" aria-label="Back to top"><img decoding="async" src="assets/orb-192.png" alt="" width="192" height="192"><canvas></canvas></a>
 
 <div class="key-toast" role="status" aria-live="polite"><span class="ki"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#141416" stroke-width="3.5" stroke-linecap="round"><path d="M4 22h26M11 22v6M17 22v5"/><circle cx="35" cy="22" r="6"/></g></svg></span><span><b>You've got the key to my next chapter.</b><span class="kt">It opens the last door, just ahead. Use it and we'll head outside.</span></span></div>
 <p class="key-tip" aria-hidden="true">Click to turn the key</p>
@@ -822,7 +824,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
 <div class="psst-wrap" hidden>
 <aside class="psst" role="dialog" aria-modal="true" aria-labelledby="psst-h">
   <button class="psst-x" type="button" aria-label="Close">&times;</button>
-  <p class="who"><img src="assets/cj-headshot-200.webp" alt="" width="52" height="52"><span><b>Hey, it's CJ.</b><span>Seattle, <span class="clock">--:--</span></span></span></p>
+  <p class="who"><img decoding="async" src="assets/cj-headshot-200.webp" alt="" width="52" height="52"><span><b>Hey, it's CJ.</b><span>Seattle, <span class="clock">--:--</span></span></span></p>
   <h3 class="serif" id="psst-h">I noticed you're lingering.</h3>
   <p class="psst-body">You've been here <strong class="psst-time">a while</strong>. Instead of reading about me, why not get to know me? I'd love a quick call or an interview.</p>
   <div class="psst-actions"><a class="btn psst-go" data-goatcounter-click="cta-email-popup" href="mailto:cjambion@gmail.com?subject=Let%27s%20set%20up%20a%20call%2C%20CJ">Email me to set it up</a><button class="psst-no" type="button">Keep looking</button></div>
@@ -843,7 +845,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
 
   /* Mouse position for lights that follow you */
   var mxv = 0, myv = 0;
-  if (fine && !reduce) addEventListener("mousemove", function (e) { mxv = e.clientX / innerWidth - .5; myv = e.clientY / innerHeight - .5; root.style.setProperty("--px", mxv.toFixed(3)); root.style.setProperty("--py", myv.toFixed(3)); }, { passive: true });
+  if (fine && !reduce) { var mvT = false, mvEls = $$(".spots.follow, .tiles"); addEventListener("mousemove", function (e) { mxv = e.clientX / innerWidth - .5; myv = e.clientY / innerHeight - .5; if (mvT) return; mvT = true; requestAnimationFrame(function () { mvT = false; var x = mxv.toFixed(3), y = myv.toFixed(3); mvEls.forEach(function (el) { el.style.setProperty("--px", x); el.style.setProperty("--py", y); }); }); }, { passive: true }); }
 
   /* Lights: shimmer in the hero, follow the mouse in the rooms */
   $$(".spots").forEach(function (box) {
@@ -866,14 +868,17 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
   var rooms = $$(".room"), current = null;
   rooms.forEach(function (r) { if (r.dataset.door) { r.style.setProperty("--door", r.dataset.door); r.style.setProperty("--doorfg", r.dataset.doorfg); } });
   function enter(room) { if (room === current) return; current = room; root.style.setProperty("--bg", room.dataset.bg); root.style.setProperty("--fg", room.dataset.fg); var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", room.dataset.bg); }
-  function whichRoom() { var mid = innerHeight * .5, pick = rooms[0]; rooms.forEach(function (r) { if (r.getBoundingClientRect().top <= mid) pick = r; }); enter(pick); }
+  function whichRoom() { var mid = innerHeight * .5, pick = rooms[0]; rooms.forEach(function (r) { if (r.getBoundingClientRect().top <= mid) pick = r; }); return pick; }
   var doorways = $$(".doorway");
   function doors() {
-    doorways.forEach(function (d) {
-      var r = d.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-      var p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1), open = reduce ? 1 : ease(clamp(p * 1.6, 0, 1)), tt = clamp((p - .3) * 2.6, 0, 1), room = d.closest(".room");
+    var H = innerHeight, todo = [];
+    doorways.forEach(function (d) { var r = d.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return; todo.push([d, r.top, r.height]); });
+    todo.forEach(function (it) {
+      var d = it[0], p = clamp(-it[1] / Math.max(1, it[2] - H), 0, 1), open = reduce ? 1 : ease(clamp(p * 1.6, 0, 1)), tt = clamp((p - .3) * 2.6, 0, 1), room = d.closest(".room");
       if (room.classList.contains("locked-door")) { open = 0; tt = 0; }
-      d.style.setProperty("--open", open.toFixed(3)); d.style.setProperty("--tt", tt.toFixed(3)); d.style.setProperty("--glow", open.toFixed(3));
+      var o = open.toFixed(3), t = tt.toFixed(3);
+      if (d._o !== o) { d._o = o; d.style.setProperty("--open", o); d.style.setProperty("--glow", o); }
+      if (d._t !== t) { d._t = t; d.style.setProperty("--tt", t); }
       room.classList.toggle("open", open > .5);
       if (open > .5) light(room);
     });
@@ -887,7 +892,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
   function unlock(room) {
     if (room.dataset.unlocking) return; room.dataset.unlocking = "1";
     var door = $(".door", room), say = $(".knock-say", room), d = $(".doorway", room);
-    keyTip.classList.remove("on"); door.classList.add("turning"); say.classList.add("on");
+    keyTip.classList.remove("on"); $(".key-toast").classList.remove("on"); body.classList.remove("toasting"); door.classList.add("turning"); say.classList.add("on");
     setTimeout(function () {
       say.classList.remove("on"); door.classList.add("swing"); d.style.setProperty("--open", "1"); d.style.setProperty("--glow", "1");
       setTimeout(function () { walkThrough(room, door); }, reduce ? 0 : 650);
@@ -926,7 +931,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
   var litRooms = {}, ROOMS = ["ch1", "ch2", "ch3", "ch4", "ch5", "hire"], tip = $(".lit-tip"), tipT;
   function tipText() { var n = Object.keys(litRooms).length; return n >= ROOMS.length ? "All <b>6 of 6</b> rooms lit. Thanks for staying." : "<b>" + n + " of 6</b> rooms lit"; }
   function showTip(ms) { tip.innerHTML = tipText(); tip.classList.add("on"); clearTimeout(tipT); if (ms) tipT = setTimeout(function () { tip.classList.remove("on"); }, ms); }
-  function light(room) { var id = room.id; if (ROOMS.indexOf(id) < 0 || litRooms[id]) return; litRooms[id] = 1; var n = Object.keys(litRooms).length; $(".orb-fly").style.setProperty("--lit", (.55 + .45 * n / ROOMS.length).toFixed(2)); showTip(2600); }
+  function light(room) { var id = room.id; if (ROOMS.indexOf(id) < 0 || litRooms[id]) return; litRooms[id] = 1; var n = Object.keys(litRooms).length; window.__litLevel = .55 + .45 * n / ROOMS.length; showTip(2600); }
 
   /* The disco ball: built from the hand-traced mark */
   var three = null;
@@ -948,8 +953,11 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
   /* Corner ball: starts in the hero, flies to the corner, stays */
   var fly = $(".orb-fly"), home = $(".orb-home");
   window.__ball = { x: 0, y: 0, s: 0 };
+  var fLast = "";
   function flight() {
     var y = window.scrollY, p = clamp(y / (innerHeight * .7), 0, 1), e = ease(p);
+    var key = p >= 1 ? "d" + innerWidth : y + "," + innerWidth + "," + innerHeight + "," + (introDone ? 1 : 0);
+    if (key === fLast && !fly._force) return; fLast = key; fly._force = false;
     var a = home.getBoundingClientRect(), small = innerWidth < 600 ? 40 : 46;
     var size = a.width + (small - a.width) * e;
     var tx = innerWidth / 2 - small / 2, ty = (innerWidth < 600 ? 12 : 9);
@@ -957,8 +965,10 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
     fly.style.transform = "translate3d(" + x.toFixed(1) + "px," + yy.toFixed(1) + "px,0) scale(" + (size / 250).toFixed(4) + ")";
     fly.style.setProperty("--string", Math.max(0, .55 - p * 1.6).toFixed(2));
     window.__ball = { x: x + size / 2, y: yy + size / 2, s: size };
-    fly.classList.toggle("docked", p >= 1); body.classList.toggle("scrolled", p > .6);
+    if (fly.classList.contains("docked") !== (p >= 1)) fly.classList.toggle("docked", p >= 1); if (body.classList.contains("scrolled") !== (p > .6)) body.classList.toggle("scrolled", p > .6);
   }
+  fly._force = true; addEventListener("load", function () { fly._force = true; }); if (document.fonts) document.fonts.ready.then(function () { fly._force = true; });
+  setInterval(function () { if (!fly.classList.contains("docked")) fly._force = true; }, 400);
   (function tickBall() { flight(); requestAnimationFrame(tickBall); })();
   fly.addEventListener("mouseenter", function () { if (fly.classList.contains("docked")) showTip(0); });
   fly.addEventListener("mouseleave", function () { tip.classList.remove("on"); });
@@ -972,7 +982,8 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
       scene.add(new T.AmbientLight(0xffffff, .5)); var key = new T.DirectionalLight(0xffffff, .85); key.position.set(3, 3, 5); scene.add(key);
       var p1 = new T.PointLight(0xffffff, 1.4, 20), p2 = new T.PointLight(0xffffff, .9, 20); scene.add(p1); scene.add(p2);
       var t0 = performance.now();
-      (function loop(now) { var t = (now - t0) / 1000; ball.rotation.y = (reduce ? 0 : t * .22) + window.scrollY * .0025; key.position.set(mxv * 8, -myv * 8 + 2, 5); p1.position.set(Math.cos(t * .7) * 4, 2.5, Math.sin(t * .7) * 4 + 2); p2.position.set(Math.cos(t * .5 + 2) * -4, -1.5, Math.sin(t * .5 + 2) * 4 + 2); renderer.render(scene, cam); fly.classList.add("ready"); requestAnimationFrame(loop); })(t0);
+      var buf = 250, lastR = 0, amb = scene.children[1], base = [amb.intensity, key.intensity, p1.intensity, p2.intensity];
+      (function loop(now) { requestAnimationFrame(loop); var docked = fly.classList.contains("docked"); if (docked && now - lastR < 33) return; lastR = now; var want = docked ? 96 : 250; if (want !== buf) { buf = want; renderer.setSize(buf, buf, false); } var L = docked ? (window.__litLevel || .55) : 1; amb.intensity = base[0] * L; key.intensity = base[1] * L; p1.intensity = base[2] * L; p2.intensity = base[3] * L; var t = (now - t0) / 1000; ball.rotation.y = (reduce ? 0 : t * .22) + window.scrollY * .0025; key.position.set(mxv * 8, -myv * 8 + 2, 5); p1.position.set(Math.cos(t * .7) * 4, 2.5, Math.sin(t * .7) * 4 + 2); p2.position.set(Math.cos(t * .5 + 2) * -4, -1.5, Math.sin(t * .5 + 2) * 4 + 2); renderer.render(scene, cam); if (!fly._ready) { fly._ready = 1; fly.classList.add("ready"); } })(t0);
     } catch (e) {}
   }
 
@@ -1072,7 +1083,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
   } else { $$(".rise, .develop").forEach(function (el) { el.classList.add("in"); }); }
 
   var ticking = false;
-  function onScroll() { ticking = false; whichRoom(); doors(); }
+  function onScroll() { ticking = false; var pick = whichRoom(); doors(); enter(pick); }
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener("resize", onScroll); onScroll();
 
