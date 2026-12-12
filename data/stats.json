@@ -1,7 +1,25 @@
 {
  "source": "https://ambioncj.goatcounter.com",
  "days": [
-  {"date": "2026-12-10", "visits": 13}
+  {
+   "date": "2026-12-10",
+   "visits": 13
+  },
+  {
+   "date": "2026-12-11",
+   "visits": 39,
+   "read-to-end": 3,
+   "cta-email-nav": 0,
+   "cta-email-hero": 1,
+   "cta-email-contact": 0,
+   "cta-email-popup": 0,
+   "cta-resume-nav": 1,
+   "cta-resume-hero": 1,
+   "cta-resume-contact": 0,
+   "cta-linkedin-contact": 1,
+   "cta-linkedin-footer": 0,
+   "cta-vlog": 0
+  }
  ],
- "updated": "2026-12-10"
+ "updated": "2026-12-11"
 }
