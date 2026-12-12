@@ -306,13 +306,15 @@ footer.end nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .orb-fly { transition: box-shadow .5s ease; }
 .orb-fly.glow { box-shadow: 0 0 90px 24px rgba(255,255,255,.8); }
 .locked-door .door { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2740%27%20height%3D%2740%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%230B2238%27%20stroke-width%3D%275.5%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%2729%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M24%2024%205%205M10%2010l-4%204M15%2015l-4%204%27/%3E%3C/g%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%2729%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M24%2024%205%205M10%2010l-4%204M15%2015l-4%204%27/%3E%3C/g%3E%3C/svg%3E") 5 5, pointer; }
-.door .keyhole { display: none; }
-.locked-door .door .keyhole { display: block; position: relative; width: 36px; height: 36px; margin: 0 auto 8px; }
-.locked-door .door .plate > svg { display: none; }
-.door .keyhole svg { width: 100%; height: 100%; display: block; }
-.door .keyhole .kk { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -5px; opacity: 0; transform-origin: 5px 28px; }
-.door.turning .keyhole .kk { animation: turn .75s ease forwards; }
-@keyframes turn { 0% { opacity: 0; transform: translateX(14px) rotate(0); } 35% { opacity: 1; transform: translateX(0) rotate(0); } 100% { opacity: 1; transform: translateX(0) rotate(-90deg); } }
+.door .lock { display: none; }
+.locked-door .door .lock { display: block; position: absolute; z-index: 2; right: calc(5% - 2px); top: calc(50.5% + 36px); width: 18px; height: 30px; }
+.door .lock .esc { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.locked-door .door .lock::before { content: ""; position: absolute; inset: -8px; border-radius: 999px; box-shadow: 0 0 0 0 rgba(233,185,73,.7); animation: lockping 2.2s ease-out infinite; }
+@keyframes lockping { 0% { box-shadow: 0 0 0 0 rgba(233,185,73,.65); } 70%, 100% { box-shadow: 0 0 0 14px rgba(233,185,73,0); } }
+.door .lock .kk { position: absolute; left: 50%; top: 13px; width: 48px; height: 48px; margin: -17px 0 0 -24px; opacity: 0; transform-origin: 24px 16.8px; pointer-events: none; }
+.door.turning .lock .kk { animation: turnkey .8s cubic-bezier(.3,.7,.3,1) forwards; }
+.door.turning .lock::before { animation: none; }
+@keyframes turnkey { 0% { opacity: 0; transform: scale(1.9); } 40% { opacity: 1; transform: scale(1) rotate(0); } 100% { opacity: 1; transform: scale(1) rotate(90deg); } }
 .lit-tip { position: fixed; z-index: 31; right: calc(18px + 70px + env(safe-area-inset-right, 0px)); bottom: calc(18px + 18px + env(safe-area-inset-bottom, 0px)); padding: 8px 14px; border-radius: 999px; background: #141416; color: #F5F3EE; font-size: 14px; font-weight: 600; white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
 .lit-tip.on { opacity: 1; transform: none; }
 .lit-tip b { color: #E9B949; }
@@ -421,6 +423,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
   .js .rise { opacity: 1; transform: none; transition: none; }
   .develop img, .develop video { filter: none; transition: none; }
   .spots.shimmer i, .chip .dot, .cloud { animation: none; }
+  .locked-door .door .lock::before { animation: none; }
   .spots.shimmer i { transform: var(--tf) scale(.8); opacity: calc(var(--o, .7) * .5); }
   #hire.locked-door .door-stage { position: sticky; height: 100vh; height: 100svh; padding: 0; }
   #hire.locked-door .door, #hire.locked-door .door-frame, #hire.locked-door .scroll-hint { display: block; }
@@ -470,7 +473,6 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
   .door .plate { top: 26%; width: 80%; padding: 8px 6px; }
   .door .plate svg { display: none; }
   .door .plate .nm { font-size: 18px; }
-  .locked-door .door .keyhole { width: 24px; height: 24px; margin-bottom: 4px; }
   .door-title h2 { font-size: min(12vw, 22vh); }
   .door-title .story-line { margin-top: 10px; font-size: 16px; }
   .scroll-hint { bottom: 8px; }
@@ -774,8 +776,8 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
       <div class="door-glow"></div>
       <div class="door-title"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 34h21a8 8 0 0 0 0-16 11 11 0 0 0-21 2 7 7 0 0 0 0 14z"/></svg><p class="no">Chapter 06: What's next</p><h2 class="serif">the next chapter</h2><p class="story-line">You've got the key to my next chapter. I'd love for it to be written on your team.</p></div>
       <div class="door-frame"></div>
-      <div class="door" role="button" tabindex="0" aria-label="Unlock the last door"><div></div><div class="plate"><span class="keyhole" aria-hidden="true"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="27" cy="22" r="7" fill="currentColor"/><path d="M23 26h8l3 14H20z" fill="currentColor"/></svg><svg class="kk" viewBox="0 0 44 44"><g fill="none" stroke="#C9A227" stroke-width="4" stroke-linecap="round"><path d="M4 22h28M12 22v6M18 22v5"/><circle cx="36" cy="22" r="5"/></g></svg></span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 34h21a8 8 0 0 0 0-16 11 11 0 0 0-21 2 7 7 0 0 0 0 14z"/></svg><span class="n">Locked</span><span class="nm serif">the next chapter</span></div><div></div><span class="knob"></span></div>
-      <p class="knock-say serif" aria-hidden="true">Click. Unlocked.</p><p class="scroll-hint">Locked. Use your key on the door to open my next chapter.</p>
+      <div class="door" role="button" tabindex="0" aria-label="Unlock the last door"><div></div><div class="plate"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 34h21a8 8 0 0 0 0-16 11 11 0 0 0-21 2 7 7 0 0 0 0 14z"/></svg><span class="n">Locked</span><span class="nm serif">the next chapter</span></div><div></div><span class="knob"></span><span class="lock" aria-hidden="true"><svg class="esc" viewBox="0 0 20 34"><rect x="1" y="1" width="18" height="32" rx="9" fill="url(#escG)" stroke="rgba(0,0,0,.35)"/><defs><linearGradient id="escG" x1="0" x2="1"><stop offset="0" stop-color="#8d8d95"/><stop offset=".45" stop-color="#f2f2f5"/><stop offset="1" stop-color="#7c7c84"/></linearGradient></defs><circle cx="10" cy="13" r="3.2" fill="#141416"/><path d="M8.4 15h3.2l1.2 8H7.2z" fill="#141416"/></svg><svg class="kk" viewBox="0 0 40 40"><g fill="#D4AF37" stroke="#8A6A10" stroke-width="1.5"><path d="M16 22h8v10a4 4 0 0 1-8 0z"/><ellipse cx="20" cy="14" rx="11" ry="10"/></g><ellipse cx="20" cy="14" rx="5" ry="4.2" fill="#141416" opacity=".55"/></svg></span></div>
+      <p class="knock-say serif" aria-hidden="true">Click. Unlocked.</p><p class="scroll-hint">Locked. Use your key on the lock to open my next chapter.</p>
     </div></div>
     <div class="outside">
       <div class="sun" aria-hidden="true"></div>
@@ -819,15 +821,15 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
 <a class="orb-fly" href="#lobby" aria-label="Back to top"><img decoding="async" src="assets/orb-192.png" alt="" width="192" height="192"><canvas></canvas></a>
 
 <div class="key-toast" role="status" aria-live="polite"><span class="ki"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#141416" stroke-width="3.5" stroke-linecap="round"><path d="M4 22h26M11 22v6M17 22v5"/><circle cx="35" cy="22" r="6"/></g></svg></span><span><b>You've got the key to my next chapter.</b><span class="kt">It opens the last door, just ahead. Use it and we'll head outside.</span></span></div>
-<p class="key-tip" aria-hidden="true">Click to turn the key</p>
+<p class="key-tip" aria-hidden="true">Click the lock to turn your key</p>
 <div class="through" hidden aria-hidden="true"><div class="sunburst"></div><p class="serif">Let's go outside.</p></div>
 <div class="psst-wrap" hidden>
 <aside class="psst" role="dialog" aria-modal="true" aria-labelledby="psst-h">
   <button class="psst-x" type="button" aria-label="Close">&times;</button>
   <p class="who"><img decoding="async" src="assets/cj-headshot-200.webp" alt="" width="52" height="52"><span><b>Hey, it's CJ.</b><span>Seattle, <span class="clock">--:--</span></span></span></p>
-  <h3 class="serif" id="psst-h">I noticed you're lingering.</h3>
-  <p class="psst-body">You've been here <strong class="psst-time">a while</strong>. Instead of reading about me, why not get to know me? I'd love a quick call or an interview.</p>
-  <div class="psst-actions"><a class="btn psst-go" data-goatcounter-click="cta-email-popup" href="mailto:cjambion@gmail.com?subject=Let%27s%20set%20up%20a%20call%2C%20CJ">Email me to set it up</a><button class="psst-no" type="button">Keep looking</button></div>
+  <h3 class="serif" id="psst-h">Still here? Let's talk.</h3>
+  <p class="psst-body">I'm open to full-time marketing roles. Want to set up a quick call?</p>
+  <div class="psst-actions"><a class="btn psst-go" data-goatcounter-click="cta-email-popup" href="mailto:cjambion@gmail.com?subject=Let%27s%20set%20up%20a%20call%2C%20CJ">Email me</a><button class="psst-no" type="button">Not now</button></div>
 </aside>
 </div>
 
@@ -922,7 +924,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
   /* You pick up the key on the way to the last door */
   (function () {
     var toast = $(".key-toast"), done = false, hire = $("#hire"), v = $("#vlog");
-    if (!fine) $(".kt", toast).textContent = "It opens the last door, just ahead. Tap the door to use it.";
+    if (!fine) $(".kt", toast).textContent = "It opens the last door, just ahead. Tap the lock to use it.";
     function check() { if (done || !hire.classList.contains("locked-door")) return; var r = hire.getBoundingClientRect(); if (r.top < innerHeight * .85) { done = true; toast.classList.add("on"); body.classList.add("toasting"); setTimeout(function () { toast.classList.remove("on"); body.classList.remove("toasting"); }, 6500); } }
     addEventListener("scroll", check, { passive: true });
   })();
@@ -1101,7 +1103,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
     var wrap = $(".psst-wrap"), box = $(".psst"); try { if (sessionStorage.getItem("psst-seen")) return; } catch (e) {}
     var start = Date.now(), last = Date.now(), shown = false;
     function secs() { var s = Math.round((Date.now() - start) / 1000); return s < 60 ? s + " seconds" : Math.floor(s / 60) + " min " + (s % 60) + " sec"; }
-    function show() { if (shown || document.hidden || !introDone || $(".through:not([hidden])")) return; shown = true; $(".psst-time", box).textContent = secs(); wrap.hidden = false; requestAnimationFrame(function () { wrap.classList.add("in"); }); try { sessionStorage.setItem("psst-seen", "1"); } catch (e) {} try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: "popup-shown", title: "Pop-up shown", event: true }); } catch (e) {} setTimeout(function () { $(".psst-go", box).focus({ preventScroll: true }); }, 50); }
+    function show() { if (shown || document.hidden || !introDone || $(".through:not([hidden])")) return; shown = true; wrap.hidden = false; requestAnimationFrame(function () { wrap.classList.add("in"); }); try { sessionStorage.setItem("psst-seen", "1"); } catch (e) {} try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: "popup-shown", title: "Pop-up shown", event: true }); } catch (e) {} setTimeout(function () { $(".psst-go", box).focus({ preventScroll: true }); }, 50); }
     function close() { wrap.classList.remove("in"); setTimeout(function () { wrap.hidden = true; }, 350); }
     $(".psst-x", box).addEventListener("click", close); $(".psst-no", box).addEventListener("click", close); $(".psst-go", box).addEventListener("click", function () { setTimeout(close, 200); });
     wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
