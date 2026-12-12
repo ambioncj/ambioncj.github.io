@@ -475,6 +475,12 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
 .cta-note { position: fixed; z-index: 85; left: 0; top: 0; margin: 0; padding: 6px 11px; border-radius: 8px; background: #141416; color: #F5F3EE; font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, 4px); transition: opacity .18s ease, transform .18s ease; box-shadow: 0 8px 20px -8px rgba(0,0,0,.45); }
 .cta-note.on { opacity: 1; transform: translate(-50%, 0); }
 .cta-note::before { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+
+.hero-cv { margin: 14px 0 0; font-size: 15px; }
+@media (max-width: 370px) { .c-tr .resume-link { display: none; } }
+.hero-cv a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; opacity: .75; }
+.hero-cv a:hover { opacity: 1; }
+@media (max-height: 520px) and (orientation: landscape) { .hero-cv { margin-top: 8px; font-size: 13px; } }
 /* phones held sideways and other short screens */
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { padding-top: 56px; padding-bottom: 16px; }
@@ -514,7 +520,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
 </div>
 
 <a class="corner c-tl" href="#lobby" title="Replay the intro">ambioncj</a>
-<nav class="corner c-tr" aria-label="Quick links"><span class="now hide-s"><i aria-hidden="true"></i>Seattle <span class="clock">--:--</span></span><a class="hide-s" href="#why">Rooms</a><a class="hide-s" href="#about">About</a><a data-goatcounter-click="cta-email-nav" href="mailto:cjambion@gmail.com?subject=Let%27s%20talk%2C%20CJ">Hire me</a></nav>
+<nav class="corner c-tr" aria-label="Quick links"><span class="now hide-s"><i aria-hidden="true"></i>Seattle <span class="clock">--:--</span></span><a class="hide-s" href="#why">Rooms</a><a class="hide-s" href="#about">About</a><a class="resume-link" data-goatcounter-click="cta-resume-nav" href="assets/Christian_Ambion_Resume.pdf" download>Résumé</a><a data-goatcounter-click="cta-email-nav" href="mailto:cjambion@gmail.com?subject=Let%27s%20talk%2C%20CJ">Hire me</a></nav>
 
 <main>
   <!-- Hook -->
@@ -527,6 +533,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
       <p class="statement serif">From the first idea to the final report, I build campaigns that bring in customers.</p>
       <p class="hero-sub"><span class="dotlive" aria-hidden="true"></span>Creative marketer in Seattle. Email, social, brand, photo and video. Open to full-time roles now.</p>
       <div class="btns"><a class="btn" data-goatcounter-click="cta-email-hero" href="mailto:cjambion@gmail.com?subject=Let%27s%20talk%2C%20CJ">Let's talk</a><a class="btn ghost" href="#receipts">See the work</a></div>
+      <p class="hero-cv"><a class="resume-link" data-goatcounter-click="cta-resume-hero" href="assets/Christian_Ambion_Resume.pdf" download>Or grab my résumé (PDF)</a></p>
       <div class="beam" aria-hidden="true"></div>
       <div class="curtain" aria-hidden="true"></div>
     </header>
@@ -1131,7 +1138,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
     }
     function show(a) { var t = say(a); if (!t) return; var r = a.getBoundingClientRect(); note.textContent = t; note.style.left = Math.min(innerWidth - 120, Math.max(120, r.left + r.width / 2)) + "px"; note.style.top = (r.bottom + 10) + "px"; note.classList.add("on"); }
     function hide() { note.classList.remove("on"); }
-    $$(".btn, .reel").forEach(function (a) { a.addEventListener("mouseenter", function () { show(a); }); a.addEventListener("mouseleave", hide); a.addEventListener("focus", function () { if (a.matches(":focus-visible")) show(a); }); a.addEventListener("blur", hide); });
+    $$(".btn, .reel, .resume-link, .c-tr a").forEach(function (a) { a.addEventListener("mouseenter", function () { show(a); }); a.addEventListener("mouseleave", hide); a.addEventListener("focus", function () { if (a.matches(":focus-visible")) show(a); }); a.addEventListener("blur", hide); });
     addEventListener("scroll", hide, { passive: true });
   })();
 
