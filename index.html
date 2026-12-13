@@ -78,7 +78,8 @@ a { color: inherit; }
 @keyframes pulse { 50% { opacity: .3; } }
 
 /* ===== Intro: a dark room, a giant ball, your cursor is the light ===== */
-.intro { position: fixed; inset: 0; z-index: 90; background: #0B0B0C; color: #EDEDEF; transition: opacity .6s ease, visibility .6s; }
+.intro { position: fixed; inset: 0; z-index: 90; background: #0B0B0C; color: #EDEDEF; }
+.intro.gone { transition: opacity .25s ease .05s, visibility .3s; }
 .intro.gone { opacity: 0; visibility: hidden; }
 .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: none; }
 .intro .flat { position: absolute; left: 50%; bottom: -55vmin; width: 130vmin; margin-left: -65vmin; filter: brightness(.12); transition: filter 1.2s ease; }
@@ -1033,11 +1034,12 @@ body.scrolled .beams.on { opacity: 0; }
     var c = document.createElement("canvas"); c.width = c.height = 128; var x = c.getContext("2d"); x.drawImage(logo, 0, 0, 128, 128); var px = x.getImageData(0, 0, 128, 128).data;
     function lum(u, v) { var i = (Math.min(127, Math.floor(v * 128)) * 128 + Math.min(127, Math.floor(u * 128))) * 4; return (px[i] + px[i + 1] + px[i + 2]) / 765; }
     var tiles = []; for (var i = 0; i < rows; i++) { var phi = (i + .5) / rows * Math.PI, n = Math.max(6, Math.round(rows * 2 * Math.sin(phi))); for (var j = 0; j < n; j++) tiles.push([phi, (j + (i % 2) * .5) / n * Math.PI * 2]); }
+    var seed = 7, rnd = function () { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     var Rad = 1.6, s = Math.PI * Rad / rows * .92;
     var mesh = new T.InstancedMesh(new T.PlaneGeometry(1, 1), new T.MeshPhongMaterial({ color: 0xffffff, specular: 0xffffff, shininess: 140 }), tiles.length);
     var o = new T.Object3D(), col = new T.Color();
-    tiles.forEach(function (t, k) { var p = t[0], th = t[1]; o.position.set(Rad * Math.sin(p) * Math.cos(th), Rad * Math.cos(p), Rad * Math.sin(p) * Math.sin(th)); o.lookAt(o.position.x * 2, o.position.y * 2, o.position.z * 2); o.rotateX((Math.random() - .5) * .14); o.rotateY((Math.random() - .5) * .14); o.scale.set(s, s * (.9 + Math.random() * .1), 1); o.updateMatrix(); mesh.setMatrixAt(k, o.matrix);
-      var g = .06 + .9 * lum(.12 + .76 * (th / (Math.PI * 2)), .12 + .76 * (p / Math.PI)); g = g * (.85 + Math.random() * .3); col.setRGB(g, g, g); mesh.setColorAt(k, col); });
+    tiles.forEach(function (t, k) { var p = t[0], th = t[1]; o.position.set(Rad * Math.sin(p) * Math.cos(th), Rad * Math.cos(p), Rad * Math.sin(p) * Math.sin(th)); o.lookAt(o.position.x * 2, o.position.y * 2, o.position.z * 2); o.rotateX((rnd() - .5) * .14); o.rotateY((rnd() - .5) * .14); o.scale.set(s, s * (.9 + rnd() * .1), 1); o.updateMatrix(); mesh.setMatrixAt(k, o.matrix);
+      var g = .06 + .9 * lum(.12 + .76 * (th / (Math.PI * 2)), .12 + .76 * (p / Math.PI)); g = g * (.85 + rnd() * .3); col.setRGB(g, g, g); mesh.setColorAt(k, col); });
     var core = new T.Mesh(new T.SphereGeometry(Rad * .975, 40, 40), new T.MeshBasicMaterial({ color: 0x0b0b0c }));
     var ball = new T.Group(); ball.add(core); ball.add(mesh); ball.rotation.x = .28; ball.userData.core = core; return ball;
   }
@@ -1086,7 +1088,7 @@ body.scrolled .beams.on { opacity: 0; }
       var p1 = new T.PointLight(0xffffff, 1.4, 20), p2 = new T.PointLight(0xffffff, .9, 20); scene.add(p1); scene.add(p2);
       var t0 = performance.now();
       var buf = 250, lastR = 0, amb = scene.children[1], base = [amb.intensity, key.intensity, p1.intensity, p2.intensity];
-      (function loop(now) { requestAnimationFrame(loop); var docked = fly.classList.contains("docked"); if (docked && now - lastR < 33) return; lastR = now; var want = docked ? 96 : 250; if (want !== buf) { buf = want; renderer.setSize(buf, buf, false); } var L = docked ? (window.__litLevel || .55) : 1; amb.intensity = base[0] * L; key.intensity = base[1] * L; p1.intensity = base[2] * L; p2.intensity = base[3] * L; var t = (now - t0) / 1000; ball.rotation.y = (reduce ? 0 : t * .22) + window.scrollY * .0025; key.position.set(mxv * 8, -myv * 8 + 2, 5); p1.position.set(Math.cos(t * .7) * 4, 2.5, Math.sin(t * .7) * 4 + 2); p2.position.set(Math.cos(t * .5 + 2) * -4, -1.5, Math.sin(t * .5 + 2) * 4 + 2); renderer.render(scene, cam); if (!fly._ready) { fly._ready = 1; fly.classList.add("ready"); } })(t0);
+      (function loop(now) { requestAnimationFrame(loop); var docked = fly.classList.contains("docked"); if (docked && now - lastR < 33) return; lastR = now; var want = docked ? 96 : 250; if (want !== buf) { buf = want; renderer.setSize(buf, buf, false); } var L = docked ? (window.__litLevel || .55) : 1; amb.intensity = base[0] * L; key.intensity = base[1] * L; p1.intensity = base[2] * L; p2.intensity = base[3] * L; var t = (now - t0) / 1000; ball.rotation.y = (reduce ? 0 : t * .22) + window.scrollY * .0025; key.position.set(mxv * 8, -myv * 8 + 2, 5); p1.position.set(Math.cos(t * .7) * 4, 2.5, Math.sin(t * .7) * 4 + 2); p2.position.set(Math.cos(t * .5 + 2) * -4, -1.5, Math.sin(t * .5 + 2) * 4 + 2); window.__hero = { ry: ball.rotation.y, key: key.position, p1: p1.position, p2: p2.position }; renderer.render(scene, cam); if (!fly._ready) { fly._ready = 1; fly.classList.add("ready"); } })(t0);
     } catch (e) {}
   }
 
@@ -1094,13 +1096,13 @@ body.scrolled .beams.on { opacity: 0; }
   var hero = $(".hero"), curtain = $(".curtain");
   function placeCurtain() { var a = home.getBoundingClientRect(), b = hero.getBoundingClientRect(); var cx = a.left + a.width / 2 - b.left, cy = a.top + a.height / 2 - b.top; hero.style.setProperty("--cx", cx + "px"); hero.style.setProperty("--cy", cy + "px"); return a.width; }
   function revealRoom(slow) {
-    var bw = placeCurtain(), r0 = bw * .35, r1 = Math.hypot(innerWidth, innerHeight) * 1.1, dur = reduce ? 0 : (slow ? 3000 : 1500), t0 = null;
+    var bw = placeCurtain(), feather = .55 * Math.max(innerWidth, innerHeight), r0 = bw * .5 - feather * .7, r1 = Math.hypot(innerWidth, innerHeight) * 1.1, dur = reduce ? 0 : (slow ? 3000 : 1500), t0 = null;
     if (!dur) { curtain.remove(); raysOn = true; return; }
     var b = hero.getBoundingClientRect(), cx = parseFloat(hero.style.getPropertyValue("--cx")), cy = parseFloat(hero.style.getPropertyValue("--cy"));
     var parts = $$(".hero > :not(.spots):not(.curtain):not(.orb-home)").map(function (el) { var r = el.getBoundingClientRect(); el.classList.add("wk"); return { el: el, d: Math.hypot(r.left + r.width / 2 - b.left - cx, r.top + r.height / 2 - b.top - cy) }; });
     hero.classList.add("waking");
     function step(t) {
-      if (!t0) t0 = t; var k = clamp((t - t0) / dur, 0, 1), e = (1 - Math.cos(Math.PI * k)) / 2, r = r0 + (r1 - r0) * e, dk = clamp((k - .1) / .9, 0, 1);
+      if (!t0) t0 = t; var k = clamp((t - t0) / dur, 0, 1), e = 1 - Math.pow(1 - k, 2.2), r = r0 + (r1 - r0) * e, dk = clamp((k - .1) / .9, 0, 1);
       curtain.style.setProperty("--r", r.toFixed(0) + "px");
       curtain.style.setProperty("--dark", (1 - dk * dk * (3 - 2 * dk)).toFixed(3));
       parts.forEach(function (p) { if (!p.on && r * 1.25 > p.d) { p.on = true; p.el.classList.add("on"); } });
@@ -1113,7 +1115,7 @@ body.scrolled .beams.on { opacity: 0; }
   /* Intro: a close-up of the ball in the dark; your cursor is the flashlight */
   var intro = $("#intro"), seen = false; try { seen = !!sessionStorage.getItem("cj-intro2"); } catch (e) {}
   var introDone = false;
-  function finishIntro(slow) { if (introDone) return; introDone = true; window.__lit = Date.now(); try { sessionStorage.setItem("cj-intro2", "1"); } catch (e) {} intro.classList.add("lit"); setTimeout(function () { intro.classList.add("gone"); body.classList.remove("locked"); revealRoom(slow); setTimeout(function () { intro.remove(); }, 900); }, 0); }
+  function finishIntro(slow) { if (introDone) return; introDone = true; window.__lit = Date.now(); try { sessionStorage.setItem("cj-intro2", "1"); } catch (e) {} intro.classList.add("lit"); setTimeout(function () { intro.classList.add("gone"); body.classList.remove("locked"); revealRoom(slow); setTimeout(function () { intro.remove(); }, 400); }, 0); }
   $(".skip", intro).addEventListener("click", function () { finishIntro(false); });
   window.scrollTo(0, 0);
   addEventListener("pageshow", function (e) { if (e.persisted) window.scrollTo(0, 0); });
@@ -1128,12 +1130,18 @@ body.scrolled .beams.on { opacity: 0; }
       intro.classList.add("three");
       var cv = $("canvas", intro), renderer = new T.WebGLRenderer({ canvas: cv, antialias: true }); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setClearColor(0x0b0b0c, 1);
       var scene = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, .05, 60);
-      var ball = makeBall(T, 60); ball.rotation.x = 1.45; scene.add(ball);
-      var amb = new T.AmbientLight(0xffffff, .06), key = new T.DirectionalLight(0xffffff, 0), torch = new T.PointLight(0xffffff, 0, 2.4, 1.6); scene.add(amb); scene.add(key); scene.add(torch); key.position.set(3, 4, 6); var rim = new T.DirectionalLight(0xffffff, .5); rim.position.set(0, 3, -6); scene.add(rim);
-      var startPos = new T.Vector3(0, .42, 1.35), startLook = new T.Vector3(0, -.9, -2.4), look = new T.Vector3(), startY = -1.62, ray = new T.Raycaster(), ndc = new T.Vector2(9, 9), charge = 0, lighting = 0, finalZ, finalPos = new T.Vector3();
-      function size() { var w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-        var a = home.getBoundingClientRect(), S = a.width, tan = Math.tan(cam.fov * Math.PI / 360); finalZ = 1.6 * h / (S * tan) * 1.0;
-        var vy = finalZ * tan, vx = vy * cam.aspect; finalPos.set(((a.left + S / 2) / w * 2 - 1) * vx, -((a.top + S / 2) / h * 2 - 1) * vy, 0); }
+      var ball = makeBall(T, innerWidth < 600 ? 24 : 30); ball.rotation.x = 1.45; scene.add(ball);
+      var amb = new T.AmbientLight(0xffffff, .06), key = new T.DirectionalLight(0xffffff, 0), torch = new T.PointLight(0xffffff, 0, 2.4, 1.6); scene.add(amb); scene.add(key); scene.add(torch); key.position.set(3, 4, 6); var p1 = new T.PointLight(0xffffff, 0, 20), p2 = new T.PointLight(0xffffff, 0, 20); scene.add(p1); scene.add(p2); var keyFrom = new T.Vector3(3, 4, 6), ry0 = null; var rim = new T.DirectionalLight(0xffffff, .5); rim.position.set(0, 3, -6); scene.add(rim);
+      var startPos = new T.Vector3(0, .42, 1.35), startLook = new T.Vector3(0, -.9, -2.4), look = new T.Vector3(), startY = -1.62, ray = new T.Raycaster(), ndc = new T.Vector2(9, 9), charge = 0, lighting = 0;
+      var land = { dx: 0, dy: 0, S: 250 };
+      function size() { var w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
+        var a = home.getBoundingClientRect(); land.S = a.width; land.dx = a.left + a.width / 2 - w / 2; land.dy = a.top + a.height / 2 - h / 2; frame(lighting ? clamp((performance.now() - lighting) / 2600, 0, 1) : 0); }
+      /* e = 0: the close-up; e = 1: the exact view of the hero ball (eye 7.4 away, 28° lens), slid onto its spot */
+      function frame(e) { var w = innerWidth, h = innerHeight, adx = Math.abs(land.dx) * e, ady = Math.abs(land.dy) * e, W2 = w + 2 * adx, H2 = h + 2 * ady;
+        var tEnd = Math.tan(14 * Math.PI / 180) * h / land.S, tNow = Math.tan(20 * Math.PI / 180) + (tEnd - Math.tan(20 * Math.PI / 180)) * e;
+        cam.fov = Math.atan(tNow * H2 / h) * 360 / Math.PI; cam.aspect = W2 / H2;
+        if (e > 0) cam.setViewOffset(W2, H2, land.dx > 0 ? 0 : 2 * adx, land.dy > 0 ? 0 : 2 * ady, w, h); else cam.clearViewOffset();
+        cam.updateProjectionMatrix(); }
       size(); addEventListener("resize", size);
       cam.position.copy(startPos); cam.lookAt(startLook); ball.position.set(0, startY, 0);
       var torchEl = $(".torch", intro);
@@ -1155,13 +1163,17 @@ body.scrolled .beams.on { opacity: 0; }
           amb.intensity = .06 + Math.min(.12, charge * .05);
           if (charge > 2.2) lighting = now;
         } else {
-          var k = clamp((now - lighting) / 2600, 0, 1), e = ease(k);
+          var k = clamp((now - lighting) / 2600, 0, 1), e = ease(k), H = window.__hero; if (e > .99) { e = 1; k = 1; }
           if (k > 0 && !intro.classList.contains("lit")) intro.classList.add("lit");
-          amb.intensity = .14 + .4 * e; key.intensity = .9 * e; torch.intensity *= .94; rim.intensity = .5 * (1 - e);
-          cam.position.set(startPos.x * (1 - e), startPos.y * (1 - e), startPos.z + (finalZ - startPos.z) * e); look.copy(startLook).multiplyScalar(1 - e); look.z += 0; cam.lookAt(look.x, look.y, look.z * (1 - e));
-          ball.position.set(finalPos.x * e, startY + (finalPos.y - startY) * e, 0);
+          /* lights ease into the hero ball's own lighting, so the two balls look the same when they meet */
+          amb.intensity = .14 + (.5 - .14) * e; key.intensity = .85 * e; torch.intensity *= .94; rim.intensity = .5 * (1 - e); p1.intensity = 1.4 * e; p2.intensity = .9 * e;
+          if (H) { key.position.copy(keyFrom).lerp(H.key, e); p1.position.copy(H.p1); p2.position.copy(H.p2); }
+          cam.position.set(startPos.x * (1 - e), startPos.y * (1 - e), startPos.z + (7.4 - startPos.z) * e); look.copy(startLook).multiplyScalar(1 - e); cam.lookAt(look);
+          frame(e);
+          ball.position.set(0, startY * (1 - e), 0);
           ball.rotation.x = 1.45 + (.28 - 1.45) * e;
-          if (k >= .5) { clearTimeout(auto); finishIntro(true); }
+          if (ry0 === null) ry0 = ball.rotation.y; if (H) ball.rotation.y = ry0 + (H.ry - ry0) * e;
+          if (k >= 1) { clearTimeout(auto); finishIntro(true); }
         }
         renderer.render(scene, cam);
         requestAnimationFrame(loop);
