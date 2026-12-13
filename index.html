@@ -499,6 +499,9 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
 .me-card .who img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 28%; }
 .me-card .who b { display: block; font-size: 18px; }
 .me-card .who span span { font-size: 13px; color: #BDBDC2; }
+.me-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px 14px; margin: 4px 0 0; font-size: 14.5px; line-height: 1.4; }
+.me-facts dt { color: #E9B949; font-weight: 700; white-space: nowrap; }
+.me-facts dd { margin: 0; color: #DADADE; }
 .me-k { margin: 12px 0 4px; font-size: 13px; font-weight: 700; color: #E9B949; }
 .me-t { margin: 0; font-size: 15px; line-height: 1.5; color: #DADADE; }
 .me-actions { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
@@ -875,11 +878,17 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
 <div class="through" hidden aria-hidden="true"><div class="sunburst"></div><p class="serif">Let's go outside.</p></div>
 <aside class="me-card" id="me-card" role="dialog" aria-labelledby="me-h" hidden>
   <button class="me-x" type="button" aria-label="Close">&times;</button>
-  <p class="who"><img decoding="async" src="assets/cj-headshot-200.webp" alt="" width="52" height="52"><span><b id="me-h">Hey, I'm CJ.</b><span>Christian Josh Ambion, Greater Seattle Area</span></span></p>
-  <p class="me-k">On the clock</p>
-  <p class="me-t">I'm the marketer who builds the whole campaign: the idea, the photos, the emails, the posts and the report at the end. I've sent 210+ email campaigns, helped launch a live streaming platform to 3,000+ people, and grew a café's community to 14K+ followers.</p>
-  <p class="me-k">Off the clock</p>
-  <p class="me-t">Flying my FPV drone, playing guitar, lifting, hunting down Japanese streetwear, and filming a vlog on whatever camera is in my hand.</p>
+  <p class="who"><img decoding="async" src="assets/cj-headshot-200.webp" alt="" width="52" height="52"><span><b id="me-h">Hey, I'm CJ.</b><span>The quick, unofficial version.</span></span></p>
+  <dl class="me-facts">
+    <dt>I call myself</dt><dd>A storyteller</dd>
+    <dt>Looking for</dt><dd>A team that wants the creative and the numbers from one person</dd>
+    <dt>Shoots like</dt><dd>Cinematic, Sam Kolder style</dd>
+    <dt>Flies</dt><dd>A DJI Avata 2 FPV drone</dd>
+    <dt>Plays</dt><dd>Guitar</dd>
+    <dt>Wears</dt><dd>Japanese streetwear, think Ambush and Needles</dd>
+    <dt>Lifts</dt><dd>Push, pull, legs, repeat</dd>
+    <dt>Logo</dt><dd>I hand-traced the disco ball myself</dd>
+  </dl>
   <div class="me-actions"><a class="btn" data-goatcounter-click="cta-email-mecard" href="mailto:cjambion@gmail.com?subject=Let%27s%20talk%2C%20CJ">Let's talk</a><a class="me-more" href="#about">More about me</a></div>
 </aside>
 <div class="psst-wrap" hidden>
