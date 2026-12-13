@@ -520,8 +520,9 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
 .beams { position: fixed; z-index: -1; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 1s ease; }
 .beams.on { opacity: 1; }
 body.scrolled .beams.on { opacity: 0; }
-.beams i { position: absolute; left: -110vmax; top: -110vmax; width: 220vmax; height: 220vmax; border-radius: 50%; background: conic-gradient(from 144deg, transparent 0deg, rgba(255,250,235,0) 1.5deg, rgba(255,250,235,.3) 3.4deg, rgba(255,250,235,.3) 4.6deg, rgba(255,250,235,0) 6.5deg, rgba(255,250,235,0) 10.5deg, rgba(255,250,235,.3) 12.4deg, rgba(255,250,235,.3) 13.6deg, rgba(255,250,235,0) 15.5deg, rgba(255,250,235,0) 19.5deg, rgba(255,250,235,.3) 21.4deg, rgba(255,250,235,.3) 22.6deg, rgba(255,250,235,0) 24.5deg, rgba(255,250,235,0) 28.5deg, rgba(255,250,235,.3) 30.4deg, rgba(255,250,235,.3) 31.6deg, rgba(255,250,235,0) 33.5deg, rgba(255,250,235,0) 37.5deg, rgba(255,250,235,.3) 39.4deg, rgba(255,250,235,.3) 40.6deg, rgba(255,250,235,0) 42.5deg, rgba(255,250,235,0) 46.5deg, rgba(255,250,235,.3) 48.4deg, rgba(255,250,235,.3) 49.6deg, rgba(255,250,235,0) 51.5deg, rgba(255,250,235,0) 55.5deg, rgba(255,250,235,.3) 57.4deg, rgba(255,250,235,.3) 58.6deg, rgba(255,250,235,0) 60.5deg, rgba(255,250,235,0) 64.5deg, rgba(255,250,235,.3) 66.4deg, rgba(255,250,235,.3) 67.6deg, rgba(255,250,235,0) 69.5deg, transparent 72deg); -webkit-mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mix-blend-mode: soft-light; animation: sweep 14s ease-in-out infinite alternate; will-change: transform; }
-@keyframes sweep { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.beams i { position: absolute; left: -110vmax; top: -110vmax; width: 220vmax; height: 220vmax; border-radius: 50%;  -webkit-mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mix-blend-mode: soft-light; animation: sweep var(--sd, 14s) ease-in-out var(--sl, 0s) infinite alternate, flicker var(--fd, 5s) ease-in-out var(--fl, 0s) infinite; will-change: transform, opacity; }
+@keyframes sweep { from { transform: rotate(var(--sa, -7deg)); } to { transform: rotate(var(--sb, 7deg)); } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 40% { opacity: .35; } 70% { opacity: .8; } }
 /* a soft halo breathes around the ball and grows brighter as more rooms are lit */
 .orb-fly::after { content: ""; position: absolute; z-index: -1; inset: -22%; border-radius: 50%; background: radial-gradient(circle, rgba(255,248,226,.85) 0%, rgba(255,248,226,.35) 32%, rgba(255,248,226,0) 62%); opacity: 0; transform: scale(.85); pointer-events: none; transition: opacity 1s ease; }
 .orb-fly.docked::after { animation: breathe 4.2s ease-in-out infinite; }
@@ -889,7 +890,7 @@ body.scrolled .beams.on { opacity: 0; }
 <div class="stage" aria-hidden="true"></div>
 <div class="topbar" aria-hidden="true"></div>
 <p class="cta-note" aria-hidden="true"></p>
-<div class="beams" aria-hidden="true"><i></i></div>
+<div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
 <p class="lit-tip" aria-live="polite"></p>
 <a class="orb-fly" href="#lobby" aria-label="Back to top"><img decoding="async" src="assets/orb-192.png" alt="" width="192" height="192"><canvas></canvas></a>
 
@@ -1044,6 +1045,15 @@ body.scrolled .beams.on { opacity: 0; }
   window.__ball = { x: 0, y: 0, s: 0 };
   var fLast = "";
   var beams = $(".beams");
+  $$(".beams i").forEach(function (el, n) {
+    var r = Math.random, st = [], a = 2 + r() * 6;
+    while (a < 68) { var w = .4 + r() * 1.8, al = (.12 + r() * .28).toFixed(2), f = 1.2 + r() * 1.6; st.push("rgba(255,250,235,0) " + (a - f).toFixed(1) + "deg", "rgba(255,250,235," + al + ") " + (a - w / 2).toFixed(1) + "deg", "rgba(255,250,235," + al + ") " + (a + w / 2).toFixed(1) + "deg", "rgba(255,250,235,0) " + (a + f).toFixed(1) + "deg"); a += 11 + r() * 16; }
+    el.style.background = "conic-gradient(from 144deg, transparent 0deg, " + st.join(", ") + ", transparent 72deg)";
+    var sw = 4 + r() * 7;
+    el.style.setProperty("--sa", (-sw).toFixed(1) + "deg"); el.style.setProperty("--sb", sw.toFixed(1) + "deg");
+    el.style.setProperty("--sd", (9 + r() * 12).toFixed(1) + "s"); el.style.setProperty("--sl", (-r() * 20).toFixed(1) + "s");
+    el.style.setProperty("--fd", (3 + r() * 5).toFixed(1) + "s"); el.style.setProperty("--fl", (-r() * 8).toFixed(1) + "s");
+  });
   function flight() {
     var y = window.scrollY, p = clamp(y / (innerHeight * .7), 0, 1), e = ease(p);
     var key = p >= 1 ? "d" + innerWidth : y + "," + innerWidth + "," + innerHeight + "," + (introDone ? 1 : 0);
