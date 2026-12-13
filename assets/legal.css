@@ -1,0 +1,22 @@
+@font-face { font-family: "Schibsted Grotesk"; src: url("/assets/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "DM Serif Display"; src: url("/assets/dm-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
+:root { --bg: #ECEBE7; --fg: #141416; --mute: #5E5D58; --line: rgba(20,20,22,.14); color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.65 "Schibsted Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top, 0px)) max(20px, 5vw) calc(60px + env(safe-area-inset-bottom, 0px)); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 56px; font-size: 15px; }
+.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px; }
+.mark img { width: 28px; height: 28px; border-radius: 50%; }
+h1 { margin: 0; font-size: clamp(38px, 6vw, 60px); line-height: 1.02; letter-spacing: -.025em; font-weight: 800; }
+h1 em { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
+.date { margin: 12px 0 36px; color: var(--mute); font-size: 15px; }
+h2 { margin: 40px 0 8px; font-size: 22px; line-height: 1.25; }
+p, li { color: rgba(20,20,22,.86); }
+ul { padding-left: 20px; }
+li { margin: 6px 0; }
+.short { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.4); }
+.short p { margin: 0; }
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--mute); font-size: 15px; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--fg); text-decoration: underline; }

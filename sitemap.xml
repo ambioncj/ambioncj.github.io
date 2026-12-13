@@ -6,4 +6,6 @@
     <image:image><image:loc>https://ambioncj.com/assets/cj-headshot.jpg</image:loc></image:image>
     <image:image><image:loc>https://ambioncj.com/assets/cj-sunset.jpg</image:loc></image:image>
   </url>
+  <url><loc>https://ambioncj.com/privacy/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://ambioncj.com/terms/</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
