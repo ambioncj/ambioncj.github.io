@@ -78,7 +78,7 @@ a { color: inherit; }
 @keyframes pulse { 50% { opacity: .3; } }
 
 /* ===== Intro: a dark room, a giant ball, your cursor is the light ===== */
-.intro { position: fixed; inset: 0; z-index: 90; background: #0B0B0C; color: #EDEDEF; transition: opacity 1.1s ease, visibility 1.1s; }
+.intro { position: fixed; inset: 0; z-index: 90; background: #0B0B0C; color: #EDEDEF; transition: opacity .6s ease, visibility .6s; }
 .intro.gone { opacity: 0; visibility: hidden; }
 .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: none; }
 .intro .flat { position: absolute; left: 50%; bottom: -55vmin; width: 130vmin; margin-left: -65vmin; filter: brightness(.12); transition: filter 1.2s ease; }
@@ -88,6 +88,7 @@ a { color: inherit; }
 .intro .say p { margin: 0; font-size: clamp(30px, 4.4vw, 60px); line-height: 1.02; }
 .intro .say small { display: block; margin-top: 14px; font-size: 15px; opacity: .6; }
 .intro.lit .say { opacity: 0; }
+.intro.lit .torch { opacity: 0; transition: opacity .6s ease; }
 .intro .torch { position: absolute; left: 0; top: 0; width: 280px; height: 280px; margin: -140px 0 0 -140px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255,255,255,.12), rgba(255,255,255,0) 65%); transform: translate(-999px, -999px); }
 .intro .skip { position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); background: none; border: 0; color: #9a9aa0; font: inherit; font-size: 14px; padding: 10px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -108,9 +109,11 @@ a { color: inherit; }
 .hero-sub .dotlive { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #2FB463; box-shadow: 0 0 0 3px color-mix(in srgb, #2FB463 25%, transparent); vertical-align: 1px; }
 .hero .btns { justify-content: center; margin-top: clamp(20px, 3vh, 28px); }
 /* the room is dark until the light spreads from the ball */
-.curtain { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: #0B0B0C; -webkit-mask-image: radial-gradient(circle at var(--cx, 50%) var(--cy, 35%), transparent var(--r, 0px), #000 calc(var(--r, 0px) + 240px)); mask-image: radial-gradient(circle at var(--cx, 50%) var(--cy, 35%), transparent var(--r, 0px), #000 calc(var(--r, 0px) + 240px)); }
+.curtain { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: #0B0B0C; -webkit-mask-image: radial-gradient(circle at var(--cx, 50%) var(--cy, 35%), transparent var(--r, 0px), #000 calc(var(--r, 0px) + 55vmax)); mask-image: radial-gradient(circle at var(--cx, 50%) var(--cy, 35%), transparent var(--r, 0px), #000 calc(var(--r, 0px) + 55vmax)); opacity: var(--dark, 1); }
 .curtain::before { content: ""; position: absolute; left: var(--cx, 50%); top: 0; width: 0; height: var(--cy, 35%); }
-.beam { position: absolute; z-index: 6; pointer-events: none; left: 0; top: 0; width: 100%; height: 100%; opacity: var(--beam, 0); background: linear-gradient(to bottom, rgba(255,255,255,.16), rgba(255,255,255,0)); clip-path: polygon(calc(var(--cx, 50%) - 14px) 0, calc(var(--cx, 50%) + 14px) 0, calc(var(--cx, 50%) + 160px) var(--cy, 35%), calc(var(--cx, 50%) - 160px) var(--cy, 35%)); }
+/* as the light spreads, each part of the hero wakes up in turn */
+.hero.waking > .wk { opacity: 0; transform: translateY(14px); }
+.hero.waking > .wk.on { opacity: 1; transform: none; transition: opacity .9s ease, transform 1.1s cubic-bezier(.2,.8,.2,1); }
 /* hero sparkle: shimmer around the ball */
 .spots { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .spots i { position: absolute; display: block; border-radius: 2px; background: #fff; }
@@ -449,7 +452,7 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
 
 
 /* polish: glare never sits on top of words */
-.hero > :not(.spots):not(.curtain):not(.beam) { position: relative; z-index: 1; }
+.hero > :not(.spots):not(.curtain) { position: relative; z-index: 1; }
 .tiles li.live::after { display: none; }
 .logos .zc img { height: clamp(16px, 1.6vw, 22px); }
 @media (hover: none) { .tiles li::after { background: radial-gradient(160px circle at 18% 12%, rgba(255,255,255,.8), transparent 60%); } }
@@ -517,7 +520,7 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
 @media (prefers-reduced-motion: reduce) { .spots.follow, .open .spots.follow i { animation: none; } }
 
 /* in the hero, a few soft rays fall from the ball onto the name and tagline, pointing the eye to read; in the header only the breathing glow remains */
-.beams { position: fixed; z-index: -1; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 1s ease; }
+.beams { position: fixed; z-index: -1; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 2s ease; }
 .beams.on { opacity: 1; }
 body.scrolled .beams.on { opacity: 0; }
 .beams i { position: absolute; left: -110vmax; top: -110vmax; width: 220vmax; height: 220vmax; border-radius: 50%;  -webkit-mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mix-blend-mode: soft-light; animation: sweep var(--sd, 14s) ease-in-out var(--sl, 0s) infinite alternate, flicker var(--fd, 5s) ease-in-out var(--fl, 0s) infinite; will-change: transform, opacity; }
@@ -581,7 +584,6 @@ body.scrolled .beams.on { opacity: 0; }
       <p class="hero-sub"><span class="dotlive" aria-hidden="true"></span>Creative marketer in the Greater Seattle Area. Email, social, brand, photo and video. Open to full-time roles now.</p>
       <div class="btns"><a class="btn" data-goatcounter-click="cta-email-hero" href="mailto:cjambion@gmail.com?subject=Let%27s%20talk%2C%20CJ">Let's talk</a><a class="btn ghost" href="#receipts">See the work</a></div>
       <p class="hero-cv"><a class="resume-link" data-goatcounter-click="cta-resume-hero" href="assets/Christian_Ambion_Resume.pdf" download>Or grab my résumé (PDF)</a></p>
-      <div class="beam" aria-hidden="true"></div>
       <div class="curtain" aria-hidden="true"></div>
     </header>
   </section>
@@ -1044,7 +1046,7 @@ body.scrolled .beams.on { opacity: 0; }
   var fly = $(".orb-fly"), home = $(".orb-home");
   window.__ball = { x: 0, y: 0, s: 0 };
   var fLast = "";
-  var beams = $(".beams");
+  var beams = $(".beams"), raysOn = false;
   $$(".beams i").forEach(function (el, n) {
     var r = Math.random, st = [], a = 2 + r() * 6;
     while (a < 68) { var w = .4 + r() * 1.8, al = (.12 + r() * .28).toFixed(2), f = 1.2 + r() * 1.6; st.push("rgba(255,250,235,0) " + (a - f).toFixed(1) + "deg", "rgba(255,250,235," + al + ") " + (a - w / 2).toFixed(1) + "deg", "rgba(255,250,235," + al + ") " + (a + w / 2).toFixed(1) + "deg", "rgba(255,250,235,0) " + (a + f).toFixed(1) + "deg"); a += 11 + r() * 16; }
@@ -1065,7 +1067,7 @@ body.scrolled .beams.on { opacity: 0; }
     fly.style.transform = "translate3d(" + x.toFixed(1) + "px," + yy.toFixed(1) + "px,0) scale(" + (size / 250).toFixed(4) + ")";
     fly.style.setProperty("--string", Math.max(0, .55 - p * 1.6).toFixed(2));
     window.__ball = { x: x + size / 2, y: yy + size / 2, s: size };
-    beams.style.transform = "translate3d(" + (x + size / 2).toFixed(1) + "px," + (yy + size / 2).toFixed(1) + "px,0)"; beams.classList.toggle("on", !!introDone);
+    beams.style.transform = "translate3d(" + (x + size / 2).toFixed(1) + "px," + (yy + size / 2).toFixed(1) + "px,0)"; beams.classList.toggle("on", raysOn);
     if (fly.classList.contains("docked") !== (p >= 1)) fly.classList.toggle("docked", p >= 1); if (body.classList.contains("scrolled") !== (p > .6)) body.classList.toggle("scrolled", p > .6);
   }
   fly._force = true; addEventListener("load", function () { fly._force = true; }); if (document.fonts) document.fonts.ready.then(function () { fly._force = true; });
@@ -1092,23 +1094,32 @@ body.scrolled .beams.on { opacity: 0; }
   var hero = $(".hero"), curtain = $(".curtain");
   function placeCurtain() { var a = home.getBoundingClientRect(), b = hero.getBoundingClientRect(); var cx = a.left + a.width / 2 - b.left, cy = a.top + a.height / 2 - b.top; hero.style.setProperty("--cx", cx + "px"); hero.style.setProperty("--cy", cy + "px"); return a.width; }
   function revealRoom(slow) {
-    var bw = placeCurtain(), r0 = bw * .6, r1 = Math.hypot(innerWidth, innerHeight), dur = reduce ? 0 : (slow ? 3400 : 1200), t0 = null;
-    hero.style.setProperty("--beam", ".9");
-    if (!dur) { curtain.remove(); hero.style.setProperty("--beam", "0"); return; }
-    function step(t) { if (!t0) t0 = t; var k = clamp((t - t0) / dur, 0, 1), e = k * k * (3 - 2 * k); curtain.style.setProperty("--r", (r0 + (r1 - r0) * e).toFixed(0) + "px"); hero.style.setProperty("--beam", (.9 * (1 - e)).toFixed(2)); if (k < 1) requestAnimationFrame(step); else curtain.remove(); }
+    var bw = placeCurtain(), r0 = bw * .35, r1 = Math.hypot(innerWidth, innerHeight) * 1.1, dur = reduce ? 0 : (slow ? 3000 : 1500), t0 = null;
+    if (!dur) { curtain.remove(); raysOn = true; return; }
+    var b = hero.getBoundingClientRect(), cx = parseFloat(hero.style.getPropertyValue("--cx")), cy = parseFloat(hero.style.getPropertyValue("--cy"));
+    var parts = $$(".hero > :not(.spots):not(.curtain):not(.orb-home)").map(function (el) { var r = el.getBoundingClientRect(); el.classList.add("wk"); return { el: el, d: Math.hypot(r.left + r.width / 2 - b.left - cx, r.top + r.height / 2 - b.top - cy) }; });
+    hero.classList.add("waking");
+    function step(t) {
+      if (!t0) t0 = t; var k = clamp((t - t0) / dur, 0, 1), e = (1 - Math.cos(Math.PI * k)) / 2, r = r0 + (r1 - r0) * e, dk = clamp((k - .1) / .9, 0, 1);
+      curtain.style.setProperty("--r", r.toFixed(0) + "px");
+      curtain.style.setProperty("--dark", (1 - dk * dk * (3 - 2 * dk)).toFixed(3));
+      parts.forEach(function (p) { if (!p.on && r * 1.25 > p.d) { p.on = true; p.el.classList.add("on"); } });
+      if (k > .45) raysOn = true;
+      if (k < 1) requestAnimationFrame(step); else { curtain.remove(); parts.forEach(function (p) { p.el.classList.add("on"); }); setTimeout(function () { hero.classList.remove("waking"); parts.forEach(function (p) { p.el.classList.remove("wk", "on"); }); }, 1200); }
+    }
     curtain.style.setProperty("--r", r0 + "px"); requestAnimationFrame(step);
   }
 
   /* Intro: a close-up of the ball in the dark; your cursor is the flashlight */
   var intro = $("#intro"), seen = false; try { seen = !!sessionStorage.getItem("cj-intro2"); } catch (e) {}
   var introDone = false;
-  function finishIntro(slow) { if (introDone) return; introDone = true; window.__lit = Date.now(); try { sessionStorage.setItem("cj-intro2", "1"); } catch (e) {} intro.classList.add("lit"); setTimeout(function () { intro.classList.add("gone"); body.classList.remove("locked"); revealRoom(slow); setTimeout(function () { intro.remove(); }, 1300); }, slow ? 350 : 0); }
+  function finishIntro(slow) { if (introDone) return; introDone = true; window.__lit = Date.now(); try { sessionStorage.setItem("cj-intro2", "1"); } catch (e) {} intro.classList.add("lit"); setTimeout(function () { intro.classList.add("gone"); body.classList.remove("locked"); revealRoom(slow); setTimeout(function () { intro.remove(); }, 900); }, 0); }
   $(".skip", intro).addEventListener("click", function () { finishIntro(false); });
   window.scrollTo(0, 0);
   addEventListener("pageshow", function (e) { if (e.persisted) window.scrollTo(0, 0); });
   /* in-page links scroll smoothly without leaving a #hash behind, so a reload always starts at the top */
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.classList.contains("orb-fly")) return; var id = a.getAttribute("href").slice(1), t = id && document.getElementById(id); if (!t) return; e.preventDefault(); var html = document.documentElement; html.style.scrollBehavior = "auto"; window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - (id === "lobby" ? 0 : 64), behavior: reduce ? "auto" : "smooth" }); html.style.scrollBehavior = ""; });
-  if (seen || reduce) { intro.remove(); introDone = true; curtain.remove(); } else { body.classList.add("locked"); }
+  if (seen || reduce) { intro.remove(); introDone = true; raysOn = true; curtain.remove(); } else { body.classList.add("locked"); }
 
   function startIntro() {
     if (introDone) return;
@@ -1144,13 +1155,13 @@ body.scrolled .beams.on { opacity: 0; }
           amb.intensity = .06 + Math.min(.12, charge * .05);
           if (charge > 2.2) lighting = now;
         } else {
-          var k = clamp((now - lighting) / 3200, 0, 1), e = ease(k);
+          var k = clamp((now - lighting) / 2600, 0, 1), e = ease(k);
           if (k > 0 && !intro.classList.contains("lit")) intro.classList.add("lit");
           amb.intensity = .14 + .4 * e; key.intensity = .9 * e; torch.intensity *= .94; rim.intensity = .5 * (1 - e);
           cam.position.set(startPos.x * (1 - e), startPos.y * (1 - e), startPos.z + (finalZ - startPos.z) * e); look.copy(startLook).multiplyScalar(1 - e); look.z += 0; cam.lookAt(look.x, look.y, look.z * (1 - e));
           ball.position.set(finalPos.x * e, startY + (finalPos.y - startY) * e, 0);
           ball.rotation.x = 1.45 + (.28 - 1.45) * e;
-          if (k >= 1) { clearTimeout(auto); finishIntro(true); }
+          if (k >= .5) { clearTimeout(auto); finishIntro(true); }
         }
         renderer.render(scene, cam);
         requestAnimationFrame(loop);
