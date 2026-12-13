@@ -516,17 +516,14 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
 @keyframes glimmer { 0%, 100% { opacity: var(--o, .5); } 50% { opacity: calc(var(--o, .5) * .2); } }
 @media (prefers-reduced-motion: reduce) { .spots.follow, .open .spots.follow i { animation: none; } }
 
-/* the ball throws slow beams of light around the hero; once it docks in the header they fade to a faint glow so they never compete with the work */
+/* in the hero, a few soft rays fall from the ball onto the name and tagline, pointing the eye to read; in the header only the breathing glow remains */
 .beams { position: fixed; z-index: -1; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 1s ease; }
 .beams.on { opacity: 1; }
-body.scrolled .beams { z-index: 29; }
-body.scrolled .beams.on { opacity: .55; }
-.beams i { position: absolute; left: -110vmax; top: -110vmax; width: 220vmax; height: 220vmax; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255,250,235,.2) 0deg 2.2deg, rgba(255,250,235,0) 6deg 27deg); -webkit-mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mix-blend-mode: soft-light; animation: sweep 48s linear infinite; will-change: transform; transition: width .7s ease, height .7s ease, left .7s ease, top .7s ease; }
-/* docked: the light stays tight around the ball, inside the header */
-body.scrolled .beams i { left: -64px; top: -64px; width: 128px; height: 128px; }
-@keyframes sweep { to { transform: rotate(360deg); } }
+body.scrolled .beams.on { opacity: 0; }
+.beams i { position: absolute; left: -110vmax; top: -110vmax; width: 220vmax; height: 220vmax; border-radius: 50%; background: conic-gradient(from 144deg, transparent 0deg, rgba(255,250,235,0) 1.5deg, rgba(255,250,235,.3) 3.4deg, rgba(255,250,235,.3) 4.6deg, rgba(255,250,235,0) 6.5deg, rgba(255,250,235,0) 10.5deg, rgba(255,250,235,.3) 12.4deg, rgba(255,250,235,.3) 13.6deg, rgba(255,250,235,0) 15.5deg, rgba(255,250,235,0) 19.5deg, rgba(255,250,235,.3) 21.4deg, rgba(255,250,235,.3) 22.6deg, rgba(255,250,235,0) 24.5deg, rgba(255,250,235,0) 28.5deg, rgba(255,250,235,.3) 30.4deg, rgba(255,250,235,.3) 31.6deg, rgba(255,250,235,0) 33.5deg, rgba(255,250,235,0) 37.5deg, rgba(255,250,235,.3) 39.4deg, rgba(255,250,235,.3) 40.6deg, rgba(255,250,235,0) 42.5deg, rgba(255,250,235,0) 46.5deg, rgba(255,250,235,.3) 48.4deg, rgba(255,250,235,.3) 49.6deg, rgba(255,250,235,0) 51.5deg, rgba(255,250,235,0) 55.5deg, rgba(255,250,235,.3) 57.4deg, rgba(255,250,235,.3) 58.6deg, rgba(255,250,235,0) 60.5deg, rgba(255,250,235,0) 64.5deg, rgba(255,250,235,.3) 66.4deg, rgba(255,250,235,.3) 67.6deg, rgba(255,250,235,0) 69.5deg, transparent 72deg); -webkit-mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mix-blend-mode: soft-light; animation: sweep 14s ease-in-out infinite alternate; will-change: transform; }
+@keyframes sweep { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 /* a soft halo breathes around the ball and grows brighter as more rooms are lit */
-.orb-fly::after { content: ""; position: absolute; z-index: -1; inset: -45%; border-radius: 50%; background: radial-gradient(circle, rgba(255,248,226,.85) 0%, rgba(255,248,226,.35) 32%, rgba(255,248,226,0) 62%); opacity: 0; transform: scale(.85); pointer-events: none; transition: opacity 1s ease; }
+.orb-fly::after { content: ""; position: absolute; z-index: -1; inset: -22%; border-radius: 50%; background: radial-gradient(circle, rgba(255,248,226,.85) 0%, rgba(255,248,226,.35) 32%, rgba(255,248,226,0) 62%); opacity: 0; transform: scale(.85); pointer-events: none; transition: opacity 1s ease; }
 .orb-fly.docked::after { animation: breathe 4.2s ease-in-out infinite; }
 @keyframes breathe { 0%, 100% { opacity: calc(var(--halo, .5) * .55); transform: scale(.85); } 50% { opacity: var(--halo, .5); transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .beams i, .orb-fly.docked::after { animation: none; } .orb-fly.docked::after { opacity: calc(var(--halo, .5) * .8); } }
