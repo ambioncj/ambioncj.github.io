@@ -138,7 +138,7 @@ a { color: inherit; }
 .logos-k { margin: 0; flex-basis: 100%; font-size: 15px; font-weight: 600; opacity: .6; }
 .logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 18px clamp(28px, 4vw, 56px); }
 .logos img { height: clamp(26px, 2.6vw, 36px); width: auto; display: block; opacity: .78; }
-.logos .lens { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: clamp(20px, 2vw, 26px); letter-spacing: -.02em; opacity: .85; }
+.logos .lens { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: clamp(20px, 2vw, 26px); letter-spacing: -.02em; opacity: .78; color: #141416; transition: none; }
 .logos .lens img { opacity: 1; filter: grayscale(1) contrast(1.1); }
 .tiles li { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 4px; padding: 20px 20px 22px; border-radius: 16px; background: linear-gradient(160deg, #ffffff 0%, #e7e7ea 35%, #cfcfd4 55%, #f3f3f5 75%, #dadade 100%); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0,0,0,.08), 0 10px 24px -16px rgba(0,0,0,.4); color: #121214; }
 .tiles li::after { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(180px circle at calc(50% + var(--px, 0) * 260%) calc(30% + var(--py, 0) * 260%), rgba(255,255,255,.95), transparent 60%); }
@@ -451,14 +451,14 @@ body.toasting #hire .scroll-hint { opacity: 0 !important; }
 /* polish: glare never sits on top of words */
 .hero > :not(.spots):not(.curtain):not(.beam) { position: relative; z-index: 1; }
 .tiles li.live::after { display: none; }
-.logos .zc img { height: clamp(20px, 2vw, 28px); }
+.logos .zc img { height: clamp(16px, 1.6vw, 22px); }
 @media (hover: none) { .tiles li::after { background: radial-gradient(160px circle at 18% 12%, rgba(255,255,255,.8), transparent 60%); } }
 @media (max-width: 600px) {
   .receipts { padding-bottom: 40px; }
   .why { padding-top: 64px; }
   .logos { gap: 16px 26px; }
   .logos img { height: 24px; }
-  .logos .zc img { height: 19px; }
+  .logos .zc img { height: 15px; }
   .logos .lens { font-size: 19px; gap: 6px; }
   .receipts .foot { margin-top: 32px; }
 }
@@ -508,6 +508,20 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
 .me-card .btn { color: #141416; background: linear-gradient(#fff, #fff) padding-box, var(--rim) border-box; }
 .me-more { color: #BDBDC2; font-size: 15px; text-underline-offset: 3px; }
 .me-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; background: none; border: 0; color: #BDBDC2; font-size: 22px; cursor: pointer; }
+
+/* Polaris: a guiding star glints on the ball, and burns brighter once the ball takes its place at the top */
+.orb-fly .star { position: absolute; z-index: 2; left: 27%; top: 23%; width: 46%; height: 46%; margin: -23% 0 0 -23%; pointer-events: none; transform: scale(.95); opacity: .9; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s ease; }
+.orb-fly .star svg { display: block; width: 100%; height: 100%; overflow: visible; animation: twinkle 3.4s ease-in-out infinite; }
+.orb-fly.docked .star { transform: scale(2.3); opacity: 1; }
+@keyframes twinkle { 0%, 100% { transform: scale(.82) rotate(0deg); opacity: .78; } 45% { transform: scale(1.12) rotate(9deg); opacity: 1; } 55% { transform: scale(1.02) rotate(7deg); opacity: .95; } }
+/* the room's reflections breathe and drift, like light thrown by a turning ball */
+.spots.follow { animation: sway 16s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: translate3d(-18px, -8px, 0); } to { transform: translate3d(18px, 10px, 0); } }
+.open .spots.follow i { animation: glimmer var(--tw, 4s) ease-in-out var(--td, 0s) infinite; }
+@keyframes glimmer { 0%, 100% { opacity: var(--o, .5); } 50% { opacity: calc(var(--o, .5) * .2); } }
+/* when the ball reaches the header, it throws a burst of reflections across the room */
+.glint { position: fixed; z-index: 28; left: 0; top: 0; width: 11px; height: 7px; border-radius: 2px; background: linear-gradient(135deg, #fff, #d9d9de); box-shadow: 0 0 12px 3px rgba(255,236,170,.75), 0 0 0 .5px rgba(0,0,0,.22); pointer-events: none; will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) { .orb-fly .star svg, .spots.follow, .open .spots.follow i { animation: none; } }
 /* phones held sideways and other short screens */
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { padding-top: 56px; padding-bottom: 16px; }
@@ -871,7 +885,7 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
 <div class="topbar" aria-hidden="true"></div>
 <p class="cta-note" aria-hidden="true"></p>
 <p class="lit-tip" aria-live="polite"></p>
-<a class="orb-fly" href="#lobby" aria-label="Back to top"><img decoding="async" src="assets/orb-192.png" alt="" width="192" height="192"><canvas></canvas></a>
+<a class="orb-fly" href="#lobby" aria-label="Back to top"><img decoding="async" src="assets/orb-192.png" alt="" width="192" height="192"><canvas></canvas><span class="star" aria-hidden="true"><svg viewBox="-50 -50 100 100"><defs><radialGradient id="starG"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#FFF4D2" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient></defs><circle r="20" fill="url(#starG)"/><path d="M0-50C1.6-9 9-1.6 50 0 9 1.6 1.6 9 0 50-1.6 9-9 1.6-50 0-9-1.6-1.6-9 0-50Z" fill="#FFFBEF" stroke="#E9B949" stroke-width=".8" stroke-opacity=".7"/><path d="M0-24C.8-4 4-.8 24 0 4 .8.8 4 0 24-.8 4-4 .8-24 0-4-.8-.8-4 0-24Z" transform="rotate(45)" fill="#FFFBEF" opacity=".75"/><circle r="3.2" fill="#fff"/></svg></span></a>
 
 <div class="key-toast" role="status" aria-live="polite"><span class="ki"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#141416" stroke-width="3.5" stroke-linecap="round"><path d="M4 22h26M11 22v6M17 22v5"/><circle cx="35" cy="22" r="6"/></g></svg></span><span><b>You've got the key to my next chapter.</b><span class="kt">It opens the last door, just ahead. Use it and we'll head outside.</span></span></div>
 <p class="key-tip" aria-hidden="true">Click the lock to turn your key</p>
@@ -925,7 +939,7 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
       s.style.width = z.toFixed(1) + "px"; s.style.height = (z * (.6 + Math.random() * .5)).toFixed(1) + "px";
       s.style.setProperty("--o", (dark ? .35 + Math.random() * .55 : .6 + Math.random() * .4).toFixed(2));
       if (hero) { var r = 140 + Math.pow(Math.random(), .8) * Math.max(innerWidth, innerHeight) * .55; s.style.setProperty("--tf", "translate(" + (Math.cos(a) * r).toFixed(0) + "px," + (Math.sin(a) * r * .7).toFixed(0) + "px) rotate(" + (Math.random() * 90).toFixed(0) + "deg)"); s.style.animationDelay = (-Math.random() * 3.4).toFixed(2) + "s"; s.style.animationDuration = (2.6 + Math.random() * 2.4).toFixed(2) + "s"; }
-      else { s.style.left = (Math.random() * 100).toFixed(1) + "%"; s.style.top = (Math.random() * 100).toFixed(1) + "%"; s.style.setProperty("--r", (Math.random() * 90).toFixed(0) + "deg"); s.style.setProperty("--d", (.4 + Math.random() * 1.3).toFixed(2)); }
+      else { s.style.left = (Math.random() * 100).toFixed(1) + "%"; s.style.top = (Math.random() * 100).toFixed(1) + "%"; s.style.setProperty("--r", (Math.random() * 90).toFixed(0) + "deg"); s.style.setProperty("--d", (.4 + Math.random() * 1.3).toFixed(2)); s.style.setProperty("--tw", (2.8 + Math.random() * 4).toFixed(2) + "s"); s.style.setProperty("--td", (-Math.random() * 6).toFixed(2) + "s"); }
       box.appendChild(s);
     }
   });
@@ -1022,6 +1036,19 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
   /* Corner ball: starts in the hero, flies to the corner, stays */
   var fly = $(".orb-fly"), home = $(".orb-home");
   window.__ball = { x: 0, y: 0, s: 0 };
+  /* A burst of mirror flecks when the ball arrives at the top: light thrown across the room */
+  var lastBurst = 0;
+  function burst(cx, cy) {
+    if (reduce || !introDone || Date.now() - lastBurst < 5000 || !document.body.animate) return; lastBurst = Date.now();
+    var n = innerWidth < 600 ? 12 : 22, R = Math.max(innerWidth, innerHeight);
+    for (var i = 0; i < n; i++) {
+      var g = document.createElement("i"), a = Math.PI * (.1 + .8 * Math.random()), d = R * (.25 + Math.random() * .55), rot = Math.random() * 180, dur = 1100 + Math.random() * 900;
+      g.className = "glint"; document.body.appendChild(g);
+      var tx = Math.cos(a) * d * (Math.random() < .5 ? -1 : 1), ty = Math.sin(a) * d;
+      g.animate([{ transform: "translate(" + cx + "px," + cy + "px) rotate(0deg) scale(.4)", opacity: 0 }, { opacity: .95, offset: .2 }, { transform: "translate(" + (cx + tx) + "px," + (cy + ty) + "px) rotate(" + rot + "deg) scale(1)", opacity: 0 }], { duration: dur, easing: "cubic-bezier(.2,.7,.2,1)" }).onfinish = (function (el) { return function () { el.remove(); }; })(g);
+    }
+  }
+
   var fLast = "";
   function flight() {
     var y = window.scrollY, p = clamp(y / (innerHeight * .7), 0, 1), e = ease(p);
@@ -1034,7 +1061,7 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
     fly.style.transform = "translate3d(" + x.toFixed(1) + "px," + yy.toFixed(1) + "px,0) scale(" + (size / 250).toFixed(4) + ")";
     fly.style.setProperty("--string", Math.max(0, .55 - p * 1.6).toFixed(2));
     window.__ball = { x: x + size / 2, y: yy + size / 2, s: size };
-    if (fly.classList.contains("docked") !== (p >= 1)) fly.classList.toggle("docked", p >= 1); if (body.classList.contains("scrolled") !== (p > .6)) body.classList.toggle("scrolled", p > .6);
+    if (fly.classList.contains("docked") !== (p >= 1)) { fly.classList.toggle("docked", p >= 1); if (p >= 1) burst(x + size / 2, yy + size / 2); } if (body.classList.contains("scrolled") !== (p > .6)) body.classList.toggle("scrolled", p > .6);
   }
   fly._force = true; addEventListener("load", function () { fly._force = true; }); if (document.fonts) document.fonts.ready.then(function () { fly._force = true; });
   setInterval(function () { if (!fly.classList.contains("docked")) fly._force = true; }, 400);
