@@ -258,6 +258,12 @@ a { color: inherit; }
 .vlog .specs { margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
 .vlog .specs li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-size: 15px; }
 .vlog .specs b { font-weight: 700; }
+.events-card { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 12px 18px 12px 12px; border-radius: 18px; background: #0B0B0C; color: #EDEDEF; text-decoration: none; max-width: 440px; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.events-card:hover { transform: translateY(-2px); }
+.events-card img { width: 44px; height: 44px; flex: none; }
+.events-card span { display: grid; line-height: 1.3; font-size: 14px; color: #A7A7AD; }
+.events-card b { color: #fff; font-size: 16px; }
+.events-card i { margin-left: auto; font-style: normal; font-size: 20px; }
 .vlog .btns { margin-top: 26px; }
 .reel { position: relative; display: block; aspect-ratio: 16 / 11; text-decoration: none; color: #F5F3EE; }
 .reel .cv { position: absolute; left: 50%; top: 50%; width: 74%; aspect-ratio: 16 / 9; margin: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); transition: transform .7s cubic-bezier(.2,.8,.2,1), filter .7s ease; filter: blur(5px) saturate(.6) brightness(.8); }
@@ -834,6 +840,7 @@ body.scrolled .beams.on { opacity: 0; }
           <li><span>Where</span><b>Instagram close friends</b></li>
         </ul>
         <div class="btns"><a class="btn" data-goatcounter-click="cta-vlog" href="https://www.instagram.com/ambioncj/" target="_blank" rel="noopener">Ask for access on @ambioncj</a></div>
+        <a class="events-card" data-goatcounter-click="cta-events-vlog" href="https://events.ambioncj.com/"><img src="assets/orb-96.png" alt="" width="44" height="44" loading="lazy"><span><b>Want me to film your wedding or event?</b>See the work and book a free call</span><i aria-hidden="true">&rarr;</i></a>
       </div>
       <a class="reel rise" data-goatcounter-click="cta-vlog-reel" href="https://www.instagram.com/ambioncj/" target="_blank" rel="noopener" aria-label="The vlog is on Instagram close friends, @ambioncj">
         <figure class="cv c1"><img decoding="async" src="assets/vlog-jun-640.webp" alt="" width="640" height="360" loading="lazy"></figure>
@@ -884,7 +891,7 @@ body.scrolled .beams.on { opacity: 0; }
       <svg class="hills" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C180 60 330 70 520 110S880 150 1060 90 1320 60 1440 80V180H0z" fill="#7FB86F"/><path d="M0 150C220 100 420 120 640 145S1040 170 1220 130 1400 120 1440 125V180H0z" fill="#4E8A45"/></svg>
       <footer class="end">
         <span>Christian Josh (CJ) Ambion, Greater Seattle Area</span>
-        <nav><a href="https://www.linkedin.com/in/christian-ambion-11858015a/" data-goatcounter-click="cta-linkedin-footer">LinkedIn</a><a href="https://www.instagram.com/ambioncj/">Instagram</a><a href="https://ambioncj.goatcounter.com/">Live stats</a></nav>
+        <nav><a href="https://www.linkedin.com/in/christian-ambion-11858015a/" data-goatcounter-click="cta-linkedin-footer">LinkedIn</a><a href="https://www.instagram.com/ambioncj/">Instagram</a><a href="https://events.ambioncj.com/" data-goatcounter-click="cta-events-footer">Weddings &amp; events</a><a href="https://ambioncj.goatcounter.com/">Live stats</a></nav>
       </footer>
     </div>
   </section>
