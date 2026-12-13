@@ -519,8 +519,11 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
 /* the ball throws slow beams of light around the hero; once it docks in the header they fade to a faint glow so they never compete with the work */
 .beams { position: fixed; z-index: -1; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 1s ease; }
 .beams.on { opacity: 1; }
-body.scrolled .beams.on { opacity: .26; }
-.beams i { position: absolute; left: -110vmax; top: -110vmax; width: 220vmax; height: 220vmax; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255,250,235,.38) 0deg 2.2deg, rgba(255,250,235,0) 6deg 27deg); -webkit-mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mix-blend-mode: soft-light; animation: sweep 48s linear infinite; will-change: transform; }
+body.scrolled .beams { z-index: 29; }
+body.scrolled .beams.on { opacity: .55; }
+.beams i { position: absolute; left: -110vmax; top: -110vmax; width: 220vmax; height: 220vmax; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255,250,235,.2) 0deg 2.2deg, rgba(255,250,235,0) 6deg 27deg); -webkit-mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mix-blend-mode: soft-light; animation: sweep 48s linear infinite; will-change: transform; transition: width .7s ease, height .7s ease, left .7s ease, top .7s ease; }
+/* docked: the light stays tight around the ball, inside the header */
+body.scrolled .beams i { left: -64px; top: -64px; width: 128px; height: 128px; }
 @keyframes sweep { to { transform: rotate(360deg); } }
 /* a soft halo breathes around the ball and grows brighter as more rooms are lit */
 .orb-fly::after { content: ""; position: absolute; z-index: -1; inset: -45%; border-radius: 50%; background: radial-gradient(circle, rgba(255,248,226,.85) 0%, rgba(255,248,226,.35) 32%, rgba(255,248,226,0) 62%); opacity: 0; transform: scale(.85); pointer-events: none; transition: opacity 1s ease; }
