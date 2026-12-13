@@ -516,10 +516,11 @@ button.hi:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; 
 @keyframes glimmer { 0%, 100% { opacity: var(--o, .5); } 50% { opacity: calc(var(--o, .5) * .2); } }
 @media (prefers-reduced-motion: reduce) { .spots.follow, .open .spots.follow i { animation: none; } }
 
-/* once the ball takes its place at the top, it throws slow beams of light down into the room */
-.beams { position: fixed; z-index: 27; left: 50%; top: calc(32px + env(safe-area-inset-top, 0px)); width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
-body.scrolled .beams { opacity: 1; }
-.beams i { position: absolute; left: -110vmax; top: -110vmax; width: 220vmax; height: 220vmax; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255,250,235,.22) 0deg 2.2deg, rgba(255,250,235,0) 6deg 27deg); -webkit-mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mix-blend-mode: soft-light; animation: sweep 48s linear infinite; will-change: transform; }
+/* the ball throws slow beams of light around the hero; once it docks in the header they fade to a faint glow so they never compete with the work */
+.beams { position: fixed; z-index: -1; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 1s ease; }
+.beams.on { opacity: 1; }
+body.scrolled .beams.on { opacity: .26; }
+.beams i { position: absolute; left: -110vmax; top: -110vmax; width: 220vmax; height: 220vmax; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255,250,235,.38) 0deg 2.2deg, rgba(255,250,235,0) 6deg 27deg); -webkit-mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mask-image: radial-gradient(circle, #000 2%, rgba(0,0,0,.55) 22%, transparent 62%); mix-blend-mode: soft-light; animation: sweep 48s linear infinite; will-change: transform; }
 @keyframes sweep { to { transform: rotate(360deg); } }
 /* a soft halo breathes around the ball and grows brighter as more rooms are lit */
 .orb-fly::after { content: ""; position: absolute; z-index: -1; inset: -45%; border-radius: 50%; background: radial-gradient(circle, rgba(255,248,226,.85) 0%, rgba(255,248,226,.35) 32%, rgba(255,248,226,0) 62%); opacity: 0; transform: scale(.85); pointer-events: none; transition: opacity 1s ease; }
@@ -1042,6 +1043,7 @@ body.scrolled .beams { opacity: 1; }
   var fly = $(".orb-fly"), home = $(".orb-home");
   window.__ball = { x: 0, y: 0, s: 0 };
   var fLast = "";
+  var beams = $(".beams");
   function flight() {
     var y = window.scrollY, p = clamp(y / (innerHeight * .7), 0, 1), e = ease(p);
     var key = p >= 1 ? "d" + innerWidth : y + "," + innerWidth + "," + innerHeight + "," + (introDone ? 1 : 0);
@@ -1053,6 +1055,7 @@ body.scrolled .beams { opacity: 1; }
     fly.style.transform = "translate3d(" + x.toFixed(1) + "px," + yy.toFixed(1) + "px,0) scale(" + (size / 250).toFixed(4) + ")";
     fly.style.setProperty("--string", Math.max(0, .55 - p * 1.6).toFixed(2));
     window.__ball = { x: x + size / 2, y: yy + size / 2, s: size };
+    beams.style.transform = "translate3d(" + (x + size / 2).toFixed(1) + "px," + (yy + size / 2).toFixed(1) + "px,0)"; beams.classList.toggle("on", !!introDone);
     if (fly.classList.contains("docked") !== (p >= 1)) fly.classList.toggle("docked", p >= 1); if (body.classList.contains("scrolled") !== (p > .6)) body.classList.toggle("scrolled", p > .6);
   }
   fly._force = true; addEventListener("load", function () { fly._force = true; }); if (document.fonts) document.fonts.ready.then(function () { fly._force = true; });
