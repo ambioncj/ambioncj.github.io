@@ -234,6 +234,11 @@ a { color: inherit; }
 .work img, .work video { width: 100%; border-radius: 8px; background: color-mix(in srgb, currentColor 10%, transparent); }
 .cap { margin-top: 8px; font-size: 14px; }
 .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.mails { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mails .mail { height: 440px; overflow-y: auto; overscroll-behavior: contain; border-radius: 6px; background: #fff; box-shadow: 0 1px 0 rgba(20,20,22,.08), 0 10px 30px -18px rgba(20,20,22,.45); scrollbar-width: thin; }
+.mails .mail img { display: block; width: 100%; height: auto; }
+.mails .mail:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 760px) { .mails { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .mails .mail { scroll-snap-align: start; height: 420px; } }
 .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .metrics div { padding: 14px 12px 14px 0; }
@@ -784,6 +789,11 @@ body.scrolled .beams.on { opacity: 0; }
           <div><dt>Monthly revenue</dt><dd data-count="50" data-prefix="$" data-suffix="K+">$50K+</dd></div>
         </dl>
         <figure class="develop rise"><video data-src="assets/aloe-hero.mp4" poster="assets/aloe-poster.jpg" preload="none" muted loop playsinline controls width="960" height="540" aria-label="Aloe.com homepage hero video"></video><figcaption class="cap muted">Homepage hero video I made for Aloe.com.</figcaption></figure>
+        <figure class="develop rise"><div class="mails">
+          <div class="mail" tabindex="0" aria-label="Earth Day BOGO email, scrollable"><picture><source srcset="assets/univera-email-earthday.webp" type="image/webp"><img decoding="async" src="assets/univera-email-earthday.jpg" alt="Univera Earth Day flash sale email: buy one GoVera Green Apple, get one free, with countdown timer" width="640" height="2324" loading="lazy"></picture></div>
+          <div class="mail" tabindex="0" aria-label="MetaGreens launch email, scrollable"><picture><source srcset="assets/univera-email-metagreens.webp" type="image/webp"><img decoding="async" src="assets/univera-email-metagreens.jpg" alt="Univera email launching the new organic MetaGreens with a $5 off code" width="640" height="1933" loading="lazy"></picture></div>
+          <div class="mail" tabindex="0" aria-label="Aloe Select flash sale newsletter, scrollable"><picture><source srcset="assets/univera-email-aloe.webp" type="image/webp"><img decoding="async" src="assets/univera-email-aloe.jpg" alt="Univera newsletter: Aloe Select 20 percent off flash sale, press mention, influencer showcase and farm update" width="640" height="2045" loading="lazy"></picture></div>
+        </div><figcaption class="cap muted">Three campaign emails I built and sent for Univera in 2023. Scroll inside each one.</figcaption></figure>
         <figure class="develop rise"><div class="g2">
           <picture><source srcset="assets/univera-july-email.webp" type="image/webp"><img decoding="async" src="assets/univera-july-email.jpg" alt="Univera 4th of July email: spend $30, get Aloe in the Raw free, promo code USA" width="1251" height="1251" loading="lazy"></picture>
           <picture><source srcset="assets/univera-km-ig.webp" type="image/webp"><img decoding="async" src="assets/univera-km-ig.jpg" alt="Univera Km New Year flash sale Instagram ad, 20 percent off" width="1200" height="1200" loading="lazy"></picture>
