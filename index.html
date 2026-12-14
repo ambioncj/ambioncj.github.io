@@ -243,6 +243,14 @@ a { color: inherit; }
 .grads .g3 { gap: 8px; }
 .grads picture, .grads img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .grads .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px; align-items: stretch; }
+.kit .mail { height: auto; min-height: 0; }
+.kit .art { display: grid; gap: 12px; align-content: start; }
+.kit .art img, .shelf img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.kit .mailbox { position: relative; }
+.kit .mailbox .mail { position: absolute; inset: 0; }
+.shelf { display: grid; grid-template-columns: 1.82fr 1fr .75fr; gap: 12px; align-items: end; background: #fff; border-radius: 6px; padding: 18px; }
+@media (max-width: 760px) { .kit, .kit.mails { grid-template-columns: minmax(0,1fr); grid-auto-flow: row; overflow: visible; } .kit .mailbox { height: 420px; } .shelf { padding: 12px; gap: 8px; } }
 .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .metrics div { padding: 14px 12px 14px 0; }
@@ -760,6 +768,13 @@ body.scrolled .beams.on { opacity: 0; }
           <picture><source srcset="assets/zeacon-brand-3.webp" type="image/webp"><img decoding="async" src="assets/zeacon-brand-3.jpg" alt="Zeacon brand guide page" width="1200" height="675" loading="lazy"></picture>
           <picture><source srcset="assets/zeacon-brand-5.webp" type="image/webp"><img decoding="async" src="assets/zeacon-brand-5.jpg" alt="Zeacon brand guide page" width="1200" height="675" loading="lazy"></picture>
         </div><figcaption class="cap muted">Pages from the Zeacon brand identity guide I designed, 2022.</figcaption></figure>
+        <figure class="develop rise"><div class="kit mails">
+          <div class="mailbox"><div class="mail" tabindex="0" aria-label="Zeacon Live Studio launch email, scrollable"><picture><source srcset="assets/zeacon-email.webp" type="image/webp"><img decoding="async" src="assets/zeacon-email.jpg" alt="Zeacon Live Studio launch email: stream your sporting events, sign up free" width="640" height="1058" loading="lazy"></picture></div></div>
+          <div class="art">
+            <picture><source srcset="assets/zeacon-queue.webp" type="image/webp"><img decoding="async" src="assets/zeacon-queue.jpg" alt="Zeacon Live Studio product visual: dragging a guest from the queue onto the live stream" width="1200" height="676" loading="lazy"></picture>
+            <picture><source srcset="assets/zeacon-chat.webp" type="image/webp"><img decoding="async" src="assets/zeacon-chat.jpg" alt="Zeacon Live Studio product visual: live stream with viewer chat bubbles" width="1200" height="675" loading="lazy"></picture>
+          </div>
+        </div><figcaption class="cap muted">The launch email and product visuals from the Zeacon Live Studio launch, December 2021.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -806,6 +821,11 @@ body.scrolled .beams.on { opacity: 0; }
           <div class="mail" tabindex="0" aria-label="MetaGreens launch email, scrollable"><picture><source srcset="assets/univera-email-metagreens.webp" type="image/webp"><img decoding="async" src="assets/univera-email-metagreens.jpg" alt="Univera email launching the new organic MetaGreens with a $5 off code" width="640" height="1933" loading="lazy"></picture></div>
           <div class="mail" tabindex="0" aria-label="Aloe Select flash sale newsletter, scrollable"><picture><source srcset="assets/univera-email-aloe.webp" type="image/webp"><img decoding="async" src="assets/univera-email-aloe.jpg" alt="Univera newsletter: Aloe Select 20 percent off flash sale, press mention, influencer showcase and farm update" width="640" height="2045" loading="lazy"></picture></div>
         </div><figcaption class="cap muted">Three campaign emails I built and sent for Univera in 2023. Scroll inside each one.</figcaption></figure>
+        <figure class="develop rise"><div class="shelf">
+          <picture><source srcset="assets/univera-products.webp" type="image/webp"><img decoding="async" src="assets/univera-products.jpg" alt="Univera Ultra Protein, Aloe in the Raw and MetaGreens product lineup" width="1000" height="548" loading="lazy"></picture>
+          <picture><source srcset="assets/univera-aloebiotics.webp" type="image/webp"><img decoding="async" src="assets/univera-aloebiotics.jpg" alt="Univera AloeBiotics bottle and box" width="900" height="900" loading="lazy"></picture>
+          <picture><source srcset="assets/univera-aloe-select.webp" type="image/webp"><img decoding="async" src="assets/univera-aloe-select.jpg" alt="Aloe Select Mango bottle studio shot" width="400" height="533" loading="lazy"></picture>
+        </div><figcaption class="cap muted">Product images from the photography refresh I directed at Univera.</figcaption></figure>
         <figure class="develop rise"><div class="g2">
           <picture><source srcset="assets/univera-july-email.webp" type="image/webp"><img decoding="async" src="assets/univera-july-email.jpg" alt="Univera 4th of July email: spend $30, get Aloe in the Raw free, promo code USA" width="1251" height="1251" loading="lazy"></picture>
           <picture><source srcset="assets/univera-km-ig.webp" type="image/webp"><img decoding="async" src="assets/univera-km-ig.jpg" alt="Univera Km New Year flash sale Instagram ad, 20 percent off" width="1200" height="1200" loading="lazy"></picture>
