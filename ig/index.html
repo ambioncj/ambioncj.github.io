@@ -257,6 +257,25 @@ a { color: inherit; }
 .trio { display: grid; grid-template-columns: minmax(0, .5625fr) minmax(0, .667fr) minmax(0, .667fr); gap: 12px; align-items: start; }
 .trio video, .trio img { display: block; width: 100%; height: auto; border-radius: 6px; }
 @media (max-width: 760px) { .trio { gap: 6px; } }
+.work figure img { cursor: zoom-in; }
+.lb { position: fixed; inset: 0; z-index: 10000; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: rgba(12, 12, 14, .97); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #F2F1ED; opacity: 0; transition: opacity .2s ease; }
+.lb[hidden] { display: none; }
+.lb.on { opacity: 1; }
+.lb-top { display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); font-size: 14px; }
+.lb-stage { position: relative; min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; place-items: center; padding: 0 64px; }
+.lb-stage img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 20px 60px -20px rgba(0,0,0,.6); }
+.lb-stage.tall { place-items: start center; }
+.lb-stage.tall img { max-height: none; width: min(680px, 100%); }
+.lb-cap { margin: 0; padding: 12px max(16px, env(safe-area-inset-left, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 14px; color: #C9C7C1; }
+.lb button { font: inherit; color: inherit; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; min-width: 44px; height: 44px; padding: 0 14px; cursor: pointer; }
+.lb button:hover { background: rgba(255,255,255,.16); }
+.lb button:focus-visible { outline: 2px solid #F2F1ED; outline-offset: 2px; }
+.lb-nav { position: fixed; top: 50%; transform: translateY(-50%); }
+.lb-prev { left: max(12px, env(safe-area-inset-left, 0px)); }
+.lb-next { right: max(12px, env(safe-area-inset-right, 0px)); }
+.lb.solo .lb-nav { display: none; }
+@media (max-width: 760px) { .lb-stage { padding: 0 8px; } .lb-nav { top: auto; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: none; } .lb-cap { padding-left: 64px; padding-right: 64px; } }
+@media (prefers-reduced-motion: reduce) { .lb { transition: none; } }
 .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .metrics div { padding: 14px 12px 14px 0; }
@@ -773,11 +792,6 @@ body.scrolled .beams.on { opacity: 0; }
       </div>
       <div class="work">
         <figure class="develop rise"><video data-src="/assets/zeacon-live-studio.mp4" poster="/assets/zeacon-poster.jpg" preload="none" muted loop playsinline controls width="960" height="540" aria-label="Zeacon Live Studio launch page video"></video><figcaption class="cap muted">Launch page hero video I made for Zeacon Live Studio.</figcaption></figure>
-        <figure class="develop rise"><div class="g3">
-          <picture><source srcset="/assets/zeacon-brand-1.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-brand-1.jpg" alt="Zeacon brand identity guide cover" width="1200" height="675" loading="lazy"></picture>
-          <picture><source srcset="/assets/zeacon-brand-3.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-brand-3.jpg" alt="Zeacon brand guide page" width="1200" height="675" loading="lazy"></picture>
-          <picture><source srcset="/assets/zeacon-brand-5.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-brand-5.jpg" alt="Zeacon brand guide page" width="1200" height="675" loading="lazy"></picture>
-        </div><figcaption class="cap muted">Pages from the Zeacon brand identity guide I designed, 2022.</figcaption></figure>
         <figure class="develop rise"><div class="kit mails">
           <div class="mailbox"><div class="mail" tabindex="0" aria-label="Zeacon Live Studio launch email, scrollable"><picture><source srcset="/assets/zeacon-email.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-email.jpg" alt="Zeacon Live Studio launch email: stream your sporting events, sign up free" width="640" height="1058" loading="lazy"></picture></div></div>
           <div class="art">
@@ -785,6 +799,11 @@ body.scrolled .beams.on { opacity: 0; }
             <picture><source srcset="/assets/zeacon-chat.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-chat.jpg" alt="Zeacon Live Studio product visual: live stream with viewer chat bubbles" width="1200" height="675" loading="lazy"></picture>
           </div>
         </div><figcaption class="cap muted">The launch email and product visuals from the Zeacon Live Studio launch, December 2021.</figcaption></figure>
+        <figure class="develop rise"><div class="g3">
+          <picture><source srcset="/assets/zeacon-brand-1.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-brand-1.jpg" alt="Zeacon brand identity guide cover" width="1200" height="675" loading="lazy"></picture>
+          <picture><source srcset="/assets/zeacon-brand-3.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-brand-3.jpg" alt="Zeacon brand guide page" width="1200" height="675" loading="lazy"></picture>
+          <picture><source srcset="/assets/zeacon-brand-5.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-brand-5.jpg" alt="Zeacon brand guide page" width="1200" height="675" loading="lazy"></picture>
+        </div><figcaption class="cap muted">Pages from the Zeacon brand identity guide I designed, 2022.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -831,15 +850,15 @@ body.scrolled .beams.on { opacity: 0; }
           <div class="mail" tabindex="0" aria-label="MetaGreens launch email, scrollable"><picture><source srcset="/assets/univera-email-metagreens.webp" type="image/webp"><img decoding="async" src="/assets/univera-email-metagreens.jpg" alt="Univera email launching the new organic MetaGreens with a $5 off code" width="640" height="1933" loading="lazy"></picture></div>
           <div class="mail" tabindex="0" aria-label="Aloe Select flash sale newsletter, scrollable"><picture><source srcset="/assets/univera-email-aloe.webp" type="image/webp"><img decoding="async" src="/assets/univera-email-aloe.jpg" alt="Univera newsletter: Aloe Select 20 percent off flash sale, press mention, influencer showcase and farm update" width="640" height="2045" loading="lazy"></picture></div>
         </div><figcaption class="cap muted">Three campaign emails I built and sent for Univera in 2023. Scroll inside each one.</figcaption></figure>
+        <figure class="develop rise"><div class="g2">
+          <picture><source srcset="/assets/univera-july-email.webp" type="image/webp"><img decoding="async" src="/assets/univera-july-email.jpg" alt="Univera 4th of July email: spend $30, get Aloe in the Raw free, promo code USA" width="1251" height="1251" loading="lazy"></picture>
+          <picture><source srcset="/assets/univera-km-ig.webp" type="image/webp"><img decoding="async" src="/assets/univera-km-ig.jpg" alt="Univera Km New Year flash sale Instagram ad, 20 percent off" width="1200" height="1200" loading="lazy"></picture>
+        </div><figcaption class="cap muted">An email and an Instagram ad I designed for Univera promotions.</figcaption></figure>
         <figure class="develop rise"><div class="shelf">
           <picture><source srcset="/assets/univera-products.webp" type="image/webp"><img decoding="async" src="/assets/univera-products.jpg" alt="Univera Ultra Protein, Aloe in the Raw and MetaGreens product lineup" width="1000" height="548" loading="lazy"></picture>
           <picture><source srcset="/assets/univera-aloebiotics.webp" type="image/webp"><img decoding="async" src="/assets/univera-aloebiotics.jpg" alt="Univera AloeBiotics bottle and box" width="900" height="900" loading="lazy"></picture>
           <picture><source srcset="/assets/univera-aloe-select.webp" type="image/webp"><img decoding="async" src="/assets/univera-aloe-select.jpg" alt="Aloe Select Mango bottle studio shot" width="400" height="533" loading="lazy"></picture>
         </div><figcaption class="cap muted">Product images from the photography refresh I directed at Univera.</figcaption></figure>
-        <figure class="develop rise"><div class="g2">
-          <picture><source srcset="/assets/univera-july-email.webp" type="image/webp"><img decoding="async" src="/assets/univera-july-email.jpg" alt="Univera 4th of July email: spend $30, get Aloe in the Raw free, promo code USA" width="1251" height="1251" loading="lazy"></picture>
-          <picture><source srcset="/assets/univera-km-ig.webp" type="image/webp"><img decoding="async" src="/assets/univera-km-ig.jpg" alt="Univera Km New Year flash sale Instagram ad, 20 percent off" width="1200" height="1200" loading="lazy"></picture>
-        </div><figcaption class="cap muted">An email and an Instagram ad I designed for Univera promotions.</figcaption></figure>
         <figure class="develop rise"><div class="g3">
           <picture><source srcset="/assets/aloe-brand-1.webp" type="image/webp"><img decoding="async" src="/assets/aloe-brand-1.jpg" alt="Aloe by Univera brand guidelines cover" width="1200" height="675" loading="lazy"></picture>
           <picture><source srcset="/assets/aloe-brand-3.webp" type="image/webp"><img decoding="async" src="/assets/aloe-brand-3.jpg" alt="Aloe brand guidelines page" width="1200" height="675" loading="lazy"></picture>
@@ -1388,6 +1407,68 @@ body.scrolled .beams.on { opacity: 0; }
       Object.keys(f).forEach(function (k) { $('[data-n="' + k + '"]').textContent = f[k].toLocaleString(); $('[data-f="' + k + '"]').style.width = Math.max(0, Math.min(100, f[k] / visits * 100)) + "%"; });
     });
   })();
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <div class="lb-top"><span class="lb-count" aria-live="polite"></span><button type="button" class="lb-close" aria-label="Close viewer">Close</button></div>
+  <div class="lb-stage"><img alt=""></div>
+  <p class="lb-cap"></p>
+  <button type="button" class="lb-nav lb-prev" aria-label="Previous image">&larr;</button>
+  <button type="button" class="lb-nav lb-next" aria-label="Next image">&rarr;</button>
+</div>
+<script>
+(function () {
+  var lb = document.getElementById("lb"); if (!lb) return;
+  var stage = lb.querySelector(".lb-stage"), big = stage.querySelector("img"), cap = lb.querySelector(".lb-cap"), count = lb.querySelector(".lb-count");
+  var list = [], idx = 0, last = null, sx = null;
+  function srcOf(img) { return img.currentSrc || img.src; }
+  function show(i) {
+    idx = (i + list.length) % list.length;
+    var img = list[idx], fig = img.closest("figure"), fc = fig && fig.querySelector("figcaption");
+    var w = +img.getAttribute("width") || img.naturalWidth, h = +img.getAttribute("height") || img.naturalHeight;
+    stage.classList.toggle("tall", h > w * 1.9);
+    big.src = srcOf(img); big.alt = img.alt || "";
+    cap.textContent = fc ? fc.textContent : (img.alt || "");
+    count.textContent = list.length > 1 ? (idx + 1) + " of " + list.length : "";
+    stage.scrollTop = 0;
+  }
+  function open(img) {
+    var room = img.closest("section");
+    list = Array.prototype.slice.call(room.querySelectorAll(".work figure img"));
+    last = document.activeElement;
+    lb.classList.toggle("solo", list.length < 2);
+    show(list.indexOf(img)); lb.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(function () { lb.classList.add("on"); });
+    lb.querySelector(".lb-close").focus();
+    try { window.goatcounter && goatcounter.count({ path: "view-image-" + (room.id || "room"), event: true }); } catch (e) {}
+  }
+  function close() {
+    lb.classList.remove("on"); lb.hidden = true; big.removeAttribute("src");
+    document.documentElement.style.overflow = "";
+    if (last && last.focus) last.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var img = e.target.closest && e.target.closest(".work figure img");
+    if (img && !lb.contains(img)) { e.preventDefault(); open(img); }
+  });
+  document.querySelectorAll(".work figure img").forEach(function (img) {
+    img.setAttribute("tabindex", "0"); img.setAttribute("role", "button");
+    img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); } });
+  });
+  lb.querySelector(".lb-close").addEventListener("click", close);
+  lb.querySelector(".lb-prev").addEventListener("click", function () { show(idx - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", function () { show(idx + 1); });
+  stage.addEventListener("click", function (e) { if (e.target === stage) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(idx - 1);
+    else if (e.key === "ArrowRight") show(idx + 1);
+    else if (e.key === "Tab") { var f = Array.prototype.filter.call(lb.querySelectorAll("button"), function (b) { return b.offsetParent !== null; }); var a = f.indexOf(document.activeElement); if (e.shiftKey && a <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  });
+  stage.addEventListener("touchstart", function (e) { sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  stage.addEventListener("touchend", function (e) { if (sx === null || list.length < 2) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); sx = null; }, { passive: true });
 })();
 </script>
 <script data-goatcounter="https://ambioncj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
