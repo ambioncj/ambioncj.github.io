@@ -241,6 +241,7 @@ a { color: inherit; }
 @media (max-width: 760px) { .mails { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .mails .mail { scroll-snap-align: start; height: 420px; } }
 .grads { margin-top: 28px !important; }
 .grads .g3 { gap: 8px; }
+.grads .pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4.5fr); gap: 8px; align-items: start; }
 .grads picture, .grads img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .grads .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px; align-items: stretch; }
@@ -710,6 +711,10 @@ body.scrolled .beams.on { opacity: 0; }
           <picture class="develop"><source srcset="assets/lens-grad-5.webp" type="image/webp"><img decoding="async" src="assets/lens-grad-5.jpg" alt="Graduate in a cream sweater smiling at the water's edge, shot by CJ" width="1200" height="800" loading="lazy"></picture>
           <picture class="develop"><source srcset="assets/lens-grad-6.webp" type="image/webp"><img decoding="async" src="assets/lens-grad-6.jpg" alt="Graduate with wind in her hair and a woven stole, shot by CJ" width="1200" height="800" loading="lazy"></picture>
         </div><figcaption class="cap muted">Graduation portraits I shot for six grads on an overcast day by the water.</figcaption></figure>
+        <figure class="rise grads"><div class="pair">
+          <picture class="develop"><source srcset="assets/lens-pumpkin-pair.webp" type="image/webp"><img decoding="async" src="assets/lens-pumpkin-pair.jpg" alt="Two friends laughing beside a giant painted jack-o'-lantern at a pumpkin patch, shot by CJ" width="700" height="1050" loading="lazy"></picture>
+          <picture class="develop"><source srcset="assets/lens-pumpkin-field.webp" type="image/webp"><img decoding="async" src="assets/lens-pumpkin-field.jpg" alt="A couple looking out over a pumpkin field as one points into the distance, shot by CJ" width="1200" height="800" loading="lazy"></picture>
+        </div><figcaption class="cap muted">A fall pumpkin patch shoot, 2022.</figcaption></figure>
       </div>
     </div>
   </section>
