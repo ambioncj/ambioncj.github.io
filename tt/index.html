@@ -276,6 +276,16 @@ a { color: inherit; }
 .lb.solo .lb-nav { display: none; }
 @media (max-width: 760px) { .lb-stage { padding: 0 8px; } .lb-nav { top: auto; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: none; } .lb-cap { padding-left: 64px; padding-right: 64px; } }
 @media (prefers-reduced-motion: reduce) { .lb { transition: none; } }
+.prints .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.prints + .prints { margin-top: 28px; }
+.prints .print { background: #FBFAF7; padding: 7px 7px 7px; border-radius: 2px; box-shadow: 0 1px 0 rgba(26,22,18,.06), 0 14px 30px -18px rgba(26,22,18,.5); }
+.prints .print img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .prints .row { gap: 8px; } .prints .print { padding: 4px; } }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .58fr); gap: 12px; align-items: start; max-width: min(100%, 640px, calc(78vh * .89)); }
+.feature video { display: block; width: 100%; height: auto; border-radius: 8px; }
+.feature .side { display: grid; gap: 12px; }
+.feature .side img { display: block; width: 100%; height: auto; border-radius: 6px; }
+@media (max-width: 760px) { .feature { gap: 8px; } .feature .side { gap: 8px; } }
 .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .metrics div { padding: 14px 12px 14px 0; }
@@ -720,25 +730,16 @@ body.scrolled .beams.on { opacity: 0; }
         <p>In July 2026, filming a wedding in Spain turned it into something new: I now film weddings and events. <a href="https://events.ambioncj.com/?ref=portfolio" data-goatcounter-click="cta-events-lens">See the wedding films</a>.</p>
       </div>
       <div class="work">
-        <figure class="sheet vc rise">
-          <div class="develop main"><picture><source srcset="/assets/lens-skyline.webp" type="image/webp"><img decoding="async" src="/assets/lens-skyline.jpg" alt="Portrait above the downtown Seattle skyline, shot by CJ" width="600" height="900" loading="lazy"></picture></div>
-          <div class="develop"><picture><source srcset="/assets/lens-portrait.webp" type="image/webp"><img decoding="async" src="/assets/lens-portrait.jpg" alt="Laughing portrait at the Space Needle window, shot by CJ" width="700" height="1050" loading="lazy"></picture></div>
-          <div class="develop"><picture><source srcset="/assets/lens-look.webp" type="image/webp"><img decoding="async" src="/assets/lens-look.jpg" alt="Over-the-shoulder portrait with the city below, shot by CJ" width="600" height="900" loading="lazy"></picture></div>
-          <div class="develop"><picture><source srcset="/assets/lens-turn.webp" type="image/webp"><img decoding="async" src="/assets/lens-turn.jpg" alt="Portrait in a denim jacket against the Space Needle glass, shot by CJ" width="600" height="900" loading="lazy"></picture></div>
-          <figcaption class="cap muted">One portrait session I shot and edited at the Space Needle, four frames.</figcaption>
-        </figure>
-        <figure class="rise grads"><div class="g3">
-          <picture class="develop"><source srcset="/assets/lens-grad-1.webp" type="image/webp"><img decoding="async" src="/assets/lens-grad-1.jpg" alt="Graduate in a white tee and woven stole, smiling by the water, shot by CJ" width="1200" height="800" loading="lazy"></picture>
-          <picture class="develop"><source srcset="/assets/lens-grad-2.webp" type="image/webp"><img decoding="async" src="/assets/lens-grad-2.jpg" alt="Graduate laughing with a hand on her hip, water and hills behind, shot by CJ" width="1200" height="800" loading="lazy"></picture>
-          <picture class="develop"><source srcset="/assets/lens-grad-3.webp" type="image/webp"><img decoding="async" src="/assets/lens-grad-3.jpg" alt="Graduate with blond waves and a woven stole, head tilted, shot by CJ" width="1200" height="800" loading="lazy"></picture>
-          <picture class="develop"><source srcset="/assets/lens-grad-4.webp" type="image/webp"><img decoding="async" src="/assets/lens-grad-4.jpg" alt="Graduate grinning wide in a woven stole on an overcast shore, shot by CJ" width="1200" height="800" loading="lazy"></picture>
-          <picture class="develop"><source srcset="/assets/lens-grad-5.webp" type="image/webp"><img decoding="async" src="/assets/lens-grad-5.jpg" alt="Graduate in a cream sweater smiling at the water's edge, shot by CJ" width="1200" height="800" loading="lazy"></picture>
-          <picture class="develop"><source srcset="/assets/lens-grad-6.webp" type="image/webp"><img decoding="async" src="/assets/lens-grad-6.jpg" alt="Graduate with wind in her hair and a woven stole, shot by CJ" width="1200" height="800" loading="lazy"></picture>
-        </div><figcaption class="cap muted">Graduation portraits I shot for six grads on an overcast day by the water.</figcaption></figure>
-        <figure class="rise grads"><div class="pair">
-          <picture class="develop"><source srcset="/assets/lens-pumpkin-pair.webp" type="image/webp"><img decoding="async" src="/assets/lens-pumpkin-pair.jpg" alt="Two friends laughing beside a giant painted jack-o'-lantern at a pumpkin patch, shot by CJ" width="700" height="1050" loading="lazy"></picture>
-          <picture class="develop"><source srcset="/assets/lens-pumpkin-field.webp" type="image/webp"><img decoding="async" src="/assets/lens-pumpkin-field.jpg" alt="A couple looking out over a pumpkin field as one points into the distance, shot by CJ" width="1200" height="800" loading="lazy"></picture>
-        </div><figcaption class="cap muted">A fall pumpkin patch shoot, 2022.</figcaption></figure>
+        <figure class="prints rise"><div class="row">
+          <div class="print develop"><picture><source srcset="/assets/lens-grad-2.webp" type="image/webp"><img decoding="async" src="/assets/lens-grad-2.jpg" alt="Graduate laughing with a hand on her hip, water and hills behind, shot by CJ" width="1200" height="800" loading="lazy"></picture></div>
+          <div class="print develop"><picture><source srcset="/assets/lens-grad-4.webp" type="image/webp"><img decoding="async" src="/assets/lens-grad-4.jpg" alt="Graduate grinning wide in a woven stole on an overcast shore, shot by CJ" width="1200" height="800" loading="lazy"></picture></div>
+          <div class="print develop"><picture><source srcset="/assets/lens-grad-6.webp" type="image/webp"><img decoding="async" src="/assets/lens-grad-6.jpg" alt="Graduate with wind in her hair and a woven stole, shot by CJ" width="1200" height="800" loading="lazy"></picture></div>
+        </div><figcaption class="cap muted">Graduation portraits I shot for my FASA club.</figcaption></figure>
+        <figure class="prints rise"><div class="row">
+          <div class="print develop"><picture><source srcset="/assets/lens-portrait.webp" type="image/webp"><img decoding="async" src="/assets/lens-portrait.jpg" alt="Laughing portrait at the Space Needle window, shot by CJ" width="700" height="1050" loading="lazy"></picture></div>
+          <div class="print develop"><picture><source srcset="/assets/lens-turn.webp" type="image/webp"><img decoding="async" src="/assets/lens-turn.jpg" alt="Portrait in a denim jacket against the Space Needle glass, shot by CJ" width="600" height="900" loading="lazy"></picture></div>
+          <div class="print develop"><picture><source srcset="/assets/lens-pumpkin-pair.webp" type="image/webp"><img decoding="async" src="/assets/lens-pumpkin-pair.jpg" alt="Two friends laughing beside a giant painted jack-o'-lantern at a pumpkin patch, shot by CJ" width="700" height="1050" loading="lazy"></picture></div>
+        </div><figcaption class="cap muted">Portrait sessions I shot and edited: two from the Space Needle, one from a fall pumpkin patch.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -792,13 +793,10 @@ body.scrolled .beams.on { opacity: 0; }
       </div>
       <div class="work">
         <figure class="develop rise"><video data-src="/assets/zeacon-live-studio.mp4" poster="/assets/zeacon-poster.jpg" preload="none" muted loop playsinline controls width="960" height="540" aria-label="Zeacon Live Studio launch page video"></video><figcaption class="cap muted">Launch page hero video I made for Zeacon Live Studio.</figcaption></figure>
-        <figure class="develop rise"><div class="kit mails">
-          <div class="mailbox"><div class="mail" tabindex="0" aria-label="Zeacon Live Studio launch email, scrollable"><picture><source srcset="/assets/zeacon-email.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-email.jpg" alt="Zeacon Live Studio launch email: stream your sporting events, sign up free" width="640" height="1058" loading="lazy"></picture></div></div>
-          <div class="art">
-            <picture><source srcset="/assets/zeacon-queue.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-queue.jpg" alt="Zeacon Live Studio product visual: dragging a guest from the queue onto the live stream" width="1200" height="676" loading="lazy"></picture>
-            <picture><source srcset="/assets/zeacon-chat.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-chat.jpg" alt="Zeacon Live Studio product visual: live stream with viewer chat bubbles" width="1200" height="675" loading="lazy"></picture>
-          </div>
-        </div><figcaption class="cap muted">The launch email and product visuals from the Zeacon Live Studio launch, December 2021.</figcaption></figure>
+        <figure class="develop rise"><div class="g2">
+          <picture><source srcset="/assets/zeacon-queue.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-queue.jpg" alt="Zeacon Live Studio product visual: dragging a guest from the queue onto the live stream" width="1200" height="676" loading="lazy"></picture>
+          <picture><source srcset="/assets/zeacon-chat.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-chat.jpg" alt="Zeacon Live Studio product visual: live stream with viewer chat bubbles" width="1200" height="675" loading="lazy"></picture>
+        </div><figcaption class="cap muted">Product visuals from the Zeacon Live Studio launch, December 2021.</figcaption></figure>
         <figure class="develop rise"><div class="g3">
           <picture><source srcset="/assets/zeacon-brand-1.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-brand-1.jpg" alt="Zeacon brand identity guide cover" width="1200" height="675" loading="lazy"></picture>
           <picture><source srcset="/assets/zeacon-brand-3.webp" type="image/webp"><img decoding="async" src="/assets/zeacon-brand-3.jpg" alt="Zeacon brand guide page" width="1200" height="675" loading="lazy"></picture>
@@ -885,10 +883,12 @@ body.scrolled .beams.on { opacity: 0; }
         <dl class="gar"><div><dt>What I ran</dt><dd>The content calendar across Instagram, TikTok and email, the loyalty program, influencer outreach, and every sign and menu in the store.</dd></div></dl>
       </div>
       <div class="work">
-        <figure class="develop rise"><div class="trio">
+        <figure class="develop rise"><div class="feature">
           <video data-src="/assets/driptea-promo.mp4" poster="/assets/driptea-promo-poster.jpg" preload="none" muted loop playsinline controls width="540" height="960" aria-label="Drip Tea Earl Grey matcha drink promo video"></video>
-          <picture><source srcset="/assets/driptea-tiger-milk.webp" type="image/webp"><img decoding="async" src="/assets/driptea-tiger-milk.jpg" alt="Drip Tea tiger milk drink" width="600" height="900" loading="lazy"></picture>
-          <picture><source srcset="/assets/driptea-shake.webp" type="image/webp"><img decoding="async" src="/assets/driptea-shake.jpg" alt="Drip Tea shake" width="600" height="900" loading="lazy"></picture>
+          <div class="side">
+            <picture><source srcset="/assets/driptea-tiger-milk.webp" type="image/webp"><img decoding="async" src="/assets/driptea-tiger-milk.jpg" alt="Drip Tea tiger milk drink" width="600" height="900" loading="lazy"></picture>
+            <picture><source srcset="/assets/driptea-shake.webp" type="image/webp"><img decoding="async" src="/assets/driptea-shake.jpg" alt="Drip Tea shake" width="600" height="900" loading="lazy"></picture>
+          </div>
         </div><figcaption class="cap muted">An Earl Grey matcha promo reel I edited, and product photos I shot for Drip Tea.</figcaption></figure>
       </div>
     </div>
