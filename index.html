@@ -239,6 +239,10 @@ a { color: inherit; }
 .mails .mail img { display: block; width: 100%; height: auto; }
 .mails .mail:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (max-width: 760px) { .mails { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .mails .mail { scroll-snap-align: start; height: 420px; } }
+.grads { margin-top: 28px !important; }
+.grads .g3 { gap: 8px; }
+.grads picture, .grads img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .grads .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .metrics div { padding: 14px 12px 14px 0; }
@@ -690,6 +694,14 @@ body.scrolled .beams.on { opacity: 0; }
           <div class="develop"><picture><source srcset="assets/lens-turn.webp" type="image/webp"><img decoding="async" src="assets/lens-turn.jpg" alt="Portrait in a denim jacket against the Space Needle glass, shot by CJ" width="600" height="900" loading="lazy"></picture></div>
           <figcaption class="cap muted">One portrait session I shot and edited at the Space Needle, four frames.</figcaption>
         </figure>
+        <figure class="rise grads"><div class="g3">
+          <picture class="develop"><source srcset="assets/lens-grad-1.webp" type="image/webp"><img decoding="async" src="assets/lens-grad-1.jpg" alt="Graduate in a white tee and woven stole, smiling by the water, shot by CJ" width="1200" height="800" loading="lazy"></picture>
+          <picture class="develop"><source srcset="assets/lens-grad-2.webp" type="image/webp"><img decoding="async" src="assets/lens-grad-2.jpg" alt="Graduate laughing with a hand on her hip, water and hills behind, shot by CJ" width="1200" height="800" loading="lazy"></picture>
+          <picture class="develop"><source srcset="assets/lens-grad-3.webp" type="image/webp"><img decoding="async" src="assets/lens-grad-3.jpg" alt="Graduate with blond waves and a woven stole, head tilted, shot by CJ" width="1200" height="800" loading="lazy"></picture>
+          <picture class="develop"><source srcset="assets/lens-grad-4.webp" type="image/webp"><img decoding="async" src="assets/lens-grad-4.jpg" alt="Graduate grinning wide in a woven stole on an overcast shore, shot by CJ" width="1200" height="800" loading="lazy"></picture>
+          <picture class="develop"><source srcset="assets/lens-grad-5.webp" type="image/webp"><img decoding="async" src="assets/lens-grad-5.jpg" alt="Graduate in a cream sweater smiling at the water's edge, shot by CJ" width="1200" height="800" loading="lazy"></picture>
+          <picture class="develop"><source srcset="assets/lens-grad-6.webp" type="image/webp"><img decoding="async" src="assets/lens-grad-6.jpg" alt="Graduate with wind in her hair and a woven stole, shot by CJ" width="1200" height="800" loading="lazy"></picture>
+        </div><figcaption class="cap muted">Graduation portraits I shot for six grads on an overcast day by the water.</figcaption></figure>
       </div>
     </div>
   </section>
