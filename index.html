@@ -205,6 +205,11 @@ a { color: inherit; }
 .gar dd { margin: 2px 0 0; font-size: 16px; }
 .work { display: grid; gap: 12px; min-width: 0; }
 .work figure { margin: 0; }
+.sheet { margin: 0 0 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 60vh, 520px); }
+.sheet .main { grid-column: 1 / -1; }
+.sheet img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.sheet .cap { grid-column: 1 / -1; margin-top: 2px; text-align: right; }
+@media (max-width: 760px) { .sheet { width: 100%; margin: 0; } }
 .work img, .work video { width: 100%; border-radius: 8px; background: color-mix(in srgb, currentColor 10%, transparent); }
 .cap { margin-top: 8px; font-size: 14px; }
 .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
@@ -652,7 +657,13 @@ body.scrolled .beams.on { opacity: 0; }
         <p>In July 2026, filming a wedding in Spain turned it into something new: I now film weddings and events. <a href="https://events.ambioncj.com/?ref=portfolio" data-goatcounter-click="cta-events-lens">See the wedding films</a>.</p>
       </div>
       <div class="work">
-        <figure class="develop rise"><picture><source srcset="assets/lens-portrait.webp" type="image/webp"><img decoding="async" src="assets/lens-portrait.jpg" alt="Portrait session overlooking downtown Seattle, shot by CJ" width="700" height="1050" loading="lazy" style="max-height:82vh;width:auto;margin-left:auto"></picture><figcaption class="cap muted" style="text-align:right">A portrait session I shot in downtown Seattle.</figcaption></figure>
+        <figure class="sheet rise">
+          <div class="develop main"><picture><source srcset="assets/lens-skyline.webp" type="image/webp"><img decoding="async" src="assets/lens-skyline.jpg" alt="Portrait above the downtown Seattle skyline, shot by CJ" width="600" height="900" loading="lazy"></picture></div>
+          <div class="develop"><picture><source srcset="assets/lens-portrait.webp" type="image/webp"><img decoding="async" src="assets/lens-portrait.jpg" alt="Laughing portrait at the Space Needle window, shot by CJ" width="700" height="1050" loading="lazy"></picture></div>
+          <div class="develop"><picture><source srcset="assets/lens-look.webp" type="image/webp"><img decoding="async" src="assets/lens-look.jpg" alt="Over-the-shoulder portrait with the city below, shot by CJ" width="600" height="900" loading="lazy"></picture></div>
+          <div class="develop"><picture><source srcset="assets/lens-turn.webp" type="image/webp"><img decoding="async" src="assets/lens-turn.jpg" alt="Portrait in a denim jacket against the Space Needle glass, shot by CJ" width="600" height="900" loading="lazy"></picture></div>
+          <figcaption class="cap muted">One portrait session I shot and edited at the Space Needle, four frames.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
