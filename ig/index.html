@@ -243,6 +243,7 @@ a { color: inherit; }
 @media (max-width: 760px) { .mails { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .mails .mail { scroll-snap-align: start; height: 420px; } }
 .grads { margin-top: 28px !important; }
 .grads .g3 { gap: 8px; }
+.grads .pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4.5fr); gap: 8px; align-items: start; }
 .grads picture, .grads img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .grads .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px; align-items: stretch; }
@@ -253,6 +254,9 @@ a { color: inherit; }
 .kit .mailbox .mail { position: absolute; inset: 0; }
 .shelf { display: grid; grid-template-columns: 1.82fr 1fr .75fr; gap: 12px; align-items: end; background: #fff; border-radius: 6px; padding: 18px; }
 @media (max-width: 760px) { .kit, .kit.mails { grid-template-columns: minmax(0,1fr); grid-auto-flow: row; overflow: visible; } .kit .mailbox { height: 420px; } .shelf { padding: 12px; gap: 8px; } }
+.trio { display: grid; grid-template-columns: minmax(0, .5625fr) minmax(0, .667fr) minmax(0, .667fr); gap: 12px; align-items: start; }
+.trio video, .trio img { display: block; width: 100%; height: auto; border-radius: 6px; }
+@media (max-width: 760px) { .trio { gap: 6px; } }
 .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .metrics div { padding: 14px 12px 14px 0; }
@@ -712,6 +716,10 @@ body.scrolled .beams.on { opacity: 0; }
           <picture class="develop"><source srcset="/assets/lens-grad-5.webp" type="image/webp"><img decoding="async" src="/assets/lens-grad-5.jpg" alt="Graduate in a cream sweater smiling at the water's edge, shot by CJ" width="1200" height="800" loading="lazy"></picture>
           <picture class="develop"><source srcset="/assets/lens-grad-6.webp" type="image/webp"><img decoding="async" src="/assets/lens-grad-6.jpg" alt="Graduate with wind in her hair and a woven stole, shot by CJ" width="1200" height="800" loading="lazy"></picture>
         </div><figcaption class="cap muted">Graduation portraits I shot for six grads on an overcast day by the water.</figcaption></figure>
+        <figure class="rise grads"><div class="pair">
+          <picture class="develop"><source srcset="/assets/lens-pumpkin-pair.webp" type="image/webp"><img decoding="async" src="/assets/lens-pumpkin-pair.jpg" alt="Two friends laughing beside a giant painted jack-o'-lantern at a pumpkin patch, shot by CJ" width="700" height="1050" loading="lazy"></picture>
+          <picture class="develop"><source srcset="/assets/lens-pumpkin-field.webp" type="image/webp"><img decoding="async" src="/assets/lens-pumpkin-field.jpg" alt="A couple looking out over a pumpkin field as one points into the distance, shot by CJ" width="1200" height="800" loading="lazy"></picture>
+        </div><figcaption class="cap muted">A fall pumpkin patch shoot, 2022.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -858,10 +866,11 @@ body.scrolled .beams.on { opacity: 0; }
         <dl class="gar"><div><dt>What I ran</dt><dd>The content calendar across Instagram, TikTok and email, the loyalty program, influencer outreach, and every sign and menu in the store.</dd></div></dl>
       </div>
       <div class="work">
-        <figure class="develop rise"><div class="g2">
+        <figure class="develop rise"><div class="trio">
+          <video data-src="/assets/driptea-promo.mp4" poster="/assets/driptea-promo-poster.jpg" preload="none" muted loop playsinline controls width="540" height="960" aria-label="Drip Tea Earl Grey matcha drink promo video"></video>
           <picture><source srcset="/assets/driptea-tiger-milk.webp" type="image/webp"><img decoding="async" src="/assets/driptea-tiger-milk.jpg" alt="Drip Tea tiger milk drink" width="600" height="900" loading="lazy"></picture>
           <picture><source srcset="/assets/driptea-shake.webp" type="image/webp"><img decoding="async" src="/assets/driptea-shake.jpg" alt="Drip Tea shake" width="600" height="900" loading="lazy"></picture>
-        </div><figcaption class="cap muted">Product photos I shot for Drip Tea.</figcaption></figure>
+        </div><figcaption class="cap muted">An Earl Grey matcha promo reel I edited, and product photos I shot for Drip Tea.</figcaption></figure>
       </div>
     </div>
   </section>
