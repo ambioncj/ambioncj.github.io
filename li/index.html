@@ -207,9 +207,40 @@ a { color: inherit; }
 .gar dd { margin: 2px 0 0; font-size: 16px; }
 .work { display: grid; gap: 12px; min-width: 0; }
 .work figure { margin: 0; }
+.sheet { margin: 0; display: grid; gap: 10px; width: 100%; }
+.sheet img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+.sheet .cap { grid-column: 1 / -1; margin-top: 2px; }
+/* A: one big frame with the other three stacked beside it */
+.sheet.va { grid-template-columns: 2fr 1fr; grid-template-rows: repeat(3, auto); max-width: 760px; }
+.sheet.va .main { grid-row: 1 / 4; }
+.sheet.va > div:not(.main) { aspect-ratio: 3 / 2; }
+/* B: four equal frames in a row, like a strip of negatives */
+.sheet.vb { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sheet.vb > div { aspect-ratio: 2 / 3; }
+/* C: loose prints, slightly turned, overlapping like they were dropped on a table */
+.sheet.vc { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(0, 52px)); gap: 0; max-width: 820px; }
+.sheet.vc > div { background: #FBFAF7; padding: 8px 8px 26px; box-shadow: 0 14px 30px -14px rgba(0,0,0,.45); }
+.sheet.vc img { border-radius: 0; }
+.sheet.vc .main { grid-column: 1 / 7; grid-row: 1 / 11; transform: rotate(-2deg); z-index: 2; }
+.sheet.vc > div:nth-child(2) { grid-column: 6 / 10; grid-row: 2 / 8; transform: rotate(3deg); z-index: 3; }
+.sheet.vc > div:nth-child(3) { grid-column: 9 / 13; grid-row: 1 / 7; transform: rotate(-4deg); z-index: 1; }
+.sheet.vc > div:nth-child(4) { grid-column: 8 / 12; grid-row: 5 / 11; transform: rotate(2deg); z-index: 4; }
+.sheet.vc .cap { grid-row: 11; margin-top: 14px; }
+@media (max-width: 760px) {
+  .sheet.va { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto; }
+  .sheet.va .main { grid-row: 1; grid-column: 1 / -1; }
+  .sheet.va > div:not(.main) { aspect-ratio: 2 / 3; }
+  .sheet.vb { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet.vc { grid-template-rows: repeat(10, minmax(0, 36px)); }
+}
 .work img, .work video { width: 100%; border-radius: 8px; background: color-mix(in srgb, currentColor 10%, transparent); }
 .cap { margin-top: 8px; font-size: 14px; }
 .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.mails { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mails .mail { height: 440px; overflow-y: auto; overscroll-behavior: contain; border-radius: 6px; background: #fff; box-shadow: 0 1px 0 rgba(20,20,22,.08), 0 10px 30px -18px rgba(20,20,22,.45); scrollbar-width: thin; }
+.mails .mail img { display: block; width: 100%; height: auto; }
+.mails .mail:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 760px) { .mails { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .mails .mail { scroll-snap-align: start; height: 420px; } }
 .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .metrics div { padding: 14px 12px 14px 0; }
@@ -654,7 +685,13 @@ body.scrolled .beams.on { opacity: 0; }
         <p>In July 2026, filming a wedding in Spain turned it into something new: I now film weddings and events. <a href="https://events.ambioncj.com/?ref=portfolio" data-goatcounter-click="cta-events-lens">See the wedding films</a>.</p>
       </div>
       <div class="work">
-        <figure class="develop rise"><picture><source srcset="/assets/lens-portrait.webp" type="image/webp"><img decoding="async" src="/assets/lens-portrait.jpg" alt="Portrait session overlooking downtown Seattle, shot by CJ" width="700" height="1050" loading="lazy" style="max-height:82vh;width:auto;margin-left:auto"></picture><figcaption class="cap muted" style="text-align:right">A portrait session I shot in downtown Seattle.</figcaption></figure>
+        <figure class="sheet vc rise">
+          <div class="develop main"><picture><source srcset="/assets/lens-skyline.webp" type="image/webp"><img decoding="async" src="/assets/lens-skyline.jpg" alt="Portrait above the downtown Seattle skyline, shot by CJ" width="600" height="900" loading="lazy"></picture></div>
+          <div class="develop"><picture><source srcset="/assets/lens-portrait.webp" type="image/webp"><img decoding="async" src="/assets/lens-portrait.jpg" alt="Laughing portrait at the Space Needle window, shot by CJ" width="700" height="1050" loading="lazy"></picture></div>
+          <div class="develop"><picture><source srcset="/assets/lens-look.webp" type="image/webp"><img decoding="async" src="/assets/lens-look.jpg" alt="Over-the-shoulder portrait with the city below, shot by CJ" width="600" height="900" loading="lazy"></picture></div>
+          <div class="develop"><picture><source srcset="/assets/lens-turn.webp" type="image/webp"><img decoding="async" src="/assets/lens-turn.jpg" alt="Portrait in a denim jacket against the Space Needle glass, shot by CJ" width="600" height="900" loading="lazy"></picture></div>
+          <figcaption class="cap muted">One portrait session I shot and edited at the Space Needle, four frames.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -754,6 +791,11 @@ body.scrolled .beams.on { opacity: 0; }
           <div><dt>Monthly revenue</dt><dd data-count="50" data-prefix="$" data-suffix="K+">$50K+</dd></div>
         </dl>
         <figure class="develop rise"><video data-src="/assets/aloe-hero.mp4" poster="/assets/aloe-poster.jpg" preload="none" muted loop playsinline controls width="960" height="540" aria-label="Aloe.com homepage hero video"></video><figcaption class="cap muted">Homepage hero video I made for Aloe.com.</figcaption></figure>
+        <figure class="develop rise"><div class="mails">
+          <div class="mail" tabindex="0" aria-label="Earth Day BOGO email, scrollable"><picture><source srcset="/assets/univera-email-earthday.webp" type="image/webp"><img decoding="async" src="/assets/univera-email-earthday.jpg" alt="Univera Earth Day flash sale email: buy one GoVera Green Apple, get one free, with countdown timer" width="640" height="2324" loading="lazy"></picture></div>
+          <div class="mail" tabindex="0" aria-label="MetaGreens launch email, scrollable"><picture><source srcset="/assets/univera-email-metagreens.webp" type="image/webp"><img decoding="async" src="/assets/univera-email-metagreens.jpg" alt="Univera email launching the new organic MetaGreens with a $5 off code" width="640" height="1933" loading="lazy"></picture></div>
+          <div class="mail" tabindex="0" aria-label="Aloe Select flash sale newsletter, scrollable"><picture><source srcset="/assets/univera-email-aloe.webp" type="image/webp"><img decoding="async" src="/assets/univera-email-aloe.jpg" alt="Univera newsletter: Aloe Select 20 percent off flash sale, press mention, influencer showcase and farm update" width="640" height="2045" loading="lazy"></picture></div>
+        </div><figcaption class="cap muted">Three campaign emails I built and sent for Univera in 2023. Scroll inside each one.</figcaption></figure>
         <figure class="develop rise"><div class="g2">
           <picture><source srcset="/assets/univera-july-email.webp" type="image/webp"><img decoding="async" src="/assets/univera-july-email.jpg" alt="Univera 4th of July email: spend $30, get Aloe in the Raw free, promo code USA" width="1251" height="1251" loading="lazy"></picture>
           <picture><source srcset="/assets/univera-km-ig.webp" type="image/webp"><img decoding="async" src="/assets/univera-km-ig.jpg" alt="Univera Km New Year flash sale Instagram ad, 20 percent off" width="1200" height="1200" loading="lazy"></picture>
