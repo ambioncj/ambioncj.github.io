@@ -39,8 +39,14 @@ jobs:
           hist = json.load(open(path)) if os.path.exists(path) else {"source": "https://ambioncj.goatcounter.com", "days": []}
           hist["days"] = [x for x in hist["days"] if x["date"] != row["date"]] + [row]
           if os.environ.get("BACKFILL") == "true":
+              # GoatCounter's end date may exclude that day: compare "through today" with the plain total
+              day = lambda s, k: (datetime.date.fromisoformat(s) + datetime.timedelta(days=k)).isoformat()
+              upto = lambda s, k: n("%2F", "?start=2026-12-01&end=" + day(s, k))
+              today = datetime.datetime.utcnow().date().isoformat()
+              shift = 0 if upto(today, 0) == n("%2F") else 1
+              print("through today:", upto(today, 0), "through tomorrow:", upto(today, 1), "total:", n("%2F"), "shift:", shift)
               for x in hist["days"][:-1]:
-                  v = n("%2F", "?start=2026-12-01&end=" + x["date"])
+                  v = upto(x["date"], shift)
                   print(x["date"], x["visits"], "->", v)
                   x["visits"] = v or x["visits"]
           print(row)

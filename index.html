@@ -1394,8 +1394,8 @@ body.scrolled .beams.on { opacity: 0; }
     function fmt(d) { return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
     $(".asof").textContent = "(as of " + fmt(new Date()) + ")";
     var real = fetch("data/contacts.json").then(function (r) { return r.json(); }).then(function (c) { var p = String(c.as_of).split("-"); $(".real-asof").textContent = ", as of " + fmt(new Date(+p[0], p[1] - 1, +p[2])); return +c.reached_out || 0; }).catch(function () { return 0; });
-    Promise.all([num("TOTAL"), num("%2F"), num("read-to-end"), real].concat(ids.map(num))).then(function (v) {
-      var visits = Math.max(v[0], v[1]), read = Math.min(v[2], visits), realN = v[3], counts = v.slice(4), clicks = 0, conv = 0;
+    Promise.all([num("%2F"), num("read-to-end"), real].concat(ids.map(num))).then(function (v) {
+      var visits = v[0], read = Math.min(v[1], visits), realN = v[2], counts = v.slice(3), clicks = 0, conv = 0;
       counts.forEach(function (c, i) { clicks += c; if (ids[i].indexOf("cta-email") === 0) conv += c; });
       $(".k-real").textContent = realN;
       if (!visits) return;
