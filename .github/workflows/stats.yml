@@ -22,7 +22,9 @@ jobs:
               except urllib.error.HTTPError:
                   return 0
           events = ["read-to-end","cta-email-nav","cta-email-hero","cta-email-contact","cta-email-popup",
-                    "cta-resume-nav","cta-resume-hero","cta-resume-contact","cta-linkedin-contact","cta-linkedin-footer","cta-vlog"]
+                    "cta-resume-nav","cta-resume-hero","cta-resume-contact","cta-linkedin-contact","cta-linkedin-footer","cta-vlog",
+                    "cta-vlog-reel","cta-email-mecard","cta-events-vlog","cta-events-footer","cta-events-lens",
+                    "lk-portfolio","lk-events","lk-instagram","lk-email"]
           row = {"date": (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date().isoformat(),
                  "visits": max(n("TOTAL"), n("%2F"))}
           row.update({e: n(e) for e in events})
