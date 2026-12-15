@@ -49,7 +49,22 @@
    "cta-linkedin-contact": 2,
    "cta-linkedin-footer": 0,
    "cta-vlog": 0
+  },
+  {
+   "date": "2026-12-14",
+   "visits": 325,
+   "read-to-end": 17,
+   "cta-email-nav": 1,
+   "cta-email-hero": 1,
+   "cta-email-contact": 2,
+   "cta-email-popup": 0,
+   "cta-resume-nav": 2,
+   "cta-resume-hero": 2,
+   "cta-resume-contact": 1,
+   "cta-linkedin-contact": 2,
+   "cta-linkedin-footer": 0,
+   "cta-vlog": 0
   }
  ],
- "updated": "2026-12-13"
+ "updated": "2026-12-14"
 }
