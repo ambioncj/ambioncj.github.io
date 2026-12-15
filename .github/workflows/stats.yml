@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "17 8 * * *"
   workflow_dispatch:
+    inputs:
+      backfill:
+        description: Recount homepage visits for every past day
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -11,13 +16,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Record GoatCounter counts
+        env:
+          BACKFILL: ${{ inputs.backfill }}
         run: |
           python3 - <<'PY'
           import json, urllib.request, urllib.error, datetime, os, re
           base = "https://ambioncj.goatcounter.com/counter/"
-          def n(p):
+          def n(p, q=""):
               try:
-                  d = json.loads(urllib.request.urlopen(base + p + ".json", timeout=30).read().decode())
+                  d = json.loads(urllib.request.urlopen(base + p + ".json" + q, timeout=30).read().decode())
                   return int(re.sub(r"\D", "", str(d.get("count", "0"))) or 0)
               except urllib.error.HTTPError:
                   return 0
@@ -26,11 +33,17 @@ jobs:
                     "cta-vlog-reel","cta-email-mecard","cta-events-vlog","cta-events-footer","cta-events-lens",
                     "lk-portfolio","lk-events","lk-instagram","lk-email"]
           row = {"date": (datetime.datetime.utcnow() - datetime.timedelta(hours=8)).date().isoformat(),
-                 "visits": max(n("TOTAL"), n("%2F"))}
+                 "visits": n("%2F")}  # homepage only: TOTAL also counts the events site and click events
           row.update({e: n(e) for e in events})
           path = "data/stats.json"
           hist = json.load(open(path)) if os.path.exists(path) else {"source": "https://ambioncj.goatcounter.com", "days": []}
           hist["days"] = [x for x in hist["days"] if x["date"] != row["date"]] + [row]
+          if os.environ.get("BACKFILL") == "true":
+              for x in hist["days"][:-1]:
+                  v = n("%2F", "?start=2026-12-01&end=" + x["date"])
+                  print(x["date"], x["visits"], "->", v)
+                  x["visits"] = v or x["visits"]
+          print(row)
           hist["updated"] = row["date"]
           json.dump(hist, open(path, "w"), indent=1)
           PY
