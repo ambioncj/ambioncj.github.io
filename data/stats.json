@@ -3,11 +3,11 @@
  "days": [
   {
    "date": "2026-12-10",
-   "visits": 13
+   "visits": 15
   },
   {
    "date": "2026-12-11",
-   "visits": 15,
+   "visits": 21,
    "read-to-end": 3,
    "cta-email-nav": 0,
    "cta-email-hero": 1,
@@ -22,7 +22,7 @@
   },
   {
    "date": "2026-12-12",
-   "visits": 21,
+   "visits": 32,
    "read-to-end": 7,
    "cta-email-nav": 1,
    "cta-email-hero": 1,
@@ -37,7 +37,7 @@
   },
   {
    "date": "2026-12-13",
-   "visits": 32,
+   "visits": 55,
    "read-to-end": 8,
    "cta-email-nav": 1,
    "cta-email-hero": 1,
@@ -52,7 +52,7 @@
   },
   {
    "date": "2026-12-14",
-   "visits": 55,
+   "visits": 60,
    "read-to-end": 17,
    "cta-email-nav": 1,
    "cta-email-hero": 1,
