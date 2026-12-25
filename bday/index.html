@@ -467,7 +467,7 @@ function gateOff(loud){
  if(loud&&!wait)self.tune?.on();
  wait=0;gate=false;root.classList.remove('gate');$('#start b').textContent='press start';$('#skip').textContent='skip';it=0;ish=-1}
 // one step of the intro's time
-function step(k){const c=self.tune?.clock();
+function step(k){let c=null;try{c=self.tune?.clock()}catch(e){}
  if(gate){if(wait){if(c!=null&&c>=LEAD){gateOff();sync=c<2;it=sync?c-LEAD:0;return}if(performance.now()-wait>3200)gateOff()}if(gate)it=16*B+.45+.32*Math.sin(T*.9);return}
  if(!sync||c==null){it+=k;return}
  const e=c-LEAD-it-k;it+=k+(Math.abs(e)>.3?Math.max(-k,e):e*.2)}
