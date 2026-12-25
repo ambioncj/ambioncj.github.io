@@ -52,7 +52,7 @@ input:not([type=radio]),select{appearance:none;display:block;width:100%;height:5
 #stick{position:fixed;z-index:8;left:16px;right:16px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;box-shadow:0 8px 22px -6px #0009;translate:0 140%;visibility:hidden;transition:translate .3s,visibility .3s}#stick.up{translate:0 0;visibility:visible}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
 /* intro */
-#intro{position:fixed;inset:0;z-index:20;background:#090909;overflow:hidden;cursor:pointer;display:none}.intro #intro,#intro.out{display:block}.intro,.intro body{overflow:hidden}#intro.out{background:none;pointer-events:none}#intro.out #skip,#intro.out #start{display:none}#ic{transform-origin:0 0}
+#intro{position:fixed;inset:0;z-index:20;background:#090909;overflow:hidden;cursor:pointer;display:none}.intro #intro,#intro.out{display:block}main{overflow:clip}.intro{scrollbar-color:#2a2a2a #090909}#intro{touch-action:none;overscroll-behavior:contain}#intro.out{background:none;pointer-events:none}#intro.out #skip,#intro.out #start{display:none}#ic{transform-origin:0 0}
 #ic{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
 #cap{position:absolute;left:0;right:0;bottom:max(13svh,88px);padding:0 16px;display:grid;justify-items:start;rotate:-4deg;font-family:var(--disp)}
 #cap b{font-size:min(11.4vw,17svh);font-weight:900;font-stretch:130%;font-style:italic;line-height:.9;letter-spacing:-.04em;white-space:nowrap;background:#0b0b0b;color:#fff;padding:.16em .3em .24em .2em;max-width:100%}#cap span{font-size:clamp(16px,4.5vw,28px);font-weight:750;font-stretch:110%;line-height:1.1;background:#fff;color:#0b0b0b;padding:.42em .7em .46em;margin:-.4em 0 0 1em}#cap :empty{display:none}
@@ -86,7 +86,7 @@ input:not([type=radio]),select{appearance:none;display:block;width:100%;height:5
 #tab i{width:3px;height:22px;background:#fff;border-radius:2px;transform:scaleY(.2)}#tune.on #tab i{animation:eq .9s ease-in-out infinite alternate}#tab i:nth-child(2){animation-delay:-.5s!important}#tab i:nth-child(3){animation-delay:-.25s!important}#tab i:nth-child(4){animation-delay:-.7s!important}@keyframes eq{0%{transform:scaleY(.2)}50%{transform:scaleY(.95)}100%{transform:scaleY(.45)}}
 #deck{width:224px;padding:12px;background:#0b0b0b;color:#fff;border-radius:14px 0 0 0;box-shadow:0 0 0 1px #ffffff59,0 14px 30px -10px #000a}#deck .vid{width:200px;height:200px;border-radius:8px;overflow:hidden;background:#222}#deck iframe{display:block;width:100%;height:100%;border:0}
 #tn{margin-top:10px;font:650 var(--small)/1.3 var(--disp);overflow-wrap:anywhere}.nx{display:flex;gap:18px}.nx button{all:unset;cursor:pointer;min-height:44px;font-size:var(--small);font-weight:650;text-decoration:underline;text-underline-offset:4px}.nx button:focus-visible{outline:2.5px solid #fff;outline-offset:2px}
-@media(min-width:850px){#tune{bottom:32px}}@media(max-height:480px){#tune{bottom:8px}}@media(prefers-reduced-motion:reduce){#tune.on #tab i{animation:none;transform:scaleY(.7)}}.intro #tune{visibility:hidden}
+@media(min-width:850px){#tune{bottom:32px}}@media(max-height:480px){#tune{bottom:8px}}@media(prefers-reduced-motion:reduce){#tune.on #tab i{animation:none;transform:scaleY(.7)}}.intro #tune{opacity:0}
 /* title screen */
 #start{all:unset;box-sizing:border-box;display:none;position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;cursor:pointer;place-content:center;justify-items:center;gap:14px;text-align:center;color:#fff}.gate #start{display:grid}.gate #cap{display:none}.gate #ic{filter:brightness(.42) contrast(1.1)}
 #start b{font:italic 900 min(13.5vw,112px)/.9 var(--disp);font-stretch:130%;letter-spacing:-.04em;animation:blink 1.25s steps(1) infinite}#start span{font:650 17px/1.3 var(--disp);font-stretch:105%;background:#fff;color:#0b0b0b;padding:7px 14px 8px}@keyframes blink{0%{opacity:1}64%{opacity:.12}}#start:focus-visible b{text-decoration:underline;text-decoration-thickness:4px}
@@ -464,6 +464,10 @@ function introFrame(){let i=0,s=it;while(i<SHOTS.length-1&&s>=SHOTS[i][0])s-=SHO
 function scene(S,k,i,s){G.t.value=T;G.mode.value=2;G.snap.value=0;post.plain.value=0;post.bm.value=S[1];post.st.value=gate||pull?0:i&&S[0]<.5?.28*Math.max(0,1-k*4):.62*Math.max(0,1-s*4.5);bk1.visible=bk2.visible=false;pose();set.visible=false;who.forEach(o=>o.position.set(0,0,0));S[4](k);shoot()}
 // title screen: waits for a tap, because sound needs one
 let gate=false;
+// scrolling is refused by hand: locking the page and unlocking it at the drop makes the browser repaint everything below, a visible stall
+for(const e of['wheel','touchmove'])addEventListener(e,x=>{if(it>=0||pull)x.preventDefault()},{passive:false});
+addEventListener('keydown',e=>{if((it>=0||pull)&&/^(Arrow|Page|Home|End)/.test(e.key))e.preventDefault()});
+addEventListener('scroll',()=>{if((it>=0||pull)&&scrollY)scrollTo({top:0,behavior:'instant'})});
 function gateOn(){gate=true;root.classList.add('gate');$('#skip').textContent='start without sound';self.tune?.load()}
 function gateOff(loud){
  // with the song: hold here until it's really playing, then run on its clock
