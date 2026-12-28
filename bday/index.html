@@ -123,6 +123,7 @@ input:not([type=radio]),select{appearance:none;display:block;width:100%;height:5
         <div><label for="note">anything else? <small>[allergies, compliments]</small></label><input type="text" id="note" enterkeyhint="send" autocomplete="off" maxlength="300"></div>
         <p id="err" role="alert" hidden></p>
         <button id="send" class="cta" type="submit"><span id="sendt">send it</span> <i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></button>
+        <button class="link" id="keep" type="button" hidden>never mind, keep my answer</button>
       </div>
     </form>
 <div id="done" role="status" hidden><b id="donet"></b><p id="donep"></p><div class="links cals"><a class="link ical">apple / outlook calendar</a><a class="link gcal" target="_blank" rel="noopener">google calendar</a></div><button class="link" id="edit" type="button">Change my answer</button></div><p id="preview" hidden>[preview: replies aren&rsquo;t connected yet, so nothing gets sent]</p></div>
@@ -228,7 +229,7 @@ const show=()=>{
 
   const sent=mine?.sent&&!mine.editing;
   $('done').hidden=!sent;$('rsvp').hidden=sent||!S.open;
-  $('edit').hidden=!S.open;
+  $('edit').hidden=!S.open;$('keep').hidden=!mine?.editing;
   $('ask').textContent=sent?'Got it.':S.open?'So, you coming?':'RSVPs are closed.';
   if(sent){
     $('donet').textContent={yes:'Player joined.',maybe:"Maybe. Noted.",no:"I'll save you cake."}[mine.status];
@@ -248,6 +249,13 @@ const oops=(t,f)=>{$('err').textContent=t;$('err').hidden=!t;if(f){$(f).focus();
 $('rsvp').addEventListener('change',e=>{fields();
   if(e.target.name==='ans')mirror()});
 $('rsvp').addEventListener('input',()=>{oops('');mirror()});
+// changing an answer is a step you can back out of: "keep my answer", or the phone's Back button
+let rel=null;
+const layer=close=>{let on=true;try{history.pushState({rsvpEdit:1},'')}catch{}const pop=()=>{if(!on)return;on=false;removeEventListener('popstate',pop);close()};addEventListener('popstate',pop);
+  return()=>{if(!on)return;on=false;removeEventListener('popstate',pop);try{if(history.state?.rsvpEdit){const sr=history.scrollRestoration;history.scrollRestoration='manual';history.back();setTimeout(()=>{history.scrollRestoration=sr},400)}}catch{}}};
+const unedit=async fromBack=>{if(!fromBack&&rel){const r=rel;rel=null;r()}rel=null;if(!mine?.editing||busy)return;
+  busy=true;oops('');try{await swap($('rsvp'),$('done'),()=>{mine.editing=false;show()})}finally{busy=false}$('edit').focus({preventScroll:true})};
+$('keep').addEventListener('click',()=>unedit(false));
 $('edit').addEventListener('click',async()=>{
   if(busy)return;
   if($(mine.status)){$(mine.status).checked=true}
@@ -256,6 +264,7 @@ $('edit').addEventListener('click',async()=>{
   const L=!!mine.linked,K=S.keeps;for(const[k,t]of[['phone','saved. blank keeps it'],['email','saved. blank keeps it'],['song',K?'saved. blank keeps it':'had one? add it again'],['note',K?'saved. blank keeps it':'told me something before? add it again']])$(k).placeholder=L?t:'';
   $('fields').hidden=!ans();document.querySelectorAll('.in').forEach(e=>e.hidden=ans()==='no');
   busy=true;try{await swap($('done'),$('rsvp'),()=>{mine.editing=true;mirror();show()})}finally{busy=false}
+  if(!rel)rel=layer(()=>{rel=null;unedit(true)});
   $(mine.status).focus({preventScroll:true});
 });
 $('rsvp').addEventListener('submit',async ev=>{
@@ -282,6 +291,7 @@ $('rsvp').addEventListener('submit',async ev=>{
   }else S.guests=a==='no'?[]:[{name:form.guest,status:a,plus:+form.plus}];
   mine={key,status:a,form,sent:!!API||'preview',...(mine.linked?{linked:true}:{})};
   if(API)keep();
+  if(rel){const r=rel;rel=null;r()}
   oops('');busy=true;document.activeElement?.blur();$('ask').scrollIntoView({block:'start'});
   try{await swap($('rsvp'),$('done'),show)}finally{busy=false}
   go($('donet'),[{opacity:0,transform:'scale(1.5) rotate(-3deg)'},{opacity:1,offset:.4},{transform:'none'}],{delay:260,duration:360,fill:'backwards',easing:'cubic-bezier(.15,1.2,.3,1)'});
