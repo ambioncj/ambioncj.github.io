@@ -33,7 +33,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://ambioncj.com/#page", "url": "https://ambioncj.com/", "name": "Christian Josh (CJ) Ambion | Creative Marketer, Greater Seattle Area", "description": "Christian Josh (CJ) Ambion is a creative marketer in the Greater Seattle Area. From the first idea to the final report, I build campaigns that bring in customers: email, social, brand, photo and video.", "inLanguage": "en-US", "mainEntity": {"@id": "https://ambioncj.com/#cj"}, "primaryImageOfPage": "https://ambioncj.com/assets/og-card-v3.jpg", "dateModified": "2026-12-13T02:40:00-08:00"}, {"@type": "Person", "@id": "https://ambioncj.com/#cj", "name": "Christian Josh Ambion", "alternateName": ["CJ Ambion", "Christian Ambion", "ambioncj"], "jobTitle": "Creative Marketer", "description": "Christian Josh (CJ) Ambion is a creative marketer in the Greater Seattle Area. From the first idea to the final report, I build campaigns that bring in customers: email, social, brand, photo and video.", "url": "https://ambioncj.com/", "image": "https://ambioncj.com/assets/cj-headshot.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Seattle", "addressRegion": "WA", "addressCountry": "US"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Washington Bothell"}, "knowsAbout": ["Email marketing", "Lifecycle marketing", "SMS marketing", "Social media marketing", "Brand identity", "Graphic design", "Photography", "Video production", "Go-to-market", "Campaign reporting", "Content strategy"], "sameAs": ["https://www.linkedin.com/in/christian-ambion-11858015a/", "https://www.instagram.com/ambioncj/"]}, {"@type": "WebSite", "@id": "https://ambioncj.com/#site", "url": "https://ambioncj.com/", "name": "ambioncj", "publisher": {"@id": "https://ambioncj.com/#cj"}}]}</script>
 <link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/dm-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js");try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);}catch(e){}window.scrollTo(0,0);</script>
+<script>window.cjLayer=function(close){var on=true;try{history.pushState({cjLayer:1},"")}catch(e){}function pop(){if(!on)return;on=false;removeEventListener("popstate",pop);close(true)}addEventListener("popstate",pop);return function(){if(!on)return;on=false;removeEventListener("popstate",pop);try{if(history.state&&history.state.cjLayer)history.back()}catch(e){}}};document.documentElement.classList.add("js");try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);}catch(e){}window.scrollTo(0,0);</script>
 <style>
 /* VOICE  occasion: a personal sales page that feels like walking through a party, room by room
    IDEA   one disco ball, many rooms: you light the ball, the lights come up, doors open into each chapter, and the last door opens to the sky
@@ -1116,7 +1116,7 @@ body.scrolled .beams.on { opacity: 0; }
     ov.hidden = false; ov.classList.remove("full", "fade"); void ov.offsetWidth;
     requestAnimationFrame(function () { ov.classList.add("full"); });
     setTimeout(function () {
-      room.classList.remove("locked-door"); door.classList.remove("turning", "swing"); $(".plate .n", door).textContent = "Open"; door.setAttribute("aria-label", "Go outside");
+      try { sessionStorage.setItem("cj-hire", "1"); } catch (x) {} room.classList.remove("locked-door"); door.classList.remove("turning", "swing"); $(".plate .n", door).textContent = "Open"; door.setAttribute("aria-label", "Go outside");
       var out = $(".outside", room); var html = document.documentElement, sb = html.style.scrollBehavior; html.style.scrollBehavior = "auto"; window.scrollTo(0, out.getBoundingClientRect().top + window.scrollY); html.style.scrollBehavior = sb;
       light(room); onScroll();
       $$(".rise", out).forEach(function (el) { el.classList.add("in"); });
@@ -1235,7 +1235,8 @@ body.scrolled .beams.on { opacity: 0; }
   function finishIntro(slow) { if (introDone) return; introDone = true; window.__lit = Date.now(); try { sessionStorage.setItem("cj-intro2", "1"); } catch (e) {} intro.classList.add("lit"); setTimeout(function () { intro.classList.add("gone"); body.classList.remove("locked"); revealRoom(slow); setTimeout(function () { intro.remove(); }, 400); }, 0); }
   $(".skip", intro).addEventListener("click", function () { finishIntro(false); });
   window.scrollTo(0, 0);
-  addEventListener("pageshow", function (e) { if (e.persisted) window.scrollTo(0, 0); });
+  /* Back from another page (privacy, terms, a link): put the visitor where they were, door open if they had opened it. A reload still starts at the top. */
+  addEventListener("pagehide", function () { try { sessionStorage.setItem("cj-y", String(Math.round(window.scrollY))); } catch (e) {} });
   /* in-page links scroll smoothly without leaving a #hash behind, so a reload always starts at the top */
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.classList.contains("orb-fly")) return; var id = a.getAttribute("href").slice(1), t = id && document.getElementById(id); if (!t) return; e.preventDefault(); var html = document.documentElement; html.style.scrollBehavior = "auto"; window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - (id === "lobby" ? 0 : 64), behavior: reduce ? "auto" : "smooth" }); html.style.scrollBehavior = ""; });
   if (seen || reduce) { intro.remove(); introDone = true; raysOn = true; curtain.remove(); } else { body.classList.add("locked"); }
@@ -1313,6 +1314,15 @@ body.scrolled .beams.on { opacity: 0; }
     door.addEventListener("click", go);
     door.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
   });
+  (function () {
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; if (!nav || nav.type !== "back_forward") return;
+    var y = 0, hireOpen = false; try { y = +sessionStorage.getItem("cj-y") || 0; hireOpen = sessionStorage.getItem("cj-hire") === "1"; } catch (e) {}
+    var room = $("#hire");
+    if (hireOpen && room && room.classList.contains("locked-door")) { var door = $(".door", room); room.classList.remove("locked-door"); $(".plate .n", door).textContent = "Open"; door.setAttribute("aria-label", "Go outside"); light(room); $$(".rise", $(".outside", room)).forEach(function (el) { el.classList.add("in"); }); }
+    if (!y) return;
+    var html = document.documentElement; function go() { var sb = html.style.scrollBehavior; html.style.scrollBehavior = "auto"; window.scrollTo(0, y); html.style.scrollBehavior = sb; onScroll(); }
+    requestAnimationFrame(go); addEventListener("load", function () { if (Math.abs(window.scrollY - y) > 40) go(); }, { once: true });
+  })();
   /* The logo replays the intro */
   $(".c-tl").addEventListener("click", function (e) { e.preventDefault(); try { sessionStorage.removeItem("cj-intro2"); } catch (x) {} window.scrollTo(0, 0); location.reload(); });
 
@@ -1360,11 +1370,12 @@ body.scrolled .beams.on { opacity: 0; }
   /* Click the photo pill in the hero: a quick intro card slides into the corner */
   (function () {
     var card = $("#me-card"), pill = $("button.hi"); if (!card || !pill) return;
-    function open() { var pw = $(".psst-wrap"); if (pw && !pw.hidden) { pw.classList.remove("in"); pw.hidden = true; } card.hidden = false; requestAnimationFrame(function () { card.classList.add("in"); }); pill.setAttribute("aria-expanded", "true"); setTimeout(function () { $(".me-x", card).focus({ preventScroll: true }); }, 60); try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: "intro-card-open", title: "Intro card opened", event: true }); } catch (e) {} }
-    function close() { card.classList.remove("in"); pill.setAttribute("aria-expanded", "false"); setTimeout(function () { card.hidden = true; }, 350); }
+    var rel = null;
+    function open() { if (!rel) rel = window.cjLayer(function () { rel = null; close(true); }); var pw = $(".psst-wrap"); if (pw && !pw.hidden) { pw.classList.remove("in"); pw.hidden = true; } card.hidden = false; requestAnimationFrame(function () { card.classList.add("in"); }); pill.setAttribute("aria-expanded", "true"); setTimeout(function () { $(".me-x", card).focus({ preventScroll: true }); }, 60); try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: "intro-card-open", title: "Intro card opened", event: true }); } catch (e) {} }
+    function close(fromBack) { if (fromBack !== true && rel) { var r = rel; rel = null; r(); } card.classList.remove("in"); pill.setAttribute("aria-expanded", "false"); setTimeout(function () { card.hidden = true; }, 350); }
     pill.addEventListener("click", function () { card.hidden ? open() : close(); });
-    $(".me-x", card).addEventListener("click", close);
-    $(".me-more", card).addEventListener("click", close);
+    $(".me-x", card).addEventListener("click", function () { close(); });
+    $(".me-more", card).addEventListener("click", function () { close(); });
     addEventListener("keydown", function (e) { if (e.key === "Escape" && !card.hidden) close(); });
     document.addEventListener("click", function (e) { if (!card.hidden && !card.contains(e.target) && !pill.contains(e.target)) close(); });
   })();
@@ -1423,7 +1434,7 @@ body.scrolled .beams.on { opacity: 0; }
 (function () {
   var lb = document.getElementById("lb"); if (!lb) return;
   var stage = lb.querySelector(".lb-stage"), big = stage.querySelector("img"), cap = lb.querySelector(".lb-cap"), count = lb.querySelector(".lb-count");
-  var list = [], idx = 0, last = null, sx = null;
+  var list = [], idx = 0, last = null, sx = null, rel = null;
   function srcOf(img) { return img.currentSrc || img.src; }
   function show(i) {
     idx = (i + list.length) % list.length;
@@ -1440,13 +1451,14 @@ body.scrolled .beams.on { opacity: 0; }
     list = Array.prototype.slice.call(room.querySelectorAll(".work figure img"));
     last = document.activeElement;
     lb.classList.toggle("solo", list.length < 2);
-    show(list.indexOf(img)); lb.hidden = false;
+    show(list.indexOf(img)); lb.hidden = false; if (!rel) rel = window.cjLayer(function () { rel = null; close(true); });
     document.documentElement.style.overflow = "hidden";
     requestAnimationFrame(function () { lb.classList.add("on"); });
     lb.querySelector(".lb-close").focus();
     try { window.goatcounter && goatcounter.count({ path: "view-image-" + (room.id || "room"), event: true }); } catch (e) {}
   }
-  function close() {
+  function close(fromBack) {
+    if (lb.hidden) return; if (fromBack !== true && rel) { var r = rel; rel = null; r(); }
     lb.classList.remove("on"); lb.hidden = true; big.removeAttribute("src");
     document.documentElement.style.overflow = "";
     if (last && last.focus) last.focus();
@@ -1459,7 +1471,7 @@ body.scrolled .beams.on { opacity: 0; }
     img.setAttribute("tabindex", "0"); img.setAttribute("role", "button");
     img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); } });
   });
-  lb.querySelector(".lb-close").addEventListener("click", close);
+  lb.querySelector(".lb-close").addEventListener("click", function () { close(); });
   lb.querySelector(".lb-prev").addEventListener("click", function () { show(idx - 1); });
   lb.querySelector(".lb-next").addEventListener("click", function () { show(idx + 1); });
   stage.addEventListener("click", function (e) { if (e.target === stage) close(); });
