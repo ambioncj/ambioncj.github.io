@@ -400,7 +400,31 @@
    "lk-events": 0,
    "lk-instagram": 0,
    "lk-email": 0
+  },
+  {
+   "date": "2026-12-29",
+   "visits": 84,
+   "read-to-end": 26,
+   "cta-email-nav": 1,
+   "cta-email-hero": 1,
+   "cta-email-contact": 3,
+   "cta-email-popup": 0,
+   "cta-resume-nav": 2,
+   "cta-resume-hero": 2,
+   "cta-resume-contact": 3,
+   "cta-linkedin-contact": 2,
+   "cta-linkedin-footer": 0,
+   "cta-vlog": 0,
+   "cta-vlog-reel": 1,
+   "cta-email-mecard": 0,
+   "cta-events-vlog": 2,
+   "cta-events-footer": 4,
+   "cta-events-lens": 2,
+   "lk-portfolio": 0,
+   "lk-events": 0,
+   "lk-instagram": 0,
+   "lk-email": 0
   }
  ],
- "updated": "2026-12-28"
+ "updated": "2026-12-29"
 }
