@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jenny &amp; Fitzpatrick</title>
 <link rel="icon" type="image/png" sizes="96x96" href="icon.png"><link rel="apple-touch-icon" href="icon-home.png"><meta name="apple-mobile-web-app-title" content="J &amp; F">
-<meta property="og:title" content="Jenny &amp; Fitzpatrick"><meta property="og:description" content="We’re getting married. Saturday, August 7, 2027 in Snohomish, WA."><meta property="og:type" content="website"><meta property="og:url" content="https://ambioncj.com/jenny-and-fitzpatrick/"><meta property="og:image" content="https://ambioncj.com/jenny-and-fitzpatrick/share-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Jenny &amp; Fitzpatrick"><meta property="og:description" content="We’re getting married. Saturday, August 7, 2027 in Snohomish, WA."><meta property="og:type" content="website"><meta property="og:url" content="https://ambioncj.com/jenny-and-fitzpatrick/"><meta property="og:image" content="https://ambioncj.com/jenny-and-fitzpatrick/share-3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="We're getting married. Saturday, August 7, 2027 in Snohomish, WA.">
 <meta name="robots" content="noindex">
 <style>
@@ -77,7 +77,7 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2.5px solid var
 #next svg{flex:none;animation:nod 1.7s ease-in-out infinite}@keyframes nod{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}.quiet #next svg{animation:none}
 #thread{right:13px;top:50%;height:min(46svh,380px);width:16px;transform:translateY(-50%);border-radius:8px;background:#fffdf8;box-shadow:0 0 0 1.5px var(--del),0 5px 12px -4px #1a234899;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;pointer-events:none}.going #thread{opacity:1;visibility:visible}
 #thread::before,#thread b{content:"";position:absolute;left:6.5px;width:3px;top:10px;bottom:10px;background:repeating-linear-gradient(#a9b8dc 0 7px,#0000 7px 12px)}#thread b{bottom:auto;height:calc(var(--p,0)*(100% - 20px));background:repeating-linear-gradient(var(--del) 0 7px,#0000 7px 12px)}
-#thread i{position:absolute;left:-9px;top:calc(10px + var(--p,0)*(100% - 20px) - 17px);width:34px;height:34px;background:url(img/sprites.webp) -34px 0/408px 34px;filter:drop-shadow(0 2px 3px #1a234888)}
+#thread i{position:absolute;left:-9px;top:calc(10px + var(--p,0)*(100% - 20px) - 17px);width:34px;height:34px;background:url(img/sprites.webp) -34px 0/476px 34px;filter:drop-shadow(0 2px 3px #1a234888)}
 @media(max-height:480px){#thread{height:58svh}#next{min-height:46px;bottom:10px;font-size:18px}}
 #scrap{--w:min(86vw,440px,60svh);left:50%;top:50%;width:var(--w);aspect-ratio:900/1150;margin:calc(var(--w)*-.64) 0 0 calc(var(--w)/-2);background:url(img/note.webp) center/100% 100%;display:grid;align-content:center;gap:1.1em;padding:calc(var(--w)*.09) calc(var(--w)*.13) calc(var(--w)*.08);font-size:clamp(14.5px,2.1svh,17.5px);line-height:1.55;visibility:hidden}#scrap h2{font-size:clamp(30px,5svh,42px)}
 .step{left:0;right:0;top:min(11svh,90px);padding:0 24px;text-align:center;visibility:hidden;font-size:18px;color:var(--ink)}.step h2{font-size:clamp(46px,8.4vw,108px);line-height:.98;margin-bottom:.16em}.step.lit{color:#fff}
@@ -248,7 +248,11 @@ const plant=()=>{let q=11;const R=(a,b)=>{q=q*16807%2147483647;return a+(b-a)*q/
   const B=[0,1,2,3],C=[6,7],V=[4,5,1,3];
   const corner=(x,y,b,t,m=1)=>{const U=Math.min(W,H*.62,620)*m;stem('leaf',x,y,b-40,U*.7,-.3,t);stem('leaf',x,y,b-4,U*.72,.22,t+.12);stem('leaf',x,y,b+44,U*.7,.3,t+.1);
     const h=(f,l,r,s,q)=>{const a=(b+f)*Math.PI/180;head(x+Math.cos(a)*U*l,y+Math.sin(a)*U*l,U*r,s,t+q)},mist=(f,l)=>{const a=(b+f)*Math.PI/180;for(let i=0;i<13;i++)add(11,x+Math.cos(a)*U*l+R(-.09,.09)*U,y+Math.sin(a)*U*l+R(-.09,.09)*U,U*R(.045,.075),R(0,6),t+.9+i*.03)};
-    mist(-22,.52);mist(22,.5);mist(66,.42);h(-46,.4,.1,B,.75);h(-60,.22,.12,V,.7);h(48,.33,.125,C,.8);h(12,.4,.105,V,.9);h(0,.17,.19,B,.95)};
+    // wisps of grass, and amaranth hanging from the top corner the way it does in a vase
+    for(let i=0;i<7;i++){const f=-54+i*18,a=(b+f*.45)*Math.PI/180,e=(b+f*1.35)*Math.PI/180,l=U*R(.5,.74);stems.push({s:[x,y,x+Math.cos(a)*l*.95,y+Math.sin(a)*l*.95,x+Math.cos(e)*l*1.06,y+Math.sin(e)*l*1.06+U*.1],t:t+.15+i*.05,w:U*.0026})}
+    if(b>0)for(const[dx,l]of[[-.46,.42],[-.4,.3],[-.16,.62],[-.1,.45]]){const n=Math.round(l*46);for(let i=0;i<n;i++){const q=i/n;add(13,x+dx*U+Math.sin(q*4+dx*9)*U*.012,y+U*.16+q*l*U,U*(.05-q*.022),R(0,6),t+.7+q*.9)}}
+    mist(-22,.52);mist(22,.5);mist(66,.42);h(-46,.4,.105,[4,5,6],.75);h(-60,.22,.125,C,.7);h(48,.33,.13,C,.8);h(12,.4,.125,B,.9);h(0,.17,.2,[6,7,6,7,4],.95);
+    for(const[f,l,z,q]of[[26,.29,.2,1.5],[-24,.35,.17,1.6],[-4,.53,.14,1.75],[62,.45,.15,1.7]]){const a=(b+f)*Math.PI/180;add(12,x+Math.cos(a)*U*l,y+Math.sin(a)*U*l,U*z,R(0,6),t+q)}};
   const L=W>H;corner(U*(L?.04:-.02),H-U*(L?.02:-.03),-62,0);corner(W-U*(L?.03:-.03),U*(L?.0:-.02),118,.25,L?1:.8);
   if(L)corner(W-U*.02,H+U*.05,-112,.5)};
 const pop=t=>t<=0?0:t>=1?1:1+2.2*(t-1)**3+1.2*(t-1)**2;
