@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jenny &amp; Fitzpatrick</title>
 <link rel="icon" type="image/png" sizes="96x96" href="icon.png"><link rel="apple-touch-icon" href="icon-home.png"><meta name="apple-mobile-web-app-title" content="J &amp; F">
-<meta property="og:title" content="Jenny &amp; Fitzpatrick"><meta property="og:description" content="We’re getting married. Saturday, August 7, 2027 in Snohomish, WA."><meta property="og:type" content="website"><meta property="og:url" content="https://ambioncj.com/jenny-and-fitzpatrick/"><meta property="og:image" content="https://ambioncj.com/jenny-and-fitzpatrick/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Jenny &amp; Fitzpatrick"><meta property="og:description" content="We’re getting married. Saturday, August 7, 2027 in Snohomish, WA."><meta property="og:type" content="website"><meta property="og:url" content="https://ambioncj.com/jenny-and-fitzpatrick/"><meta property="og:image" content="https://ambioncj.com/jenny-and-fitzpatrick/share-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="We're getting married. Saturday, August 7, 2027 in Snohomish, WA.">
 <meta name="robots" content="noindex">
 <style>
@@ -246,8 +246,9 @@ const plant=()=>{let q=11;const R=(a,b)=>{q=q*16807%2147483647;return a+(b-a)*q/
     if(kind==='mist')for(let i=0;i<22;i++){const t=R(.35,1),[X,Y,A]=pt(s,t),z=U*R(.02,.11);add(11,X+Math.cos(A+1.57)*z*(i%2?1:-1),Y+Math.sin(A+1.57)*z*(i%2?1:-1),U*R(.045,.07),R(0,6),t0+.3+t*1.2)}};
   const head=(x,y,r,set,t0)=>{for(let i=0;i<46;i++){const d=Math.sqrt((45-i)/45)*r,a=i*2.39996;add(P(set),x+Math.cos(a)*d,y+Math.sin(a)*d*.94,r*R(.52,.66),R(0,6),t0+i*.021)}};
   const B=[0,1,2,3],C=[6,7],V=[4,5,1,3];
-  const corner=(x,y,b,t,m=1)=>{const U=Math.min(W,H*.62,620)*m;stem('leaf',x,y,b-34,U*.68,-.3,t);stem('spike',x,y,b-15,U*.86,.16,t+.1);stem('mist',x,y,b+4,U*.74,.2,t+.2);stem('spike',x,y,b+22,U*.62,-.2,t+.25);stem('leaf',x,y,b+42,U*.66,.3,t+.1);
-    const h=(f,l,r,s,q)=>{const a=(b+f)*Math.PI/180;head(x+Math.cos(a)*U*l,y+Math.sin(a)*U*l,U*r,s,t+q)};h(-52,.27,.12,V,.7);h(50,.29,.13,C,.8);h(0,.17,.19,B,.95)};
+  const corner=(x,y,b,t,m=1)=>{const U=Math.min(W,H*.62,620)*m;stem('leaf',x,y,b-40,U*.7,-.3,t);stem('leaf',x,y,b-4,U*.72,.22,t+.12);stem('leaf',x,y,b+44,U*.7,.3,t+.1);
+    const h=(f,l,r,s,q)=>{const a=(b+f)*Math.PI/180;head(x+Math.cos(a)*U*l,y+Math.sin(a)*U*l,U*r,s,t+q)},mist=(f,l)=>{const a=(b+f)*Math.PI/180;for(let i=0;i<13;i++)add(11,x+Math.cos(a)*U*l+R(-.09,.09)*U,y+Math.sin(a)*U*l+R(-.09,.09)*U,U*R(.045,.075),R(0,6),t+.9+i*.03)};
+    mist(-22,.52);mist(22,.5);mist(66,.42);h(-46,.4,.1,B,.75);h(-60,.22,.12,V,.7);h(48,.33,.125,C,.8);h(12,.4,.105,V,.9);h(0,.17,.19,B,.95)};
   const L=W>H;corner(U*(L?.04:-.02),H-U*(L?.02:-.03),-62,0);corner(W-U*(L?.03:-.03),U*(L?.0:-.02),118,.25,L?1:.8);
   if(L)corner(W-U*.02,H+U*.05,-112,.5)};
 const pop=t=>t<=0?0:t>=1?1:1+2.2*(t-1)**3+1.2*(t-1)**2;
