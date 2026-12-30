@@ -23,7 +23,7 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2.5px solid var
 </style></head><body>
 
 <style>
-#env{position:fixed;inset:0;z-index:20;display:none;place-items:center;overflow:hidden;background:var(--blue) url(img/linen.webp) 0 0/420px;background-blend-mode:multiply;transition:opacity .45s 1.55s}
+#env{cursor:pointer;position:fixed;inset:0;z-index:20;display:none;place-items:center;overflow:hidden;background:var(--blue) url(img/linen.webp) 0 0/420px;background-blend-mode:multiply;transition:opacity .45s 1.55s}
 .sealed #env{display:grid}.sealed{overflow:hidden}
 .e{position:relative;width:min(88vw,620px,118svh);aspect-ratio:1.42;perspective:1400px;filter:drop-shadow(0 26px 26px #1a234855);animation:drop .9s cubic-bezier(.2,.9,.25,1) both}
 @keyframes drop{from{opacity:0;transform:translateY(-46px) rotate(-3deg)}}
@@ -155,7 +155,7 @@ let timer=0;
 const finish=()=>{clearTimeout(timer);self.write?.(true);root.classList.remove('sealed','open');inert(false);store('jf-open','1');if($('env').contains(document.activeElement)||document.activeElement===document.body)$('top').focus({preventScroll:true})};
 const open=()=>{if(root.classList.contains('open'))return;root.classList.add('open');inert(false);timer=setTimeout(finish,2700);setTimeout(()=>self.write?.(),1450)};
 if(root.classList.contains('sealed'))inert(true);
-$('seal').addEventListener('click',open);$('skip').addEventListener('click',()=>{self.write?.(false,true);finish()});
+$('env').addEventListener('click',e=>{if(!e.target.closest('#skip'))open()});$('skip').addEventListener('click',()=>{self.write?.(false,true);finish()});
 $('again').addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});if(still.matches)return;self.unwrite?.();root.classList.add('sealed');inert(true);$('seal').focus({preventScroll:true})});
 // days to go, counted in Seattle
 const t=new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}).split('-'),days=Math.round((Date.UTC(2027,7,7)-Date.UTC(t[0],t[1]-1,t[2]))/864e5);
