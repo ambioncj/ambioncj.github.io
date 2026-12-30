@@ -23,23 +23,23 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2.5px solid var
 </style></head><body>
 
 <style>
-#env{position:fixed;inset:0;z-index:20;display:none;place-items:center;overflow:hidden;background:var(--blue) url(img/linen.webp) 0 0/420px;background-blend-mode:multiply;transition:opacity .7s 1.35s}
+#env{position:fixed;inset:0;z-index:20;display:none;place-items:center;overflow:hidden;background:var(--blue) url(img/linen.webp) 0 0/420px;background-blend-mode:multiply;transition:opacity .45s 1.55s}
 .sealed #env{display:grid}.sealed{overflow:hidden}
 .e{position:relative;width:min(88vw,620px,118svh);aspect-ratio:1.42;perspective:1400px;filter:drop-shadow(0 26px 26px #1a234855);animation:drop .9s cubic-bezier(.2,.9,.25,1) both}
 @keyframes drop{from{opacity:0;transform:translateY(-46px) rotate(-3deg)}}
 .e>*{position:absolute}.back{inset:0;background:#5b76b3;border-radius:5px}
-.letter{z-index:1;left:5%;right:5%;top:6%;height:88%;background:var(--paper);display:grid;place-content:center;text-align:center;transition:transform .95s .5s cubic-bezier(.3,.8,.3,1)}.letter .names{font-size:clamp(34px,8.4vw,58px);line-height:1}
+.letter{z-index:1;left:5%;right:5%;top:6%;height:88%;background:#f3ead9 url(img/sheet-l.webp) center/100% 100%;transition:transform .95s .5s cubic-bezier(.3,.8,.3,1)}.letter .names{font-size:clamp(34px,8.4vw,58px);line-height:1}
 .front{inset:0;width:100%;height:100%;z-index:2}
 .flap{inset:0 0 auto;height:62%;transform-origin:50% 0;transition:transform .6s cubic-bezier(.5,0,.4,1),z-index 0s .3s;z-index:3;filter:drop-shadow(0 4px 5px #1a234855)}.flap i{position:absolute;inset:0;background:linear-gradient(#8aa4d5,#9bb2de);clip-path:polygon(0 0,100% 0,53% 96%,50% 100%,47% 96%)}
 #seal{all:unset;position:absolute;cursor:pointer;z-index:4;left:50%;top:60%;width:27%;translate:-50% -50%;border-radius:50%;transition:opacity .3s,transform .35s}#seal:hover{transform:scale(1.04)}#seal:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .hint{top:calc(100% + 26px);left:0;right:0;text-align:center;font:24px/1.2 Caps,Georgia,serif;transition:opacity .2s}
 #skip{position:absolute;right:20px;bottom:14px}
-.open #seal{opacity:0;transform:scale(1.25) rotate(8deg);pointer-events:none}.open .hint,.open #skip{opacity:0}.open .flap{transform:rotateX(178deg);z-index:0}.open .letter{transform:translateY(-74%)}.open #env{opacity:0;pointer-events:none}.open .e{animation:down 1s 1.05s cubic-bezier(.6,0,.9,.5) forwards}@keyframes down{to{transform:translateY(60vh)}}
+.open #seal{opacity:0;transform:scale(1.25) rotate(8deg);pointer-events:none}.open .hint,.open #skip{opacity:0}.open .flap{transform:rotateX(178deg);z-index:0}.open .letter{transform:translateY(-74%)}.open #env{opacity:0;pointer-events:none}.open .e{animation:down 1s 1.35s cubic-bezier(.6,0,.9,.5) forwards}@keyframes down{to{transform:translateY(60vh)}}
 @keyframes rise{from{transform:translateY(40px);opacity:0}}
-.sealed .names1>*{opacity:0}.open .names1>*{animation:rise 1s 1.7s cubic-bezier(.2,.8,.2,1) both}.open .names1 b{animation:ink 1.9s 2s cubic-bezier(.5,.1,.3,1) both}@keyframes ink{from{opacity:1;clip-path:inset(-20% 100% -20% -5%)}to{opacity:1;clip-path:inset(-20% -10% -20% -5%)}}.sealed #cue,.sealed #tools{opacity:0}
+.sealed #cue,.sealed #tools{opacity:0}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('jf-open'))document.documentElement.classList.add('sealed')}catch{document.documentElement.classList.add('sealed')}</script>
-<div id="env" role="dialog" aria-label="A sealed envelope"><div class="e"><div class="back"></div><div class="letter" aria-hidden="true"><span class="names">Jenny &amp; Fitzpatrick</span></div><svg class="front" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 71 56 142 0V100H0Z" fill="#849ed1"/><path d="M0 100 71 47 142 100Z" fill="#91a9d8"/><path d="M0 100 66 51Q71 47 76 51L142 100" fill="none" stroke="#6f8ac2" stroke-width=".5"/></svg><div class="flap"><i></i></div>
+<div id="env" role="dialog" aria-label="A sealed envelope"><div class="e"><div class="back"></div><div class="letter" aria-hidden="true"></div><svg class="front" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 71 56 142 0V100H0Z" fill="#849ed1"/><path d="M0 100 71 47 142 100Z" fill="#91a9d8"/><path d="M0 100 66 51Q71 47 76 51L142 100" fill="none" stroke="#6f8ac2" stroke-width=".5"/></svg><div class="flap"><i></i></div>
 <button id="seal" type="button" aria-label="Open the envelope"><img src="img/seal.webp" alt="" width="420" height="420"></button><p class="hint" aria-hidden="true">Tap the seal to open</p></div><button class="link" id="skip" type="button">Skip</button></div>
 
 <style>
@@ -54,7 +54,19 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2.5px solid var
 #md{width:max(100vw,108svh);margin-left:calc(max(100vw,108svh)/-2);bottom:-3svh}
 #warm{inset:0;background:linear-gradient(#ff9d5a00 30%,#ff9d5a66);opacity:0}
 #stage picture{inset:0;width:100%;height:100%;pointer-events:none}.fr,.gate .v{position:absolute}.fr{left:-4%;top:-4%;width:108%;height:108%;max-width:none}.ff{width:min(74vw,620px);max-width:none;top:16%}
-.gate{inset:0}.gate .v{inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover}#wr{inset:0;width:100%;height:100%}
+.gate{inset:0;background:var(--blue) url(img/linen.webp) 0 0/420px;background-blend-mode:multiply}.gate .v{inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover}#wr{inset:0;width:100%;height:100%}
+/* the letter: three panels fold open to fill the screen, ink runs across, then colour soaks in */
+#sheet{inset:-1px;perspective:1700px;pointer-events:none}#sheet i{position:absolute;background-image:url(img/sheet-p.webp);background-size:100% 300%;left:0;right:0;height:33.5%;backface-visibility:hidden}
+#sheet i:nth-child(1){top:0;transform-origin:50% 100%}#sheet i:nth-child(2){top:33.25%;background-position:0 50%}#sheet i:nth-child(3){top:66.5%;background-position:0 100%;transform-origin:50% 0}
+@media(min-aspect-ratio:1){#sheet i{background-image:url(img/sheet-l.webp);background-size:300% 100%;top:0!important;height:100%;right:auto;width:33.5%}#sheet i:nth-child(1){transform-origin:100% 50%}#sheet i:nth-child(2){left:33.25%;background-position:50% 0}#sheet i:nth-child(3){left:66.5%;background-position:100% 0;transform-origin:0 50%}}
+.ink #sheet{animation:come .75s cubic-bezier(.2,.8,.25,1) both,soak 2.6s 5.2s ease-in-out both}@keyframes come{from{transform:translateY(14%) scale(.62)}}@keyframes soak{to{opacity:0}}
+.ink #sheet i:nth-child(1){--f:-178deg;animation:fold .95s .4s cubic-bezier(.35,0,.2,1) both}.ink #sheet i:nth-child(3){--f:178deg;animation:fold .95s .62s cubic-bezier(.35,0,.2,1) both}@keyframes fold{from{transform:rotateX(var(--f));filter:brightness(.72)}}
+@media(min-aspect-ratio:1){.ink #sheet i:nth-child(1){--f:178deg}.ink #sheet i:nth-child(3){--f:-178deg}@keyframes fold{from{transform:rotateY(var(--f));filter:brightness(.72)}}}
+.gate:not(.ink) #sheet{opacity:0}.blank #sheet,.blank #art,.blank .names1,.blank .v,.blank #cue{visibility:hidden}.ink .v{animation:show 0s 2s both}@keyframes show{from{visibility:hidden}}
+#art{inset:0;width:100%;height:100%;opacity:.2}@media(max-width:600px){#art{opacity:.13}@keyframes settle{from{opacity:1}to{opacity:.13}}}.ink #art{animation:settle 2.6s 5.2s ease-in-out both}@keyframes settle{from{opacity:1}to{opacity:.2}}
+.names1 b{position:relative}#nm{position:absolute;left:50%;top:50%;width:min(96vw,1500px,86svh);aspect-ratio:2000/1040;transform:translate(-50%,-50%)}.gl .names1 b span{opacity:0}
+.names1 p i{font-style:normal}.ink .names1 p i{animation:dry .5s calc(var(--n)*.028s + var(--s)) both}@keyframes dry{from{opacity:0;text-shadow:0 0 9px var(--del)}40%{text-shadow:0 0 7px var(--del)}to{text-shadow:0 0 0 #0000}}
+.ink #cue{animation:rise .8s 6.4s both}
 .names1{inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 20px 9svh;gap:1.6svh;font:clamp(20px,2.6svh,28px)/1.25 Caps,Georgia,serif}
 .names1 b{font-size:min(23.5vw,21svh,190px);line-height:.82;color:var(--del);padding:.09em .1em .12em}.names1 b span{display:block}
 #cue{left:0;right:0;bottom:max(24px,3.4svh);text-align:center;font:italic 16.5px Letter,Georgia,serif}#cue::after{content:"";display:block;width:0;height:34px;margin:8px auto 0;border-left:3px dashed var(--del);animation:sew 1.6s steps(5) infinite}@keyframes sew{from{clip-path:inset(0 0 100%)}}
@@ -85,8 +97,8 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:2.5px solid var
 <div id="scrap" aria-hidden="true"><h2>We’re making it official!</h2><p>You’ve all played a special part in our story, whether you know it or not. We feel so lucky to have you in our lives and couldn’t imagine our big day without you.</p></div>
 <img class="ph" id="p1" src="img/p1.webp" alt=""><img class="ph" id="p2" src="img/p2.webp" alt=""><img class="ph" id="p3" src="img/p3.webp" alt="">
 <img class="ff" id="g1" src="img/f1.webp" alt="" style="left:-34%">
-<div class="gate" id="gate"><picture><source media="(min-aspect-ratio:1)" srcset="img/v-l.webp"><img class="v" src="img/v-p.webp" alt=""></picture><canvas id="wr"></canvas>
-<div class="names1" aria-hidden="true"><p>You’re invited to the wedding of</p><b><span>Jenny &amp;</span><span>Fitzpatrick</span></b><p>August 7, 2027</p></div><p id="cue" aria-hidden="true">Scroll to step inside</p></div>
+<div class="gate blank" id="gate"><picture><source media="(min-aspect-ratio:1)" srcset="img/v-l.webp"><img class="v" src="img/v-p.webp" alt=""></picture><div id="sheet" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="art" aria-hidden="true"></canvas><canvas id="wr"></canvas>
+<div class="names1" aria-hidden="true"><p>You’re invited to the wedding of</p><b><span>Jenny &amp;</span><span>Fitzpatrick</span><canvas id="nm"></canvas></b><p>August 7, 2027</p></div><p id="cue" aria-hidden="true">Scroll to step inside</p></div>
 </div></section>
 
 <style>
@@ -140,11 +152,11 @@ const store=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionSt
 // the envelope
 const inert=on=>{document.querySelector('main').inert=on;document.querySelector('footer').inert=on};
 let timer=0;
-const finish=()=>{clearTimeout(timer);self.bloom?.();root.classList.remove('sealed','open');inert(false);store('jf-open','1');if($('env').contains(document.activeElement)||document.activeElement===document.body)$('top').focus({preventScroll:true})};
-const open=()=>{if(root.classList.contains('open'))return;root.classList.add('open');inert(false);timer=setTimeout(finish,4100);setTimeout(()=>self.bloom?.(),1500)};
+const finish=()=>{clearTimeout(timer);self.write?.(true);root.classList.remove('sealed','open');inert(false);store('jf-open','1');if($('env').contains(document.activeElement)||document.activeElement===document.body)$('top').focus({preventScroll:true})};
+const open=()=>{if(root.classList.contains('open'))return;root.classList.add('open');inert(false);timer=setTimeout(finish,2700);setTimeout(()=>self.write?.(),1450)};
 if(root.classList.contains('sealed'))inert(true);
-$('seal').addEventListener('click',open);$('skip').addEventListener('click',finish);
-$('again').addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});if(still.matches)return;self.unbloom?.();root.classList.add('sealed');inert(true);$('seal').focus({preventScroll:true})});
+$('seal').addEventListener('click',open);$('skip').addEventListener('click',()=>{self.write?.(false,true);finish()});
+$('again').addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});if(still.matches)return;self.unwrite?.();root.classList.add('sealed');inert(true);$('seal').focus({preventScroll:true})});
 // days to go, counted in Seattle
 const t=new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}).split('-'),days=Math.round((Date.UTC(2027,7,7)-Date.UTC(t[0],t[1]-1,t[2]))/864e5);
 $('count').textContent=days>1?days+' days until we say I do':days===1?'Tomorrow we say I do':days===0?'Today we say I do':'We said I do';
@@ -227,11 +239,35 @@ const grow=()=>{const t=born===null?0:calm.matches?99:(performance.now()-born)/1
   cx.lineCap='round';cx.strokeStyle='#7d8a55';for(const{s,t:t0,w}of stems){const e=ease(lim((t-t0)/1.3));if(!e)continue;const mx=mix(s[0],s[2],e),my=mix(s[1],s[3],e),nx=mix(s[2],s[4],e),ny=mix(s[3],s[5],e);cx.lineWidth=w;cx.beginPath();cx.moveTo(s[0],s[1]);cx.quadraticCurveTo(mx,my,mix(mx,nx,e),mix(my,ny,e));cx.stroke()}
   let live=false;for(const f of parts){const q=(t-f.t)/.55;if(q<1)live=true;const e=pop(q);if(e<=0)continue;const z=f.s*e,leaf=f.k>7&&f.k<11;cx.save();cx.translate(f.x,f.y);cx.rotate(f.r+(1-Math.min(1,e))*1.2);cx.drawImage(sheet,f.k*160,0,160,160,-z/2,leaf?-z:-z/2,z,z);cx.restore()}
   if(live)requestAnimationFrame(grow);else ran=0};
+// ink: each picture stores where ink lands and when. a small shader runs the clock, with a wet dark edge that spreads and dries
+const VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;varying vec2 u;uniform sampler2D m;uniform float t,seed;uniform vec2 a;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 q=(u-.5)*a+.5;if(q.x<0.||q.x>1.||q.y<0.||q.y>1.){gl_FragColor=vec4(0);return;}vec3 k=texture2D(m,q).rgb;
+float g=n(u*90.+seed)*.6+n(u*240.)*.4,age=t-k.r-(g-.5)*.035;float on=smoothstep(0.,.018,age),wet=on*exp(-max(age,0.)*11.);
+float line=k.g*on,bleed=k.b*wet*(.55+.6*g)*.85,dry=line*(.86+.14*g);float o=clamp(max(dry,bleed)+wet*k.g*.35,0.,1.);
+vec3 c=mix(vec3(.255,.325,.604),vec3(.09,.12,.30),clamp(wet*1.3,0.,1.));gl_FragColor=vec4(c*o,o);}`;
+const inks=[],pen=(c,src,seed,cover)=>{const g=c.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!g)return null;const sh=(k,x)=>{const o=g.createShader(k);g.shaderSource(o,x);g.compileShader(o);return o},P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,VS));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return null;g.useProgram(P);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'p');g.vertexAttribPointer(g.getAttribLocation(P,'p'),2,g.FLOAT,false,0,0);
+  const U=n=>g.getUniformLocation(P,n),o={ok:false,src:'',load(){const f=src();if(f===this.src)return;this.src=f;this.ok=false;const i=new Image(),plain=()=>{this.ok=true;$('gate').classList.remove('gl');$('nm').hidden=true};i.onerror=plain;i.onload=()=>{try{g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,i);for(const[k,v]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,v);this.ok=true;if(!pens)this.draw(clockNow)}catch{plain()}};i.src=f},
+   size(){const w=Math.round(c.clientWidth*D),h=Math.round(c.clientHeight*D);if(w&&h&&(c.width!==w||c.height!==h)){c.width=w;c.height=h}this.load();if(!pens)this.draw(clockNow)},
+   draw(t){if(!this.ok)return;g.viewport(0,0,c.width,c.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(U('a'),1,1);g.uniform1f(U('seed'),seed);g.uniform1f(U('t'),t*(cover?1:1.18)-(cover?0:.16));g.drawArrays(g.TRIANGLE_STRIP,0,4)}};inks.push(o);return o};
+let pens=0,clockNow=-1,wrote=0,start=0;
+const penA=pen($('art'),()=>W>=H?'img/ink-l.webp':'img/ink-p.webp',3,true),penN=pen($('nm'),()=>'img/ink-n.webp',17,false);if(penN)$('gate').classList.add('gl');
+const LEN=4.3,scribe=()=>{if(!wrote){pens=0;return}const t=(performance.now()-start)/1e3;clockNow=Math.max(-1,(t-1.75)/LEN*1.12);if(!inks.every(i=>i.ok)&&t>1.7&&t<8)start=performance.now()-1700;for(const i of inks)i.draw(clockNow);if(clockNow<1.6)requestAnimationFrame(scribe);else{pens=0;clockNow=9;for(const i of inks)i.draw(9)}};
+// split the small lines into letters so they surface one at a time
+document.querySelectorAll('.names1 p').forEach((e,k)=>{const x=e.textContent;e.style.setProperty('--s',k?'5.3s':'1.9s');e.textContent='';[...x].forEach((c,i)=>{const o=document.createElement('i');o.textContent=c;o.style.setProperty('--n',i);e.append(o)})});
+let later=0;
+// write(): play it. write(true): only if nothing has started. write(false,true): show it finished
+self.write=(ifNot,done)=>{if(ifNot&&wrote)return;if(!ifNot&&!done&&wrote)return;wrote=1;const G=$('gate');G.classList.remove('blank');clearTimeout(later);if(done||calm.matches){G.classList.remove('ink');clockNow=9;for(const i of inks)i.draw(9);self.bloom();return}
+  G.classList.add('ink');start=performance.now();if(!pens){pens=1;scribe()}later=setTimeout(()=>{self.bloom();later=setTimeout(()=>G.classList.remove('ink'),4200)},4900)};
+self.unwrite=()=>{clearTimeout(later);wrote=0;clockNow=-1;$('gate').classList.remove('ink');$('gate').classList.add('blank');self.unbloom();for(const i of inks)i.draw(-1)};
 self.bloom=()=>{if(born===null)born=performance.now();if(!ran){ran=1;grow()}};self.unbloom=()=>{born=null;grow()};
 sheet.onload=()=>{if(born!==null&&!ran){born=performance.now();ran=1;grow()}};
-const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(devicePixelRatio||1,2);for(const c of[wr,$('fly')]){c.width=W*D;c.height=H*D}const st=$('st'),sx=st.getContext('2d');st.width=W*D;st.height=H*.62*D;let q=5;const rnd=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<150;i++){sx.fillStyle=rnd()<.2?'#ffe9b8':'#fff';sx.globalAlpha=.35+rnd()*.6;sx.beginPath();sx.arc(rnd()*st.width,rnd()*st.height,(.5+rnd()**3*1.7)*D,0,7);sx.fill()}plant();if(born!==null&&!ran){ran=1;grow()}kick()};
-$('mo').addEventListener('click',()=>{calm.off=!calm.off;$('mo').setAttribute('aria-pressed',calm.off);document.documentElement.classList.toggle('quiet',calm.off);cur=-1;kick()});$('mo').hidden=mq.matches;mq.addEventListener('change',()=>{$('mo').hidden=mq.matches;cur=-1;kick()});
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(devicePixelRatio||1,2);for(const c of[wr,$('fly')]){c.width=W*D;c.height=H*D}const st=$('st'),sx=st.getContext('2d');st.width=W*D;st.height=H*.62*D;let q=5;const rnd=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<150;i++){sx.fillStyle=rnd()<.2?'#ffe9b8':'#fff';sx.globalAlpha=.35+rnd()*.6;sx.beginPath();sx.arc(rnd()*st.width,rnd()*st.height,(.5+rnd()**3*1.7)*D,0,7);sx.fill()}plant();for(const i of inks)i.size();if(born!==null&&!ran){ran=1;grow()}kick()};
+$('mo').addEventListener('click',()=>{calm.off=!calm.off;$('mo').setAttribute('aria-pressed',calm.off);document.documentElement.classList.toggle('quiet',calm.off);cur=-1;if(calm.off&&wrote)self.write(false,true);kick()});$('mo').hidden=mq.matches;mq.addEventListener('change',()=>{$('mo').hidden=mq.matches;cur=-1;kick()});
 addEventListener('resize',size);addEventListener('scroll',kick,{passive:true});document.addEventListener('visibilitychange',kick);size();
-if(!document.documentElement.classList.contains('sealed'))self.bloom();
+if(!document.documentElement.classList.contains('sealed'))self.write(false,true);
 }
 </script></body></html>
