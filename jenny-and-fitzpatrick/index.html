@@ -131,7 +131,7 @@ label,legend{font:20px/1.25 Caps,Georgia,serif;display:block;padding:0}label sma
 @media(max-width:380px){.addr .names{font-size:32px}.addr{font-size:20px;padding-right:128px}}
 @media(min-width:800px){.post{grid-template-columns:1.35fr 1fr;padding:44px 46px}.left{padding-right:46px;border-right:1.5px solid #b9c4e0}.right{padding-left:46px}.mark{width:158px}}
 </style>
-<section class="reply" id="reply"><img class="strip" src="img/strip.webp" alt=""><img class="bl b1" src="img/corner.webp" alt=""><div class="wrap"><h2>Will you be there?</h2><p class="lead">Please reply by March 31. We have 135 spots, so let us know either way. Official invites are coming soon, digitally or in the mail.</p>
+<section class="reply" id="reply"><img class="strip" src="img/strip.webp" alt=""><img class="bl b1" src="img/corner.webp" alt=""><div class="wrap"><h2>Will you be there?</h2><p class="lead">Please reply by March 31. We have 150 spots, so let us know either way. Official invites are coming soon, digitally or in the mail.</p>
 <div class="post" id="post"><div class="left">
 <form id="form" class="left" style="border:0;padding:0" novalidate>
 <fieldset><legend class="sr">Will you be there?</legend><div class="pick"><label><input type="radio" name="ans" id="yes" value="yes"><span>Going</span></label><label><input type="radio" name="ans" id="no" value="no"><span>Can’t go</span></label></div></fieldset>
@@ -151,9 +151,13 @@ label,legend{font:20px/1.25 Caps,Georgia,serif;display:block;padding:0}label sma
 
 <style>
 footer{position:relative;background:var(--del);color:#fff;overflow:hidden}footer .wrap{display:grid;gap:14px;padding:64px 0 56px;position:relative}
-#count{font:clamp(34px,5.4vw,58px)/1.05 Caps,Georgia,serif;max-width:12em}footer img{position:absolute;right:-60px;bottom:-190px;width:min(56vw,480px);max-width:none;transform:rotate(8deg)}footer .links{display:grid;justify-items:start;position:relative}
+#count{position:relative;z-index:1}#count h2{font-size:clamp(34px,5vw,52px);margin-bottom:18px}#clock{display:flex;gap:clamp(8px,1.6vw,16px)}
+#clock div{width:clamp(70px,19.5vw,124px);padding:14px 4px 9px;text-align:center;background:repeating-linear-gradient(90deg,var(--del) 0 7px,#0000 7px 12px) 50% 58px/calc(100% - 20px) 2px no-repeat,var(--paper);color:var(--del);border-radius:3px;box-shadow:0 9px 18px -7px #10183acc;font:17px/1.2 Caps,Georgia,serif}
+#clock b{display:block;height:48px;margin-bottom:7px;font:400 clamp(40px,11vw,46px)/46px Caps,Georgia,serif;overflow:hidden}#clock b span{display:block}#clock b.tick span{animation:tick .3s ease-out}@keyframes tick{from{transform:translateY(-45%);opacity:0}}.quiet #clock b span{animation:none}
+@media(min-width:700px){#clock div{padding:18px 6px 12px;background-position:50% 92px,0 0;font-size:20px}#clock b{height:78px;font-size:74px;line-height:76px;margin-bottom:10px}}
+footer img{position:absolute;right:-60px;bottom:-190px;width:min(56vw,480px);max-width:none;transform:rotate(8deg)}footer .links{display:grid;justify-items:start;position:relative}
 </style>
-<footer><img src="img/corner.webp" alt=""><div class="wrap"><p id="count">See you August 7</p><div class="links"><button class="link" id="again" type="button">Open the envelope again</button><a class="link" href="https://ambioncj.com">Made by ambioncj</a></div></div></footer>
+<footer><img src="img/corner.webp" alt=""><div class="wrap"><div id="count"><h2 id="ch">Until we say I do</h2><p class="sr" id="cs">Saturday, August 7, 2027 at 2pm</p><div id="clock" aria-hidden="true"></div></div><div class="links"><button class="link" id="again" type="button">Open the envelope again</button><a class="link" href="https://ambioncj.com">Made by ambioncj</a></div></div></footer>
 
 <script>
 {
@@ -168,9 +172,6 @@ const open=()=>{if(root.classList.contains('open'))return;root.classList.add('op
 if(root.classList.contains('sealed'))inert(true);
 $('env').addEventListener('click',e=>{if(!e.target.closest('#skip'))open()});$('skip').addEventListener('click',()=>{self.write?.(false,true);finish()});
 $('again').addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});if(still.matches)return;self.unwrite?.();root.classList.add('sealed');inert(true);$('seal').focus({preventScroll:true})});
-// days to go, counted in Seattle
-const t=new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}).split('-'),days=Math.round((Date.UTC(2027,7,7)-Date.UTC(t[0],t[1]-1,t[2]))/864e5);
-$('count').textContent=days>1?days+' days until we say I do':days===1?'Tomorrow we say I do':days===0?'Today we say I do':'We said I do';
 $('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Jenny & Fitzpatrick’s wedding')+'&dates=20270807T140000/20270807T220000&ctz=America/Los_Angeles&location='+encodeURIComponent('Snohomish, WA');
 // the postcard
 const ids=['name','email','plus','food','note'],ans=()=>document.querySelector('[name=ans]:checked')?.value;
@@ -287,7 +288,16 @@ self.unwrite=()=>{clearTimeout(led);document.documentElement.classList.remove('g
 self.bloom=()=>{if(born===null)born=performance.now();if(!ran){ran=1;grow()}};self.unbloom=()=>{born=null;grow()};
 sheet.onload=()=>{if(born!==null&&!ran){born=performance.now();ran=1;grow()}};
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(devicePixelRatio||1,2);for(const c of[wr,$('fly')]){c.width=W*D;c.height=H*D}const st=$('st'),sx=st.getContext('2d');st.width=W*D;st.height=H*.62*D;let q=5;const rnd=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<150;i++){sx.fillStyle=rnd()<.2?'#ffe9b8':'#fff';sx.globalAlpha=.35+rnd()*.6;sx.beginPath();sx.arc(rnd()*st.width,rnd()*st.height,(.5+rnd()**3*1.7)*D,0,7);sx.fill()}plant();for(const i of inks)i.size();if(born!==null&&!ran){ran=1;grow()}kick()};
-$('mo').addEventListener('click',()=>{calm.off=!calm.off;$('mo').setAttribute('aria-pressed',calm.off);document.documentElement.classList.toggle('quiet',calm.off);cur=-1;if(calm.off&&wrote)self.write(false,true);kick()});$('mo').hidden=mq.matches;mq.addEventListener('change',()=>{$('mo').hidden=mq.matches;cur=-1;kick()});
+$('mo').addEventListener('click',()=>{calm.off=!calm.off;$('mo').setAttribute('aria-pressed',calm.off);document.documentElement.classList.toggle('quiet',calm.off);cur=-1;if(calm.off&&wrote)self.write(false,true);count();kick()});$('mo').hidden=mq.matches;mq.addEventListener('change',()=>{$('mo').hidden=mq.matches;cur=-1;kick()});
+// the countdown, to 2pm in Snohomish on the day. with motion paused it moves once a minute and leaves out the seconds
+const DAY=Date.UTC(2027,7,7,21),OVER=Date.UTC(2027,7,8,5),clock=$('clock');let beat=0;
+const count=()=>{clearTimeout(beat);const now=Date.now(),left=Math.max(0,Math.ceil((DAY-now)/1e3));
+  if(!left){clock.hidden=true;$('ch').textContent=now<OVER?'Today we say I do':'We said I do';$('cs').hidden=now>=OVER;if(now<OVER)beat=setTimeout(count,6e4);return}
+  const u=[['Day',Math.floor(left/86400)],['Hour',Math.floor(left/3600)%24],['Minute',Math.floor(left/60)%60]];if(!calm.matches)u.push(['Second',left%60]);
+  if(clock.children.length!==u.length)clock.replaceChildren(...u.map(()=>{const d=document.createElement('div');d.append(document.createElement('b'),document.createElement('span'));return d}));
+  u.forEach(([n,v],i)=>{const[b,l]=clock.children[i].children,x=i&&v<10?'0'+v:''+v;if(b.textContent!==x){const o=document.createElement('span');o.textContent=x;b.replaceChildren(o);b.classList.toggle('tick',b.dataset.on==='1');b.dataset.on='1'}l.textContent=n+(v===1?'':'s')});
+  $('cs').textContent=u[0][1]+' days to go. Saturday, August 7, 2027 at 2pm';beat=setTimeout(count,calm.matches?6e4-now%6e4:1000-now%1000+5)};
+count();document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(beat):count());
 const halt=()=>{cancelAnimationFrame(glideId);glideId=0};for(const e of['wheel','touchstart','keydown'])addEventListener(e,x=>{if(e!=='keydown'||!/^(Enter| |Tab|Shift)$/.test(x.key))halt()},{passive:true});
 $('next').addEventListener('click',()=>{const s=STOPS[at+1];if(!s)return;halt();const y0=scrollY,y1=s[0]*(track.offsetHeight-H)+2,go=y=>scrollTo({top:y,behavior:'instant'}),last=at+1===STOPS.length-1,end=()=>{$('said').textContent=s[1];if(last&&document.activeElement===$('next'))setTimeout(()=>document.querySelector('#t3 .btn').focus({preventScroll:true}),500)};if(calm.matches){go(y1);end();return}
   const t0=performance.now(),d=2300,step=n=>{const t=lim((n-t0)/d);go(mix(y0,y1,ease(t)));if(t<1)glideId=requestAnimationFrame(step);else{glideId=0;end()}};glideId=requestAnimationFrame(step)});
